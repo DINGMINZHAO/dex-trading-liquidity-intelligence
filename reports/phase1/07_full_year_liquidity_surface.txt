@@ -1,0 +1,123 @@
+{
+  "step": "Full-year Liquidity Surface Reconstruction",
+  "status": "PASS",
+  "started_at": "2026-12-02T07:36:10.043206+00:00",
+  "pools": {
+    "USDC_WETH_500": {
+      "status": "PASS",
+      "weeks_completed": 53,
+      "weeks_reused": 0,
+      "events": 2211007,
+      "samples": 8760,
+      "surface_rows": 13089085,
+      "bytes": 78469925,
+      "event_counts": {
+        "swaps": 2115778,
+        "mints": 42282,
+        "burns": 52947
+      },
+      "size_mib": 74.835,
+      "runtime_seconds": 995.536
+    },
+    "USDC_WETH_3000": {
+      "status": "PASS",
+      "weeks_completed": 53,
+      "weeks_reused": 0,
+      "events": 260852,
+      "samples": 8760,
+      "surface_rows": 6026960,
+      "bytes": 15248249,
+      "event_counts": {
+        "swaps": 229690,
+        "mints": 11767,
+        "burns": 19395
+      },
+      "size_mib": 14.542,
+      "runtime_seconds": 778.411
+    },
+    "USDC_USDT_100": {
+      "status": "PASS",
+      "weeks_completed": 53,
+      "weeks_reused": 0,
+      "events": 486698,
+      "samples": 8760,
+      "surface_rows": 1170869,
+      "bytes": 1989978,
+      "event_counts": {
+        "swaps": 463937,
+        "mints": 11021,
+        "burns": 11740
+      },
+      "size_mib": 1.898,
+      "runtime_seconds": 851.625
+    },
+    "USDC_USDT_500": {
+      "status": "PASS",
+      "weeks_completed": 53,
+      "weeks_reused": 0,
+      "events": 21413,
+      "samples": 8760,
+      "surface_rows": 414676,
+      "bytes": 733902,
+      "event_counts": {
+        "swaps": 20415,
+        "mints": 461,
+        "burns": 537
+      },
+      "size_mib": 0.7,
+      "runtime_seconds": 520.512
+    },
+    "WBTC_WETH_500": {
+      "status": "PASS",
+      "weeks_completed": 53,
+      "weeks_reused": 0,
+      "events": 670547,
+      "samples": 8760,
+      "surface_rows": 4811307,
+      "bytes": 13283242,
+      "event_counts": {
+        "swaps": 654884,
+        "mints": 7460,
+        "burns": 8203
+      },
+      "size_mib": 12.668,
+      "runtime_seconds": 953.523
+    },
+    "WBTC_WETH_3000": {
+      "status": "PASS",
+      "weeks_completed": 53,
+      "weeks_reused": 0,
+      "events": 88389,
+      "samples": 8760,
+      "surface_rows": 3963816,
+      "bytes": 6667729,
+      "event_counts": {
+        "swaps": 74885,
+        "mints": 5647,
+        "burns": 7857
+      },
+      "size_mib": 6.359,
+      "runtime_seconds": 596.62
+    }
+  },
+  "sampling": "1 hour",
+  "sampling_semantics": "strictly before timestamp",
+  "fingerprint": {
+    "registry_sha256": "6e595a9cca3f7859e0d72f49ca28b5a32df669876d8387c04e58d3ecd36e584e",
+    "replay_core_sha256": "4960431016f11a5de00d46245d25b1d56370e2b5baa187fc0768b2f73fefc7d5",
+    "market_state_engine_sha256": "5148839c6b147ec795e4904ba7dd6a5b00cc87cceb344cac97c8627a9d996ee7",
+    "schema_version": "1.0",
+    "sampling_semantics": "strictly before timestamp"
+  },
+  "smoothed_data": false,
+  "summary": {
+    "pools_passed": 6,
+    "weeks_completed": 318,
+    "events_replayed": 3738906,
+    "hourly_samples": 52560,
+    "sparse_surface_rows": 29476713,
+    "total_size_mib": 111.001
+  },
+  "finished_at": "2026-12-02T08:54:26.416734+00:00",
+  "runtime_seconds": 4696.384
+}

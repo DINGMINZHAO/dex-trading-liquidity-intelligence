@@ -1,0 +1,47 @@
+{
+  "step": "Smoothed Visualization Layer",
+  "status": "PASS",
+  "style": "Institutional Blue",
+  "purpose": "Visualization only",
+  "original_matrix_shape": [
+    168,
+    186
+  ],
+  "visualization_matrix_shape": [
+    336,
+    372
+  ],
+  "smoothing": {
+    "method": "Gaussian",
+    "sigma_time": 1.5,
+    "sigma_price": 2.0,
+    "boundary_mode": "nearest"
+  },
+  "interpolation": {
+    "method": "linear",
+    "coordinates": [
+      "elapsed_time",
+      "log_price"
+    ]
+  },
+  "color_scale": "logarithmic",
+  "surface_height_scale": "logarithmic",
+  "original_data_unchanged": true,
+  "original_data_sha256": "d3379ceaf7c18c89f9b9fabf7a47232ff326f3b5348b1448d0b46fcbae4856ba",
+  "smoothed_matrix_saved": false,
+  "event_replay_recomputed": false,
+  "execution_eligible": false,
+  "price_trajectory": "Observed historical prices projected onto the smoothed surface",
+  "limitations": [
+    "Smoothing attenuates local liquidity peaks.",
+    "Smoothing uses neighboring observations.",
+    "Not suitable for causal predictive features.",
+    "Not suitable for market depth or execution.",
+    "Projected height is not exact Active Liquidity."
+  ],
+  "figures": [
+    "/content/drive/MyDrive/DEX_Liquidity_Intelligence/outputs/phase1/figures/liquidity_surface_pilot/02_dynamic_liquidity_heatmap_smoothed.png",
+    "/content/drive/MyDrive/DEX_Liquidity_Intelligence/outputs/phase1/figures/liquidity_surface_pilot/03_liquidity_surface_3d_smoothed.png"
+  ],
+  "finished_at": "2026-12-02T07:19:31.011533+00:00"
+}

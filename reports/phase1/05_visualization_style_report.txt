@@ -1,0 +1,22 @@
+{
+  "step": "1.3A \u2014 Institutional Blue Visualization",
+  "status": "PASS",
+  "style": "Institutional Blue",
+  "background": "#FFFFFF",
+  "price_trajectory_color": "#C96B32",
+  "colormap": "InstitutionalBlue",
+  "color_normalization": "LogNorm",
+  "value_clipping": false,
+  "surface_resolution": [
+    168,
+    186
+  ],
+  "liquidity_unit": "Millions",
+  "replay_recomputed": false,
+  "figures": [
+    "/content/drive/MyDrive/DEX_Liquidity_Intelligence/outputs/phase1/figures/liquidity_surface_pilot/01_liquidity_distribution.png",
+    "/content/drive/MyDrive/DEX_Liquidity_Intelligence/outputs/phase1/figures/liquidity_surface_pilot/02_dynamic_liquidity_heatmap.png",
+    "/content/drive/MyDrive/DEX_Liquidity_Intelligence/outputs/phase1/figures/liquidity_surface_pilot/03_liquidity_surface_3d.png",
+    "/content/drive/MyDrive/DEX_Liquidity_Intelligence/outputs/phase1/figures/liquidity_surface_pilot/04_liquidity_surface_3d_log.png"
+  ]
+}

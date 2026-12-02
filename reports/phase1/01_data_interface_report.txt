@@ -1,0 +1,1347 @@
+{
+  "step": "1.1 — Environment & Data Interface",
+  "timestamp_utc": "2026-12-02T06:12:13.949243+00:00",
+  "datasets": {
+    "swaps": {
+      "path": "data/processed/swaps.parquet",
+      "rows": 3559589,
+      "row_groups": 365,
+      "size_mib": 475.825,
+      "schema": {
+        "id": "string",
+        "timestamp": "int64",
+        "logIndex": "string",
+        "amount0": "string",
+        "amount1": "string",
+        "amountUSD": "string",
+        "pool_address": "string",
+        "transaction_hash": "string",
+        "block_number": "int64",
+        "log_index": "int64",
+        "sender": "string",
+        "recipient": "string",
+        "origin": "string",
+        "sqrtPriceX96": "string",
+        "tick": "string",
+        "pool_name": "string"
+      },
+      "samples": [
+        {
+          "id": "0x1cfe0fb145dceb5be2f1cad85139ebe1107df7e614a71c09f580a445b8990c51#970674",
+          "timestamp": "1759276811",
+          "logIndex": "202",
+          "amount0": "11722.220845",
+          "amount1": "-2.826130997667256525",
+          "amountUSD": "11704.29965251205278488262076434471",
+          "pool_address": "0x8ad599c3a0ff1de082011efddc58f1908eb6e6d8",
+          "transaction_hash": "0x1cfe0fb145dceb5be2f1cad85139ebe1107df7e614a71c09f580a445b8990c51",
+          "block_number": "23479244",
+          "log_index": "202",
+          "sender": "0xfbd4cdb413e45a52e2c8312f670e9ce67e794c37",
+          "recipient": "0xfbd4cdb413e45a52e2c8312f670e9ce67e794c37",
+          "origin": "0x3d9aae030b9661e3605b3acb5d0385ede221a0cc",
+          "sqrtPriceX96": "1231999818630258128206634570869661",
+          "tick": "193046",
+          "pool_name": "USDC_WETH_3000"
+        },
+        {
+          "id": "0x965b0618a093a828559fa4708d5279600d9f8a5f1e9b22cb3dc82c7f4db7cc38#10032050",
+          "timestamp": "1759276811",
+          "logIndex": "244",
+          "amount0": "2013.37066",
+          "amount1": "-0.485417697383957897",
+          "amountUSD": "2010.430549397542351735937977040657",
+          "pool_address": "0x88e6a0c2ddd26feeb64f039a2c41296fcb3f5640",
+          "transaction_hash": "0x965b0618a093a828559fa4708d5279600d9f8a5f1e9b22cb3dc82c7f4db7cc38",
+          "block_number": "23479244",
+          "log_index": "244",
+          "sender": "0x66a9893cc07d91d95644aedd05d03f95e1dba8af",
+          "recipient": "0x66a9893cc07d91d95644aedd05d03f95e1dba8af",
+          "origin": "0x372d3a8b2ba0f5255112894770aa07852841018c",
+          "sqrtPriceX96": "1230496611149572626642983334240178",
+          "tick": "193021",
+          "pool_name": "USDC_WETH_500"
+        },
+        {
+          "id": "0xcbead3173a2a6123f9976b951764aa96fe789eb5f33eb1b99f9250bfc7bd26f5#10032051",
+          "timestamp": "1759276823",
+          "logIndex": "53",
+          "amount0": "5763.295055",
+          "amount1": "-1.389421963980089744",
+          "amountUSD": "5754.689984721809997130256852618215",
+          "pool_address": "0x88e6a0c2ddd26feeb64f039a2c41296fcb3f5640",
+          "transaction_hash": "0xcbead3173a2a6123f9976b951764aa96fe789eb5f33eb1b99f9250bfc7bd26f5",
+          "block_number": "23479245",
+          "log_index": "53",
+          "sender": "0xfbd4cdb413e45a52e2c8312f670e9ce67e794c37",
+          "recipient": "0xfbd4cdb413e45a52e2c8312f670e9ce67e794c37",
+          "origin": "0x5b43453fce04b92e190f391a83136bfbecedefd1",
+          "sqrtPriceX96": "1230436633855934722831074375406473",
+          "tick": "193020",
+          "pool_name": "USDC_WETH_500"
+        }
+      ],
+      "expected_rows": 3559589,
+      "row_count_match": true
+    },
+    "mints": {
+      "path": "data/processed/mints.parquet",
+      "rows": 78638,
+      "row_groups": 365,
+      "size_mib": 11.301,
+      "schema": {
+        "id": "string",
+        "timestamp": "int64",
+        "logIndex": "string",
+        "amount0": "string",
+        "amount1": "string",
+        "amountUSD": "string",
+        "pool_address": "string",
+        "transaction_hash": "string",
+        "block_number": "int64",
+        "log_index": "int64",
+        "owner": "string",
+        "amount": "string",
+        "tickLower": "string",
+        "tickUpper": "string",
+        "pool_name": "string"
+      },
+      "samples": [
+        {
+          "id": "0xa4d3b40748712dd81f5738c678cb0e5b5abe6b5002541b1a3efad89a0638d692#10032100",
+          "timestamp": "1759277651",
+          "logIndex": "97",
+          "amount0": "69925.092393",
+          "amount1": "14.020961647585932908",
+          "amountUSD": "127987.5933843163713658624160705917",
+          "pool_address": "0x88e6a0c2ddd26feeb64f039a2c41296fcb3f5640",
+          "transaction_hash": "0xa4d3b40748712dd81f5738c678cb0e5b5abe6b5002541b1a3efad89a0638d692",
+          "block_number": "23479314",
+          "log_index": "97",
+          "owner": "0xc36442b4a4522e871399cd717abdd847ab11fe88",
+          "amount": "331970690333522169",
+          "tickLower": "192960",
+          "tickUpper": "193080",
+          "pool_name": "USDC_WETH_500"
+        },
+        {
+          "id": "0x9949f4da0e59cfeb703cd5f9dd665d47d4e3229a74a054b2c52300223b835a07#1499999",
+          "timestamp": "1759277975",
+          "logIndex": "119",
+          "amount0": "0",
+          "amount1": "102104.865207",
+          "amountUSD": "102104.865207",
+          "pool_address": "0x3416cf6c708da44db2624d63ea0aaef7113527c6",
+          "transaction_hash": "0x9949f4da0e59cfeb703cd5f9dd665d47d4e3229a74a054b2c52300223b835a07",
+          "block_number": "23479340",
+          "log_index": "119",
+          "owner": "0xc36442b4a4522e871399cd717abdd847ab11fe88",
+          "amount": "1021354997298101",
+          "tickLower": "-6",
+          "tickUpper": "-4",
+          "pool_name": "USDC_USDT_100"
+        },
+        {
+          "id": "0xc07e7efc2f3bece78cab2ec6e923e4f47f7ed1bcba6a2093b22e51914481b6d8#1500006",
+          "timestamp": "1759278455",
+          "logIndex": "81",
+          "amount0": "1530667.513364",
+          "amount1": "694330.775048",
+          "amountUSD": "2224998.288412",
+          "pool_address": "0x3416cf6c708da44db2624d63ea0aaef7113527c6",
+          "transaction_hash": "0xc07e7efc2f3bece78cab2ec6e923e4f47f7ed1bcba6a2093b22e51914481b6d8",
+          "block_number": "23479380",
+          "log_index": "81",
+          "owner": "0x1f2f10d1c40777ae1da742455c65828ff36df387",
+          "amount": "44499741924392960",
+          "tickLower": "-4",
+          "tickUpper": "-3",
+          "pool_name": "USDC_USDT_100"
+        }
+      ],
+      "expected_rows": 78638,
+      "row_count_match": true
+    },
+    "burns": {
+      "path": "data/processed/burns.parquet",
+      "rows": 100679,
+      "row_groups": 365,
+      "size_mib": 12.091,
+      "schema": {
+        "id": "string",
+        "timestamp": "int64",
+        "logIndex": "string",
+        "amount0": "string",
+        "amount1": "string",
+        "amountUSD": "string",
+        "pool_address": "string",
+        "transaction_hash": "string",
+        "block_number": "int64",
+        "log_index": "int64",
+        "owner": "string",
+        "amount": "string",
+        "tickLower": "string",
+        "tickUpper": "string",
+        "pool_name": "string"
+      },
+      "samples": [
+        {
+          "id": "0x739aad4339b42cdb23bf31423043fcf3ba7c8fb80eabb803daddd150fbdfa9af#970682",
+          "timestamp": "1759277147",
+          "logIndex": "592",
+          "amount0": "0",
+          "amount1": "0",
+          "amountUSD": "0",
+          "pool_address": "0x8ad599c3a0ff1de082011efddc58f1908eb6e6d8",
+          "transaction_hash": "0x739aad4339b42cdb23bf31423043fcf3ba7c8fb80eabb803daddd150fbdfa9af",
+          "block_number": "23479272",
+          "log_index": "592",
+          "owner": "0xc36442b4a4522e871399cd717abdd847ab11fe88",
+          "amount": "0",
+          "tickLower": "195180",
+          "tickUpper": "209100",
+          "pool_name": "USDC_WETH_3000"
+        },
+        {
+          "id": "0x2f2adbb8f218fbdfbe5578529c9ec3372ab7d82e8c52e5a3fe365d6315a29538#970684",
+          "timestamp": "1759277267",
+          "logIndex": "350",
+          "amount0": "2.420487",
+          "amount1": "0",
+          "amountUSD": "2.420487",
+          "pool_address": "0x8ad599c3a0ff1de082011efddc58f1908eb6e6d8",
+          "transaction_hash": "0x2f2adbb8f218fbdfbe5578529c9ec3372ab7d82e8c52e5a3fe365d6315a29538",
+          "block_number": "23479282",
+          "log_index": "350",
+          "owner": "0xc36442b4a4522e871399cd717abdd847ab11fe88",
+          "amount": "83518062794",
+          "tickLower": "195180",
+          "tickUpper": "209100",
+          "pool_name": "USDC_WETH_3000"
+        },
+        {
+          "id": "0x90c06682aa46a6daed5136655f67558c4b0f478e1725b0cc5b14604dae9b4c97#10032069",
+          "timestamp": "1759277291",
+          "logIndex": "79",
+          "amount0": "140921.802188",
+          "amount1": "1.747439027485999753",
+          "amountUSD": "148158.1562572753245601252044730364",
+          "pool_address": "0x88e6a0c2ddd26feeb64f039a2c41296fcb3f5640",
+          "transaction_hash": "0x90c06682aa46a6daed5136655f67558c4b0f478e1725b0cc5b14604dae9b4c97",
+          "block_number": "23479284",
+          "log_index": "79",
+          "owner": "0xc36442b4a4522e871399cd717abdd847ab11fe88",
+          "amount": "288527022592989083",
+          "tickLower": "193000",
+          "tickUpper": "193160",
+          "pool_name": "USDC_WETH_500"
+        }
+      ],
+      "expected_rows": 100679,
+      "row_count_match": true
+    }
+  },
+  "pools": {
+    "USDC_WETH_500": {
+      "pool_name": "USDC_WETH_500",
+      "pool_address": "0x88e6a0c2ddd26feeb64f039a2c41296fcb3f5640",
+      "pair": "USDC/WETH",
+      "token0": "USDC",
+      "token1": "WETH",
+      "token0_address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "token1_address": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+      "decimals0": 6,
+      "decimals1": 18,
+      "fee_tier": 500,
+      "fee_rate": 0.0005,
+      "tick_spacing": 10
+    },
+    "USDC_WETH_3000": {
+      "pool_name": "USDC_WETH_3000",
+      "pool_address": "0x8ad599c3a0ff1de082011efddc58f1908eb6e6d8",
+      "pair": "USDC/WETH",
+      "token0": "USDC",
+      "token1": "WETH",
+      "token0_address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "token1_address": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+      "decimals0": 6,
+      "decimals1": 18,
+      "fee_tier": 3000,
+      "fee_rate": 0.003,
+      "tick_spacing": 60
+    },
+    "USDC_USDT_100": {
+      "pool_name": "USDC_USDT_100",
+      "pool_address": "0x3416cf6c708da44db2624d63ea0aaef7113527c6",
+      "pair": "USDC/USDT",
+      "token0": "USDC",
+      "token1": "USDT",
+      "token0_address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "token1_address": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+      "decimals0": 6,
+      "decimals1": 6,
+      "fee_tier": 100,
+      "fee_rate": 0.0001,
+      "tick_spacing": 1
+    },
+    "USDC_USDT_500": {
+      "pool_name": "USDC_USDT_500",
+      "pool_address": "0x7858e59e0c01ea06df3af3d20ac7b0003275d4bf",
+      "pair": "USDC/USDT",
+      "token0": "USDC",
+      "token1": "USDT",
+      "token0_address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "token1_address": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+      "decimals0": 6,
+      "decimals1": 6,
+      "fee_tier": 500,
+      "fee_rate": 0.0005,
+      "tick_spacing": 10
+    },
+    "WBTC_WETH_500": {
+      "pool_name": "WBTC_WETH_500",
+      "pool_address": "0x4585fe77225b41b697c938b018e2ac67ac5a20c0",
+      "pair": "WBTC/WETH",
+      "token0": "WBTC",
+      "token1": "WETH",
+      "token0_address": "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+      "token1_address": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+      "decimals0": 8,
+      "decimals1": 18,
+      "fee_tier": 500,
+      "fee_rate": 0.0005,
+      "tick_spacing": 10
+    },
+    "WBTC_WETH_3000": {
+      "pool_name": "WBTC_WETH_3000",
+      "pool_address": "0xcbcdf9626bc03e24f779434178a73a0b4bad62ed",
+      "pair": "WBTC/WETH",
+      "token0": "WBTC",
+      "token1": "WETH",
+      "token0_address": "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+      "token1_address": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+      "decimals0": 8,
+      "decimals1": 18,
+      "fee_tier": 3000,
+      "fee_rate": 0.003,
+      "tick_spacing": 60
+    }
+  },
+  "historical_snapshots": {
+    "USDC_WETH_500": {
+      "tick_snapshots": 63,
+      "pool_state_snapshots": 60,
+      "matched_snapshots": 60,
+      "expected_audited_snapshots": 54,
+      "matched_blocks": [
+        23479243,
+        23486382,
+        23493530,
+        23500695,
+        23507841,
+        23515009,
+        23522162,
+        23529317,
+        23579373,
+        23629359,
+        23679333,
+        23729386,
+        23779425,
+        23829427,
+        23879215,
+        23929209,
+        23978632,
+        24028609,
+        24078749,
+        24128880,
+        24179078,
+        24229219,
+        24279430,
+        24329609,
+        24379762,
+        24429809,
+        24479994,
+        24530203,
+        24580360,
+        24630502,
+        24680635,
+        24730837,
+        24781026,
+        24831255,
+        24881474,
+        24931742,
+        24982009,
+        25032251,
+        25082480,
+        25132716,
+        25182939,
+        25233136,
+        25283318,
+        25333534,
+        25383756,
+        25433934,
+        25484120,
+        25534324,
+        25584544,
+        25634754,
+        25684999,
+        25735198,
+        25785422,
+        25835657,
+        25885877,
+        25936087,
+        25986306,
+        26036463,
+        26086567,
+        26093736
+      ],
+      "tick_only_blocks": [
+        23479244,
+        24558868,
+        26086577
+      ],
+      "state_only_blocks": [],
+      "samples": {
+        "23479243": {
+          "tick_snapshot": {
+            "path": "data/raw/ticks/USDC_WETH_500_23479243.parquet",
+            "rows": 1478,
+            "row_groups": 1,
+            "size_mib": 0.041,
+            "schema": {
+              "id": "string",
+              "tickIdx": "string",
+              "liquidityGross": "string",
+              "liquidityNet": "string",
+              "pool_address": "string",
+              "block_number": "int64"
+            },
+            "samples": [
+              {
+                "id": "0x88e6a0c2ddd26feeb64f039a2c41296fcb3f5640#-887270",
+                "tickIdx": "-887270",
+                "liquidityGross": "23084660131128387",
+                "liquidityNet": "23084660131128387",
+                "pool_address": "0x88e6a0c2ddd26feeb64f039a2c41296fcb3f5640",
+                "block_number": "23479243"
+              },
+              {
+                "id": "0x88e6a0c2ddd26feeb64f039a2c41296fcb3f5640#-92110",
+                "tickIdx": "-92110",
+                "liquidityGross": "398290794261",
+                "liquidityNet": "398290794261",
+                "pool_address": "0x88e6a0c2ddd26feeb64f039a2c41296fcb3f5640",
+                "block_number": "23479243"
+              },
+              {
+                "id": "0x88e6a0c2ddd26feeb64f039a2c41296fcb3f5640#-76280",
+                "tickIdx": "-76280",
+                "liquidityGross": "29651014881301328537",
+                "liquidityNet": "29651014881301328537",
+                "pool_address": "0x88e6a0c2ddd26feeb64f039a2c41296fcb3f5640",
+                "block_number": "23479243"
+              }
+            ]
+          },
+          "pool_state": {
+            "id": "0x88e6a0c2ddd26feeb64f039a2c41296fcb3f5640",
+            "tick": "193021",
+            "sqrtPrice": "1230517565215743880847134828410784",
+            "liquidity": "1835383734179276825"
+          }
+        },
+        "26093736": {
+          "tick_snapshot": {
+            "path": "data/raw/ticks/USDC_WETH_500_26093736.parquet",
+            "rows": 1524,
+            "row_groups": 1,
+            "size_mib": 0.042,
+            "schema": {
+              "id": "string",
+              "tickIdx": "string",
+              "liquidityGross": "string",
+              "liquidityNet": "string",
+              "pool_address": "string",
+              "block_number": "int64"
+            },
+            "samples": [
+              {
+                "id": "0x88e6a0c2ddd26feeb64f039a2c41296fcb3f5640#-887270",
+                "tickIdx": "-887270",
+                "liquidityGross": "15160278743957580",
+                "liquidityNet": "15160278743957580",
+                "pool_address": "0x88e6a0c2ddd26feeb64f039a2c41296fcb3f5640",
+                "block_number": "26093736"
+              },
+              {
+                "id": "0x88e6a0c2ddd26feeb64f039a2c41296fcb3f5640#-887220",
+                "tickIdx": "-887220",
+                "liquidityGross": "2955015129317",
+                "liquidityNet": "2955015129317",
+                "pool_address": "0x88e6a0c2ddd26feeb64f039a2c41296fcb3f5640",
+                "block_number": "26093736"
+              },
+              {
+                "id": "0x88e6a0c2ddd26feeb64f039a2c41296fcb3f5640#-92110",
+                "tickIdx": "-92110",
+                "liquidityGross": "398290794261",
+                "liquidityNet": "398290794261",
+                "pool_address": "0x88e6a0c2ddd26feeb64f039a2c41296fcb3f5640",
+                "block_number": "26093736"
+              }
+            ]
+          },
+          "pool_state": {
+            "id": "0x88e6a0c2ddd26feeb64f039a2c41296fcb3f5640",
+            "tick": "197370",
+            "sqrtPrice": "1529383966565674192751043129384474",
+            "liquidity": "3069931426030739650"
+          }
+        }
+      }
+    },
+    "USDC_WETH_3000": {
+      "tick_snapshots": 57,
+      "pool_state_snapshots": 54,
+      "matched_snapshots": 54,
+      "expected_audited_snapshots": 54,
+      "matched_blocks": [
+        23479243,
+        23529275,
+        23579355,
+        23629360,
+        23679323,
+        23729385,
+        23779395,
+        23829394,
+        23879205,
+        23929195,
+        23978595,
+        24028584,
+        24078682,
+        24128873,
+        24179019,
+        24229210,
+        24279408,
+        24329516,
+        24379761,
+        24429809,
+        24479851,
+        24530200,
+        24580369,
+        24630504,
+        24680636,
+        24730817,
+        24781023,
+        24831244,
+        24881423,
+        24931737,
+        24981996,
+        25032219,
+        25082427,
+        25132698,
+        25182876,
+        25233126,
+        25283302,
+        25333524,
+        25383748,
+        25433814,
+        25484119,
+        25534291,
+        25584526,
+        25634745,
+        25684986,
+        25735194,
+        25785352,
+        25835653,
+        25885877,
+        25936055,
+        25986300,
+        26036451,
+        26086564,
+        26093718
+      ],
+      "tick_only_blocks": [
+        23479244,
+        24558943,
+        26086596
+      ],
+      "state_only_blocks": [],
+      "samples": {
+        "23479243": {
+          "tick_snapshot": {
+            "path": "data/raw/ticks/USDC_WETH_3000_23479243.parquet",
+            "rows": 695,
+            "row_groups": 1,
+            "size_mib": 0.021,
+            "schema": {
+              "id": "string",
+              "tickIdx": "string",
+              "liquidityGross": "string",
+              "liquidityNet": "string",
+              "pool_address": "string",
+              "block_number": "int64"
+            },
+            "samples": [
+              {
+                "id": "0x8ad599c3a0ff1de082011efddc58f1908eb6e6d8#-887220",
+                "tickIdx": "-887220",
+                "liquidityGross": "1880881129863366",
+                "liquidityNet": "1880881129863366",
+                "pool_address": "0x8ad599c3a0ff1de082011efddc58f1908eb6e6d8",
+                "block_number": "23479243"
+              },
+              {
+                "id": "0x8ad599c3a0ff1de082011efddc58f1908eb6e6d8#-887160",
+                "tickIdx": "-887160",
+                "liquidityGross": "75847743082028",
+                "liquidityNet": "75847743082028",
+                "pool_address": "0x8ad599c3a0ff1de082011efddc58f1908eb6e6d8",
+                "block_number": "23479243"
+              },
+              {
+                "id": "0x8ad599c3a0ff1de082011efddc58f1908eb6e6d8#-361320",
+                "tickIdx": "-361320",
+                "liquidityGross": "652615279145960344747659",
+                "liquidityNet": "652615279145960344747659",
+                "pool_address": "0x8ad599c3a0ff1de082011efddc58f1908eb6e6d8",
+                "block_number": "23479243"
+              }
+            ]
+          },
+          "pool_state": {
+            "id": "0x8ad599c3a0ff1de082011efddc58f1908eb6e6d8",
+            "tick": "193047",
+            "sqrtPrice": "1232071054501541445862116418602340",
+            "liquidity": "3143208076718189697"
+          }
+        },
+        "26093718": {
+          "tick_snapshot": {
+            "path": "data/raw/ticks/USDC_WETH_3000_26093718.parquet",
+            "rows": 677,
+            "row_groups": 1,
+            "size_mib": 0.02,
+            "schema": {
+              "id": "string",
+              "tickIdx": "string",
+              "liquidityGross": "string",
+              "liquidityNet": "string",
+              "pool_address": "string",
+              "block_number": "int64"
+            },
+            "samples": [
+              {
+                "id": "0x8ad599c3a0ff1de082011efddc58f1908eb6e6d8#-887220",
+                "tickIdx": "-887220",
+                "liquidityGross": "7104680455833518",
+                "liquidityNet": "7104680455833518",
+                "pool_address": "0x8ad599c3a0ff1de082011efddc58f1908eb6e6d8",
+                "block_number": "26093718"
+              },
+              {
+                "id": "0x8ad599c3a0ff1de082011efddc58f1908eb6e6d8#-887160",
+                "tickIdx": "-887160",
+                "liquidityGross": "8533358678819",
+                "liquidityNet": "8533358678819",
+                "pool_address": "0x8ad599c3a0ff1de082011efddc58f1908eb6e6d8",
+                "block_number": "26093718"
+              },
+              {
+                "id": "0x8ad599c3a0ff1de082011efddc58f1908eb6e6d8#-327060",
+                "tickIdx": "-327060",
+                "liquidityGross": "505275",
+                "liquidityNet": "505275",
+                "pool_address": "0x8ad599c3a0ff1de082011efddc58f1908eb6e6d8",
+                "block_number": "26093718"
+              }
+            ]
+          },
+          "pool_state": {
+            "id": "0x8ad599c3a0ff1de082011efddc58f1908eb6e6d8",
+            "tick": "197367",
+            "sqrtPrice": "1529158610968118404341737439230123",
+            "liquidity": "4651527789254711317"
+          }
+        }
+      }
+    },
+    "USDC_USDT_100": {
+      "tick_snapshots": 54,
+      "pool_state_snapshots": 54,
+      "matched_snapshots": 54,
+      "expected_audited_snapshots": 54,
+      "matched_blocks": [
+        23479244,
+        23529308,
+        23579369,
+        23629353,
+        23679330,
+        23729379,
+        23779416,
+        23829403,
+        23879217,
+        23929199,
+        23978610,
+        24028576,
+        24078715,
+        24128865,
+        24179078,
+        24229220,
+        24279433,
+        24329609,
+        24379762,
+        24429808,
+        24479973,
+        24530203,
+        24580366,
+        24630502,
+        24680641,
+        24730831,
+        24781018,
+        24831243,
+        24881474,
+        24931741,
+        24982011,
+        25032241,
+        25082473,
+        25132713,
+        25182932,
+        25233132,
+        25283317,
+        25333532,
+        25383756,
+        25433931,
+        25484118,
+        25534314,
+        25584544,
+        25634762,
+        25684998,
+        25735197,
+        25785417,
+        25835630,
+        25885877,
+        25936089,
+        25986302,
+        26036456,
+        26086557,
+        26093729
+      ],
+      "tick_only_blocks": [],
+      "state_only_blocks": [],
+      "samples": {
+        "23479244": {
+          "tick_snapshot": {
+            "path": "data/raw/ticks/USDC_USDT_100_23479244.parquet",
+            "rows": 120,
+            "row_groups": 1,
+            "size_mib": 0.007,
+            "schema": {
+              "id": "string",
+              "tickIdx": "string",
+              "liquidityGross": "string",
+              "liquidityNet": "string",
+              "pool_address": "string",
+              "block_number": "int64"
+            },
+            "samples": [
+              {
+                "id": "0x3416cf6c708da44db2624d63ea0aaef7113527c6#-887272",
+                "tickIdx": "-887272",
+                "liquidityGross": "145446349630",
+                "liquidityNet": "145446349630",
+                "pool_address": "0x3416cf6c708da44db2624d63ea0aaef7113527c6",
+                "block_number": "23479244"
+              },
+              {
+                "id": "0x3416cf6c708da44db2624d63ea0aaef7113527c6#-116090",
+                "tickIdx": "-116090",
+                "liquidityGross": "6796846533",
+                "liquidityNet": "6796846533",
+                "pool_address": "0x3416cf6c708da44db2624d63ea0aaef7113527c6",
+                "block_number": "23479244"
+              },
+              {
+                "id": "0x3416cf6c708da44db2624d63ea0aaef7113527c6#-115137",
+                "tickIdx": "-115137",
+                "liquidityGross": "6796846533",
+                "liquidityNet": "-6796846533",
+                "pool_address": "0x3416cf6c708da44db2624d63ea0aaef7113527c6",
+                "block_number": "23479244"
+              }
+            ]
+          },
+          "pool_state": {
+            "id": "0x3416cf6c708da44db2624d63ea0aaef7113527c6",
+            "tick": "-4",
+            "sqrtPrice": "79213554699176746734474261975",
+            "liquidity": "45166509057043498"
+          }
+        },
+        "26093729": {
+          "tick_snapshot": {
+            "path": "data/raw/ticks/USDC_USDT_100_26093729.parquet",
+            "rows": 138,
+            "row_groups": 1,
+            "size_mib": 0.007,
+            "schema": {
+              "id": "string",
+              "tickIdx": "string",
+              "liquidityGross": "string",
+              "liquidityNet": "string",
+              "pool_address": "string",
+              "block_number": "int64"
+            },
+            "samples": [
+              {
+                "id": "0x3416cf6c708da44db2624d63ea0aaef7113527c6#-887272",
+                "tickIdx": "-887272",
+                "liquidityGross": "5113447484034",
+                "liquidityNet": "5113447484034",
+                "pool_address": "0x3416cf6c708da44db2624d63ea0aaef7113527c6",
+                "block_number": "26093729"
+              },
+              {
+                "id": "0x3416cf6c708da44db2624d63ea0aaef7113527c6#-116090",
+                "tickIdx": "-116090",
+                "liquidityGross": "6796846533",
+                "liquidityNet": "6796846533",
+                "pool_address": "0x3416cf6c708da44db2624d63ea0aaef7113527c6",
+                "block_number": "26093729"
+              },
+              {
+                "id": "0x3416cf6c708da44db2624d63ea0aaef7113527c6#-115137",
+                "tickIdx": "-115137",
+                "liquidityGross": "6796846533",
+                "liquidityNet": "-6796846533",
+                "pool_address": "0x3416cf6c708da44db2624d63ea0aaef7113527c6",
+                "block_number": "26093729"
+              }
+            ]
+          },
+          "pool_state": {
+            "id": "0x3416cf6c708da44db2624d63ea0aaef7113527c6",
+            "tick": "5",
+            "sqrtPrice": "79248636047599600648032613555",
+            "liquidity": "53500239039203831"
+          }
+        }
+      }
+    },
+    "USDC_USDT_500": {
+      "tick_snapshots": 54,
+      "pool_state_snapshots": 54,
+      "matched_snapshots": 54,
+      "expected_audited_snapshots": 54,
+      "matched_blocks": [
+        23479388,
+        23529168,
+        23579247,
+        23629243,
+        23679252,
+        23729381,
+        23778732,
+        23828839,
+        23879150,
+        23929148,
+        23978562,
+        24028194,
+        24078695,
+        24128796,
+        24179001,
+        24229132,
+        24279100,
+        24329592,
+        24379600,
+        24429338,
+        24479756,
+        24530093,
+        24580280,
+        24630440,
+        24680536,
+        24730802,
+        24780559,
+        24831062,
+        24881458,
+        24931318,
+        24981368,
+        25031638,
+        25082238,
+        25132240,
+        25182772,
+        25233134,
+        25282883,
+        25332893,
+        25383664,
+        25433787,
+        25483689,
+        25533961,
+        25584515,
+        25634122,
+        25684669,
+        25733963,
+        25785157,
+        25835208,
+        25885674,
+        25935939,
+        25986095,
+        26036244,
+        26086490,
+        26092857
+      ],
+      "tick_only_blocks": [],
+      "state_only_blocks": [],
+      "samples": {
+        "23479388": {
+          "tick_snapshot": {
+            "path": "data/raw/ticks/USDC_USDT_500_23479388.parquet",
+            "rows": 50,
+            "row_groups": 1,
+            "size_mib": 0.005,
+            "schema": {
+              "id": "string",
+              "tickIdx": "string",
+              "liquidityGross": "string",
+              "liquidityNet": "string",
+              "pool_address": "string",
+              "block_number": "int64"
+            },
+            "samples": [
+              {
+                "id": "0x7858e59e0c01ea06df3af3d20ac7b0003275d4bf#-887270",
+                "tickIdx": "-887270",
+                "liquidityGross": "1706266100",
+                "liquidityNet": "1706266100",
+                "pool_address": "0x7858e59e0c01ea06df3af3d20ac7b0003275d4bf",
+                "block_number": "23479388"
+              },
+              {
+                "id": "0x7858e59e0c01ea06df3af3d20ac7b0003275d4bf#-13890",
+                "tickIdx": "-13890",
+                "liquidityGross": "4003593903",
+                "liquidityNet": "4003593903",
+                "pool_address": "0x7858e59e0c01ea06df3af3d20ac7b0003275d4bf",
+                "block_number": "23479388"
+              },
+              {
+                "id": "0x7858e59e0c01ea06df3af3d20ac7b0003275d4bf#-13880",
+                "tickIdx": "-13880",
+                "liquidityGross": "4003593903",
+                "liquidityNet": "-4003593903",
+                "pool_address": "0x7858e59e0c01ea06df3af3d20ac7b0003275d4bf",
+                "block_number": "23479388"
+              }
+            ]
+          },
+          "pool_state": {
+            "id": "0x7858e59e0c01ea06df3af3d20ac7b0003275d4bf",
+            "tick": "-7",
+            "sqrtPrice": "79201600387679021810065273594",
+            "liquidity": "709265545618359"
+          }
+        },
+        "26092857": {
+          "tick_snapshot": {
+            "path": "data/raw/ticks/USDC_USDT_500_26092857.parquet",
+            "rows": 48,
+            "row_groups": 1,
+            "size_mib": 0.005,
+            "schema": {
+              "id": "string",
+              "tickIdx": "string",
+              "liquidityGross": "string",
+              "liquidityNet": "string",
+              "pool_address": "string",
+              "block_number": "int64"
+            },
+            "samples": [
+              {
+                "id": "0x7858e59e0c01ea06df3af3d20ac7b0003275d4bf#-887270",
+                "tickIdx": "-887270",
+                "liquidityGross": "1705866235",
+                "liquidityNet": "1705866235",
+                "pool_address": "0x7858e59e0c01ea06df3af3d20ac7b0003275d4bf",
+                "block_number": "26092857"
+              },
+              {
+                "id": "0x7858e59e0c01ea06df3af3d20ac7b0003275d4bf#-6930",
+                "tickIdx": "-6930",
+                "liquidityGross": "341542990",
+                "liquidityNet": "341542990",
+                "pool_address": "0x7858e59e0c01ea06df3af3d20ac7b0003275d4bf",
+                "block_number": "26092857"
+              },
+              {
+                "id": "0x7858e59e0c01ea06df3af3d20ac7b0003275d4bf#-2230",
+                "tickIdx": "-2230",
+                "liquidityGross": "849025702",
+                "liquidityNet": "849025702",
+                "pool_address": "0x7858e59e0c01ea06df3af3d20ac7b0003275d4bf",
+                "block_number": "26092857"
+              }
+            ]
+          },
+          "pool_state": {
+            "id": "0x7858e59e0c01ea06df3af3d20ac7b0003275d4bf",
+            "tick": "3",
+            "sqrtPrice": "79241854979513404187312539280",
+            "liquidity": "201147268542192"
+          }
+        }
+      }
+    },
+    "WBTC_WETH_500": {
+      "tick_snapshots": 54,
+      "pool_state_snapshots": 54,
+      "matched_snapshots": 54,
+      "expected_audited_snapshots": 54,
+      "matched_blocks": [
+        23479256,
+        23529299,
+        23579370,
+        23629354,
+        23679325,
+        23729386,
+        23779423,
+        23829421,
+        23879216,
+        23929205,
+        23978632,
+        24028609,
+        24078748,
+        24128880,
+        24179073,
+        24229212,
+        24279429,
+        24329613,
+        24379758,
+        24429809,
+        24479971,
+        24530149,
+        24580346,
+        24630489,
+        24680638,
+        24730837,
+        24781023,
+        24831246,
+        24881482,
+        24931738,
+        24981990,
+        25032254,
+        25082484,
+        25132713,
+        25182941,
+        25233131,
+        25283313,
+        25333529,
+        25383692,
+        25433933,
+        25484120,
+        25534320,
+        25584537,
+        25634758,
+        25684983,
+        25735157,
+        25785423,
+        25835655,
+        25885873,
+        25936051,
+        25986306,
+        26036448,
+        26086521,
+        26093724
+      ],
+      "tick_only_blocks": [],
+      "state_only_blocks": [],
+      "samples": {
+        "23479256": {
+          "tick_snapshot": {
+            "path": "data/raw/ticks/WBTC_WETH_500_23479256.parquet",
+            "rows": 366,
+            "row_groups": 1,
+            "size_mib": 0.011,
+            "schema": {
+              "id": "string",
+              "tickIdx": "string",
+              "liquidityGross": "string",
+              "liquidityNet": "string",
+              "pool_address": "string",
+              "block_number": "int64"
+            },
+            "samples": [
+              {
+                "id": "0x4585fe77225b41b697c938b018e2ac67ac5a20c0#-887270",
+                "tickIdx": "-887270",
+                "liquidityGross": "290256230149167",
+                "liquidityNet": "290256230149167",
+                "pool_address": "0x4585fe77225b41b697c938b018e2ac67ac5a20c0",
+                "block_number": "23479256"
+              },
+              {
+                "id": "0x4585fe77225b41b697c938b018e2ac67ac5a20c0#115130",
+                "tickIdx": "115130",
+                "liquidityGross": "6783676710783",
+                "liquidityNet": "6783676710783",
+                "pool_address": "0x4585fe77225b41b697c938b018e2ac67ac5a20c0",
+                "block_number": "23479256"
+              },
+              {
+                "id": "0x4585fe77225b41b697c938b018e2ac67ac5a20c0#185740",
+                "tickIdx": "185740",
+                "liquidityGross": "8011857382663",
+                "liquidityNet": "8011857382663",
+                "pool_address": "0x4585fe77225b41b697c938b018e2ac67ac5a20c0",
+                "block_number": "23479256"
+              }
+            ]
+          },
+          "pool_state": {
+            "id": "0x4585fe77225b41b697c938b018e2ac67ac5a20c0",
+            "tick": "263418",
+            "sqrtPrice": "41557849228002184350344937253620994",
+            "liquidity": "16940344199766666"
+          }
+        },
+        "26093724": {
+          "tick_snapshot": {
+            "path": "data/raw/ticks/WBTC_WETH_500_26093724.parquet",
+            "rows": 633,
+            "row_groups": 1,
+            "size_mib": 0.018,
+            "schema": {
+              "id": "string",
+              "tickIdx": "string",
+              "liquidityGross": "string",
+              "liquidityNet": "string",
+              "pool_address": "string",
+              "block_number": "int64"
+            },
+            "samples": [
+              {
+                "id": "0x4585fe77225b41b697c938b018e2ac67ac5a20c0#-887270",
+                "tickIdx": "-887270",
+                "liquidityGross": "612692157846355",
+                "liquidityNet": "612692157846355",
+                "pool_address": "0x4585fe77225b41b697c938b018e2ac67ac5a20c0",
+                "block_number": "26093724"
+              },
+              {
+                "id": "0x4585fe77225b41b697c938b018e2ac67ac5a20c0#-887220",
+                "tickIdx": "-887220",
+                "liquidityGross": "224110246501",
+                "liquidityNet": "224110246501",
+                "pool_address": "0x4585fe77225b41b697c938b018e2ac67ac5a20c0",
+                "block_number": "26093724"
+              },
+              {
+                "id": "0x4585fe77225b41b697c938b018e2ac67ac5a20c0#115130",
+                "tickIdx": "115130",
+                "liquidityGross": "6783676710783",
+                "liquidityNet": "6783676710783",
+                "pool_address": "0x4585fe77225b41b697c938b018e2ac67ac5a20c0",
+                "block_number": "26093724"
+              }
+            ]
+          },
+          "pool_state": {
+            "id": "0x4585fe77225b41b697c938b018e2ac67ac5a20c0",
+            "tick": "264647",
+            "sqrtPrice": "44190967623450650312899583047923199",
+            "liquidity": "171875251025750280"
+          }
+        }
+      }
+    },
+    "WBTC_WETH_3000": {
+      "tick_snapshots": 54,
+      "pool_state_snapshots": 54,
+      "matched_snapshots": 54,
+      "expected_audited_snapshots": 54,
+      "matched_blocks": [
+        23479420,
+        23529314,
+        23579233,
+        23629359,
+        23679332,
+        23729360,
+        23779396,
+        23829416,
+        23879212,
+        23929187,
+        23978564,
+        24028421,
+        24078682,
+        24128798,
+        24179075,
+        24229203,
+        24279415,
+        24329598,
+        24379700,
+        24429748,
+        24479811,
+        24530089,
+        24580316,
+        24629856,
+        24680470,
+        24730702,
+        24780930,
+        24831208,
+        24881324,
+        24931716,
+        24981804,
+        25032160,
+        25082263,
+        25132424,
+        25182877,
+        25232969,
+        25283200,
+        25333374,
+        25383333,
+        25433706,
+        25483609,
+        25534179,
+        25583988,
+        25634718,
+        25684872,
+        25734909,
+        25785257,
+        25835501,
+        25885847,
+        25935503,
+        25986149,
+        26036227,
+        26086507,
+        26093668
+      ],
+      "tick_only_blocks": [],
+      "state_only_blocks": [],
+      "samples": {
+        "23479420": {
+          "tick_snapshot": {
+            "path": "data/raw/ticks/WBTC_WETH_3000_23479420.parquet",
+            "rows": 453,
+            "row_groups": 1,
+            "size_mib": 0.015,
+            "schema": {
+              "id": "string",
+              "tickIdx": "string",
+              "liquidityGross": "string",
+              "liquidityNet": "string",
+              "pool_address": "string",
+              "block_number": "int64"
+            },
+            "samples": [
+              {
+                "id": "0xcbcdf9626bc03e24f779434178a73a0b4bad62ed#-887220",
+                "tickIdx": "-887220",
+                "liquidityGross": "515244484428169",
+                "liquidityNet": "515244484428169",
+                "pool_address": "0xcbcdf9626bc03e24f779434178a73a0b4bad62ed",
+                "block_number": "23479420"
+              },
+              {
+                "id": "0xcbcdf9626bc03e24f779434178a73a0b4bad62ed#-327060",
+                "tickIdx": "-327060",
+                "liquidityGross": "152",
+                "liquidityNet": "152",
+                "pool_address": "0xcbcdf9626bc03e24f779434178a73a0b4bad62ed",
+                "block_number": "23479420"
+              },
+              {
+                "id": "0xcbcdf9626bc03e24f779434178a73a0b4bad62ed#-326940",
+                "tickIdx": "-326940",
+                "liquidityGross": "152",
+                "liquidityNet": "-152",
+                "pool_address": "0xcbcdf9626bc03e24f779434178a73a0b4bad62ed",
+                "block_number": "23479420"
+              }
+            ]
+          },
+          "pool_state": {
+            "id": "0xcbcdf9626bc03e24f779434178a73a0b4bad62ed",
+            "tick": "263425",
+            "sqrtPrice": "41571426494661218877219902465211756",
+            "liquidity": "66524604845292275"
+          }
+        },
+        "26093668": {
+          "tick_snapshot": {
+            "path": "data/raw/ticks/WBTC_WETH_3000_26093668.parquet",
+            "rows": 445,
+            "row_groups": 1,
+            "size_mib": 0.014,
+            "schema": {
+              "id": "string",
+              "tickIdx": "string",
+              "liquidityGross": "string",
+              "liquidityNet": "string",
+              "pool_address": "string",
+              "block_number": "int64"
+            },
+            "samples": [
+              {
+                "id": "0xcbcdf9626bc03e24f779434178a73a0b4bad62ed#-887220",
+                "tickIdx": "-887220",
+                "liquidityGross": "425321556149294",
+                "liquidityNet": "425321556149294",
+                "pool_address": "0xcbcdf9626bc03e24f779434178a73a0b4bad62ed",
+                "block_number": "26093668"
+              },
+              {
+                "id": "0xcbcdf9626bc03e24f779434178a73a0b4bad62ed#-327060",
+                "tickIdx": "-327060",
+                "liquidityGross": "152",
+                "liquidityNet": "152",
+                "pool_address": "0xcbcdf9626bc03e24f779434178a73a0b4bad62ed",
+                "block_number": "26093668"
+              },
+              {
+                "id": "0xcbcdf9626bc03e24f779434178a73a0b4bad62ed#-326940",
+                "tickIdx": "-326940",
+                "liquidityGross": "152",
+                "liquidityNet": "-152",
+                "pool_address": "0xcbcdf9626bc03e24f779434178a73a0b4bad62ed",
+                "block_number": "26093668"
+              }
+            ]
+          },
+          "pool_state": {
+            "id": "0xcbcdf9626bc03e24f779434178a73a0b4bad62ed",
+            "tick": "264666",
+            "sqrtPrice": "44234030184164186924619745653579873",
+            "liquidity": "40350397003860945"
+          }
+        }
+      }
+    }
+  },
+  "previous_audit": {
+    "status": "PASS",
+    "total_events": 3738906,
+    "verified_weeks": 318,
+    "finished_at": "2026-12-01T05:15:25.453988+00:00",
+    "limitations": [
+      "Collect events unavailable",
+      "Independent RPC verification not performed",
+      "Some hourly aggregates are missing",
+      "USD values use subgraph pricing",
+      "Pool selection uses full-period activity",
+      "State checkpoints do not prove completeness of every swap"
+    ]
+  },
+  "data_period": {
+    "start": "2025-10-01T00:00:00+00:00",
+    "end": "2026-10-01T00:00:00+00:00",
+    "pinned_block": 26528311
+  },
+  "issues": [],
+  "warnings": [
+    "USDC_WETH_500: additional historical snapshots found.",
+    "USDC_WETH_500: unmatched historical snapshot files.",
+    "USDC_WETH_3000: unmatched historical snapshot files.",
+    "00_Data_Engineering.ipynb was not found in the inspected notebook directories."
+  ],
+  "status": "PASS_WITH_WARNINGS",
+  "scope": "Schema and file inventory inspection only. No full event replay or historical swap validation has been performed in this step.",
+  "publication_note": "Unrelated notebook directory listings and local environment metadata omitted from this public copy."
+}

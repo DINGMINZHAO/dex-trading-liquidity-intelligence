@@ -1,5 +1,24 @@
 # DEX Trading & Liquidity Intelligence
 
+## Research update — December 2, 2026
+
+The project is expanding from the original Q3 two-pool study into a full-year, six-pool Uniswap V3 market-state and quantitative execution research platform.
+
+**Phase I: Market State & Execution Engine (in progress)**
+
+- Reconstructed historical market states from 3,738,906 indexed Swap, Mint and Burn events across six pools, October 2025–September 2026.
+- Reconciled all 318 weekly partitions against historical checkpoints and produced 52,560 hourly states.
+- Built exact sparse liquidity surfaces and explored spatial concentration, temporal persistence, extreme liquidity and cross-pool heterogeneity.
+- Completed the full-year exploratory analysis; market depth, multi-tick execution simulation and empirical execution validation remain in development.
+
+[Read the Phase I progress report](reports/phase1/README.md) · [Market state notebook](notebooks/01_Market_State_Engine.ipynb) · [Cross-pool statistics](reports/phase1/cross_pool_summary.csv)
+
+![Full-year Uniswap V3 liquidity surfaces](reports/figures/phase1/05_full_year_liquidity_surfaces_3d.png)
+
+The original Q3 research and dashboard are retained below.
+
+---
+
 *Trading, liquidity, and fee-tier competition in Uniswap V3*
 
 Hi, welcome! 👋

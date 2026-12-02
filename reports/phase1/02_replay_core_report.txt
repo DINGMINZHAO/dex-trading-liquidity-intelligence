@@ -1,0 +1,121 @@
+{
+  "step": "1.2A — Checkpoint Registry & Replay Core",
+  "started_at": "2026-12-02T06:32:24.087438+00:00",
+  "status": "PASS",
+  "pools": {
+    "USDC_WETH_500": {
+      "verified_weeks": 53,
+      "trusted_snapshots": 54,
+      "initial_block": 23479243,
+      "last_block": 26093736,
+      "event_counts": {
+        "swaps": 2115778,
+        "mints": 42282,
+        "burns": 52947
+      }
+    },
+    "USDC_WETH_3000": {
+      "verified_weeks": 53,
+      "trusted_snapshots": 54,
+      "initial_block": 23479243,
+      "last_block": 26093718,
+      "event_counts": {
+        "swaps": 229690,
+        "mints": 11767,
+        "burns": 19395
+      }
+    },
+    "USDC_USDT_100": {
+      "verified_weeks": 53,
+      "trusted_snapshots": 54,
+      "initial_block": 23479244,
+      "last_block": 26093729,
+      "event_counts": {
+        "swaps": 463937,
+        "mints": 11021,
+        "burns": 11740
+      }
+    },
+    "USDC_USDT_500": {
+      "verified_weeks": 53,
+      "trusted_snapshots": 54,
+      "initial_block": 23479388,
+      "last_block": 26092857,
+      "event_counts": {
+        "swaps": 20415,
+        "mints": 461,
+        "burns": 537
+      }
+    },
+    "WBTC_WETH_500": {
+      "verified_weeks": 53,
+      "trusted_snapshots": 54,
+      "initial_block": 23479256,
+      "last_block": 26093724,
+      "event_counts": {
+        "swaps": 654884,
+        "mints": 7460,
+        "burns": 8203
+      }
+    },
+    "WBTC_WETH_3000": {
+      "verified_weeks": 53,
+      "trusted_snapshots": 54,
+      "initial_block": 23479420,
+      "last_block": 26093668,
+      "event_counts": {
+        "swaps": 74885,
+        "mints": 5647,
+        "burns": 7857
+      }
+    }
+  },
+  "replay_module": {
+    "path": "/content/drive/MyDrive/DEX_Liquidity_Intelligence/outputs/phase1/modules/replay_core.py",
+    "source_notebook": "/content/drive/MyDrive/DEX_Liquidity_Intelligence/notebooks/00_Data_Engineering.ipynb",
+    "source_sha256": "fb54060cb2dc7ff40b3e54c57d8e4542518871c71eb0f3d77ff93e48beee615e",
+    "functions": [
+      "require",
+      "tick_map",
+      "load_snapshot",
+      "replay",
+      "reconcile"
+    ]
+  },
+  "registry": {
+    "path": "/content/drive/MyDrive/DEX_Liquidity_Intelligence/outputs/phase1/data/checkpoint_registry.json",
+    "verified_weeks": 318,
+    "trusted_snapshots": 324
+  },
+  "pilot_replay": {
+    "pool": "USDC_WETH_500",
+    "start": "2025-10-01",
+    "end_exclusive": "2025-10-08",
+    "base_block": 23479243,
+    "target_block": 23529317,
+    "event_counts": {
+      "swaps": 33363,
+      "mints": 856,
+      "burns": 1012
+    },
+    "total_events": 35231,
+    "initial_initialized_ticks": 1478,
+    "final_initialized_ticks": 1474,
+    "reconstructed_tick": 192311,
+    "expected_tick": 192311,
+    "reconstructed_sqrt_price_x96": "1187580592397520090819390143111864",
+    "expected_sqrt_price_x96": "1187580592397520090819390143111864",
+    "reconstructed_active_liquidity": "1588910440262542344",
+    "expected_active_liquidity": "1588910440262542344",
+    "checks": {
+      "all_ticks_exact_match": true,
+      "active_liquidity_exact_match": true,
+      "price_exact_match": true,
+      "tick_exact_match": true,
+      "net_sum_zero": true,
+      "nonnegative_liquidity": true,
+      "gross_ge_abs_net": true
+    }
+  },
+  "finished_at": "2026-12-02T06:35:18.954330+00:00"
+}
