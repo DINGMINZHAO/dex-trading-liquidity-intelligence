@@ -1,91 +1,116 @@
 # Phase I — Market State & Execution Engine
 
-**Research checkpoint: December 2, 2026 · In progress**
+**Research checkpoint: December 3, 2026 · Core development completed; empirical validation limitations retained**
 
-This update extends the original two-pool Q3 study to six Ethereum Uniswap V3 pools over October 1, 2025 to October 1, 2026 (end exclusive, UTC). It develops an event-driven representation of historical liquidity and examines its empirical structure before designing execution and forecasting models.
+## 1. Research objective and coverage
 
-## Completed work
+Reconstruct a historically queryable market state for six Ethereum Uniswap V3 pools and develop a deterministic execution environment for subsequent liquidity forecasting and quantitative execution research.
 
-| Stage | Result |
+The sample spans October 1, 2025–October 1, 2026 (end exclusive, UTC): USDC/WETH (0.05%, 0.30%), USDC/USDT (0.01%, 0.05%), and WBTC/WETH (0.05%, 0.30%).
+
+| Stage | Evidence |
 |---|---|
-| Data interface | PASS with documented warnings; six pools and historical data schemas audited |
-| Trusted checkpoint registry and replay core | 318 weekly records, 324 trusted snapshots; seven pilot reconciliation checks passed |
-| Historical market state engine | 126/126 sampled validation checks passed across six pools; block and log-index queries |
-| Liquidity surface pilot | 168 hourly observations; 35,231 events; seven exact reconciliation checks |
-| Full-year reconstruction | 318/318 weekly reconciliations; 3,738,906 source events; 52,560 hourly states |
-| Full-year EDA | 29,476,713 sparse interval records; 111.001 MiB of reconstructed state data; PASS |
+| Data interface | PASS with documented warnings |
+| Checkpoints and replay core | 324 trusted snapshots, 318 weekly partitions |
+| Historical state engine | 126/126 pilot checks |
+| Full-year liquidity surface | 3,738,906 events; 52,560 hourly states; 29,476,713 sparse interval rows |
+| Liquidity dynamics decomposition | 436,746 nonzero active-liquidity events; 52,560 hourly reconciliations |
+| Shock duration | 10,045 complete high-active-liquidity episodes |
+| Market depth pilot | 19 mathematical tests; 304 historical quotes |
+| Full-year market depth | 840,960 quotes; 5,088 exact reference comparisons |
+| Execution simulator | 438 synthetic tests; 228 inverse checks; 76 interior checks; 304 historical scenarios |
+| Empirical replay | 23,560 real swaps; 23,207 blind exact matches; 353 conditional matches; zero unresolved |
 
-The historical state is reconstructed from trusted end-of-block snapshots and ordered Swap, Mint and Burn events. Liquidity is stored in sparse tick intervals with exact raw integer values. The hourly samples exclude events at the sampling timestamp. The event-level query engine retains finer-grained state access; hourly snapshots do not capture all intra-hour changes.
+## 2. Market state and liquidity dynamics
 
-## Main empirical observations
-
-| Pool | Maximum active L / annual median | 1h log-active-L ACF | Median local concentration | Observed high-L episodes |
-|---|---:|---:|---:|---:|
-| USDC/WETH 0.05% | 32.92 | 0.955 | 10.46% | 28 |
-| USDC/WETH 0.30% | 13.10 | 0.971 | 10.28% | 2 |
-| USDC/USDT 0.01% | 3.90 | 0.973 | 98.34% | 1 |
-| USDC/USDT 0.05% | 2.07 | 0.973 | 81.61% | 7 |
-| WBTC/WETH 0.05% | 120.05 | 0.891 | 12.01% | 15 |
-| WBTC/WETH 0.30% | 5.99 | 0.988 | 10.61% | 1 |
-
-Local concentration measures the share of integrated liquidity in the ±50 log-price-bps band within ±500 log-price bps of the current market price. This is a spatial statistic, not capital share or executable depth. High-L episodes are consecutive hourly observations at least five times the preceding 168-hour rolling median (minimum 24 preceding observations); these are not measured event-level durations.
-
-The results indicate substantial cross-pool heterogeneity, strong persistence in sampled active liquidity and occasional extreme values. Stablecoin pools show especially concentrated liquidity near the market price. High autocorrelation is not evidence of out-of-sample forecasting performance; extreme observations do not by themselves establish a heavy-tailed distribution.
-
-## Figures
-
-All annual visualizations are descriptive. Normalization uses each pool's positive median active liquidity over the full sample. Daily aggregation and smoothing are used only for display, never as inputs to execution or quantitative decisions.
-
-### Absolute-price liquidity surfaces
-
-![Absolute price liquidity heatmaps](../figures/phase1/01_absolute_liquidity_heatmaps.png)
-
-### Market-centered liquidity surfaces
-
-![Relative price liquidity heatmaps](../figures/phase1/02_relative_liquidity_heatmaps.png)
-
-### Spatial profiles
-
-![Cross-pool liquidity profiles](../figures/phase1/03_cross_pool_liquidity_profiles.png)
-
-### Active liquidity dynamics
-
-![Active liquidity dynamics](../figures/phase1/04_active_liquidity_dynamics.png)
-
-### Full-year 3D surfaces
+The state engine reconstructs initialized tick liquidity and pool price from end-of-block checkpoints and ordered Swap, Mint and Burn events. Hourly snapshots exclude events at the sampling timestamp. Sparse intervals retain the exact piecewise liquidity function at each sample, while the execution engine retains initialized tick boundaries and bitmap traversal.
 
 ![Full-year liquidity surfaces](../figures/phase1/05_full_year_liquidity_surfaces_3d.png)
 
-## Proposed mechanism decomposition (not yet implemented)
+The annual EDA identifies substantial cross-pool heterogeneity, concentrated stablecoin liquidity and persistence in hourly active liquidity. Spatial statistics are not capital shares or executable depth. Visualization uses normalization, daily aggregation or smoothing for display only.
 
-Active liquidity can change either because the market price crosses an existing liquidity interval or because LPs modify the liquidity distribution through Mint and Burn.
+### Event-level decomposition and transient liquidity
 
-At two sampled times, an algebraic decomposition is
+Ordered event attribution distinguishes changes in active liquidity caused by price movement through the existing liquidity distribution from changes caused by LP Mint/Burn activity. The sum of absolute LP-driven changes accounts for the majority of gross active-liquidity variation in every pool; this is a mechanical decomposition, not causal inference.
 
-```text
-Delta active L = [L(P_t, t-1) - L(P_{t-1}, t-1)]
-               + [L(P_t, t)   - L(P_t, t-1)]
-```
+![Active liquidity contributions](../figures/phase1/06_active_liquidity_contributions.png)
 
-The first term moves the price while holding the previous surface fixed; the second updates the surface at the new price. This endpoint decomposition is ordering-dependent. Ordered event-level attribution can distinguish actual Swap-driven and Mint/Burn-driven changes. Neither this decomposition nor a forecasting model has been empirically evaluated yet.
+Using the preceding 168 hourly observations (minimum 24) and a five-times-median threshold, the event-level duration study finds 10,045 complete high-active-liquidity episodes: 9,731 with zero elapsed block-timestamp duration (96.87%) and 314 with positive duration. Of all episodes, 8,970 have a same-block Mint-start/Burn-end signature. Such signatures are compatible with transient liquidity provision, not proof of a specific JIT strategy or participant identity.
 
-## Reproducibility and files
+Among positive-duration episodes, fixed 60-, 15-, 5- and 1-minute sampling grids capture 68, 137, 188 and 270 episodes respectively. Even minute sampling cannot capture zero-timestamp episodes. Event-level execution state is therefore retained.
 
-- [Data engineering notebook](../../notebooks/00_Data_Engineering.ipynb): historical acquisition and audits; requires the configured The Graph API credential for acquisition.
-- [Market state notebook](../../notebooks/01_Market_State_Engine.ipynb): eight cells, in execution order, covering today's work.
-- [Replay core](../../outputs/phase1/modules/replay_core.py) and [market state engine](../../outputs/phase1/modules/market_state_engine.py): generated Python modules.
-- [Full-year reconstruction report](07_full_year_liquidity_surface.txt), [EDA report](08_liquidity_surface_eda.txt), [cross-pool CSV](cross_pool_summary.csv): machine-readable results.
-- The numbered reports in this directory record the intermediate validation steps.
+![Liquidity shock duration](../figures/phase1/08_liquidity_shock_durations.png)
 
-Both public notebooks omit execution outputs and transient Colab metadata. The original acquisition notebook's cell order is preserved for AST extraction; the market-state notebook is arranged in logical execution order. Published notebook file hashes therefore differ from the original private copies.
+![Sampling sensitivity](../figures/phase1/09_sampling_sensitivity.png)
 
-The notebooks use a Google Drive project directory and assume access to the original datasets, acquisition configuration, validation reports and weekly acquisition checkpoints. These data files are not included in Git. API keys should remain in Colab Secrets or environment configuration. Existing research data must be restored before running the market-state notebook.
+## 3. Market depth
 
-## Next steps
+The market-depth engine traverses initialized ticks and empty bitmap-word boundaries, computes exact raw token amounts and per-step fee rounding, and evaluates both trading directions. Depth is the token1 quantity traded valued at the initial spot price, expressed in token0 units, not necessarily USD. Annual statistics use arithmetic relative price thresholds.
 
-1. Investigate liquidity shock durations and distinguish price-movement effects from LP reallocation using event ordering.
-2. Determine whether finer sampling is justified by observed durations.
-3. Develop token-denominated market depth and the multi-tick historical execution simulator.
-4. Validate simulated execution against observed swaps before any predictive or trading model.
+| Pool | Median +50 bps buy depth | Median -50 bps sell depth | Median hourly buy depth ratio D10/D100 |
+|---|---:|---:|---:|
+| USDC/WETH 0.05% | 472,580 USDC | 480,206 USDC | 10.07% |
+| USDC/WETH 0.30% | 191,775 USDC | 189,454 USDC | 10.06% |
+| USDC/USDT 0.01% | 13,649,524 USDC | 9,668,821 USDC | 87.95% |
+| USDC/USDT 0.05% | 294,459 USDC | 196,231 USDC | 47.61% |
+| WBTC/WETH 0.05% | 7.98 WBTC | 8.22 WBTC | 10.08% |
+| WBTC/WETH 0.30% | 2.17 WBTC | 2.09 WBTC | 10.01% |
 
-No AI forecasting, strategy backtest or execution validation result is claimed in this checkpoint. Source data come from The Graph and are not independently reconciled against full RPC logs; weekly endpoint agreement alone cannot establish complete event capture. Gas, MEV and external market prices remain outside the current analysis.
+The lower-fee pools have larger +50 bps buy depth in 64.53%, 100%, and 75.76% of paired hours for USDC/WETH, USDC/USDT, and WBTC/WETH respectively. These comparisons use contemporaneous but not necessarily identical pool prices. Depth alone does not determine optimal routing.
+
+The +/-50 bps depth-imbalance ACF at 24 hours is 0.078–0.104 for USDC/WETH, 0.876–0.922 for USDC/USDT, and 0.177–0.217 for WBTC/WETH. Persistence may reflect slow-changing regimes; it is not established directional alpha.
+
+![Annual depth profiles](../figures/phase1/12_annual_depth_profiles.png)
+
+![Depth imbalance dynamics](../figures/phase1/13_depth_imbalance_dynamics.png)
+
+## 4. Historical execution simulator
+
+The simulator inverts the depth problem: given a specified input or output amount and a historical pre-trade state, calculate consumed input, output, fee, final price, tick, and cost relative to initial pool spot. It supports price limits, multi-tick execution and pool-level partial fills.
+
+The pilot covers 19 historical states and 304 hypothetical orders (152 exact-input and 152 exact-output), with 288 fully specified amounts filled and 16 partial fills at the chosen 500 bps terminal price limit. A completed exact-input amount can yield zero output for tiny orders. Router constraints may cause a real transaction to revert.
+
+At the middle historical USDC/WETH state, a hypothetical 1 million USDC exact-input purchase in the 0.05% pool has a total cost of 61.03 bps, including 56.00 bps average price-impact cost. The cost in the 0.30% pool at its own sampled state is 172.07 bps. These are counterfactual quotes, not realized trading profits or a common-price venue ranking.
+
+![Execution cost curves](../figures/phase1/14_execution_cost_curves.png)
+
+![Cost decomposition](../figures/phase1/15_execution_cost_decomposition.png)
+
+## 5. Empirical execution validation
+
+Replay the full indexed event history, using strictly pre-swap states and advancing with observed post-swap states to avoid propagation of simulation errors. Sample up to 64 uniform swaps, eight largest absolute token0 amounts and eight largest tick displacements per pool-week, then deduplicate while retaining sample flags.
+
+Blind replay tests observed executed input and output separately without supplying the observed terminal price. An exact match requires both signed raw token amounts, sqrtPriceX96 and final tick to match. For blind failures, conditional replay uses the observed terminal price as a hypothetical limit.
+
+| Pool | Sample | Blind matches | Conditional matches |
+|---|---:|---:|---:|
+| USDC/WETH 0.05% | 3,979 | 3,861 | 118 |
+| USDC/WETH 0.30% | 3,904 | 3,802 | 102 |
+| USDC/USDT 0.01% | 4,060 | 4,039 | 21 |
+| USDC/USDT 0.05% | 3,840 | 3,836 | 4 |
+| WBTC/WETH 0.05% | 3,926 | 3,856 | 70 |
+| WBTC/WETH 0.30% | 3,851 | 3,813 | 38 |
+| **Total** | **23,560** | **23,207 (98.50%)** | **353 (1.50%)** |
+
+![Empirical execution validation](../figures/phase1/16_empirical_validation.png)
+
+The 20,332 random-sample observations yield a population-weighted blind match estimate of 97.75%, using pool-week sampling weights. All six pools exceed 95% blind matching in both large-order and large-tick-move stress samples. The empirical pipeline status is PASS, while strict validation status is REVIEW_REQUIRED because not every swap matches blindly. The additional conditional matches are evidence of arithmetic compatibility, not independent prediction or identification of the original order mode or price limit. No unresolved sample, data-conversion issue or candidate exception was reported.
+
+## 6. Reproducibility
+
+- [Data engineering notebook](../../notebooks/00_Data_Engineering.ipynb) — acquisition and audits.
+- [Market-state and execution notebook](../../notebooks/01_Market_State_Engine.ipynb) — all 14 cells in logical execution order.
+- Core modules: [Replay](../../outputs/phase1/modules/replay_core.py), [Market state](../../outputs/phase1/modules/market_state_engine.py), [Market depth](../../outputs/phase1/modules/market_depth_engine.py), [Execution simulator](../../outputs/phase1/modules/execution_simulator.py).
+- Numbered reports: [Reconstruction](07_full_year_liquidity_surface.txt), [EDA](08_liquidity_surface_eda.txt), [Decomposition](09_active_liquidity_decomposition.txt), [Shock duration](10_liquidity_shock_duration.txt), [Depth pilot](11_market_depth_engine.txt), [Annual depth](12_full_year_market_depth.txt), [Execution pilot](13_execution_simulator.txt), [Empirical validation](14_empirical_execution_validation.txt).
+- Summary data: [Liquidity EDA](cross_pool_summary.csv), [Decomposition](cross_pool_decomposition.csv), [Shock duration](cross_pool_duration_summary.csv), [Depth pilot](cross_pool_depth_pilot.csv), [Annual depth](annual_depth_statistics.csv), [Fee-tier comparison](cross_fee_tier_comparison.csv), [Execution scenarios](execution_scenario_summary.csv), [Validation](cross_pool_validation_summary.csv), [Sample breakdown](sample_breakdown.csv).
+- [All Phase I figures](../figures/phase1/).
+
+The public notebooks omit execution outputs and transient Colab metadata. The acquisition notebook preserves its source cell order for AST extraction. The research notebook is arranged in logical execution order. Original data and acquisition checkpoints must be restored in the configured Google Drive project directory before execution. Large datasets, caches, individual validation records and API credentials are excluded from Git. The public notebook has not been independently rerun after sanitization.
+
+The integer arithmetic follows the [Uniswap V3 core](https://github.com/Uniswap/v3-core) implementation, including TickMath constants (upstream GPL-2.0-or-later), SqrtPriceMath, SwapMath, TickBitmap and the pool swap loop. Refer to the upstream source files for original copyright and licensing terms.
+
+## 7. Limitations and next research questions
+
+The input is an indexed Subgraph dataset rather than independent RPC logs. Weekly endpoint agreement cannot establish complete event capture. Original transaction parameters and raw per-swap active liquidity are unavailable. Hourly depth omits intra-block transient liquidity. The deterministic simulator does not reproduce all EVM revert conditions, gas, MEV, routing, block inclusion or dynamic participant responses.
+
+Phase II will investigate predictive liquidity dynamics and execution decisions only after defining testable hypotheses, data feasibility, statistical baselines and economic objectives. A slow liquidity field plus transient event-driven pulses is a research hypothesis, not an estimated model. No AI forecast, trading strategy or realized economic advantage is claimed in Phase I.

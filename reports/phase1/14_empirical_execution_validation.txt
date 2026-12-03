@@ -1,0 +1,779 @@
+{
+  "step": "Empirical Execution Validation",
+  "version": "1.0.0",
+  "status": "REVIEW_REQUIRED",
+  "started_at": "2026-12-03T13:36:49.260453+00:00",
+  "pools": {
+    "USDC_WETH_500": {
+      "sampled_swaps": 3979,
+      "random_sample_swaps": 3392,
+      "large_order_sample_swaps": 424,
+      "large_tick_move_sample_swaps": 424,
+      "classification_counts": {
+        "blind_both": 2,
+        "blind_exact_input_only": 3479,
+        "blind_exact_output_only": 380,
+        "conditional_match": 118,
+        "unmatched": 0,
+        "data_issue": 0,
+        "zero_amount_unidentifiable": 0
+      },
+      "blind_exact_matches": 3861,
+      "blind_exact_match_rate": 0.9703443076149786,
+      "conditional_matches": 118,
+      "combined_consistency_rate": 1.0,
+      "weighted_random_blind_match_rate": 0.9713007461085237,
+      "weighted_random_conditional_match_rate": 0.028699253891476328,
+      "candidate_statistics": {
+        "blind_exact_input": {
+          "attempted": 3979,
+          "exact_matches": 3481,
+          "amount_matches": 3780,
+          "price_matches": 3481,
+          "tick_matches": 3979,
+          "exceptions": 0,
+          "absolute_price_error_bps_median": 0.0,
+          "absolute_price_error_bps_p95": 3.0419430756755655e-14,
+          "absolute_price_error_bps_max": 4.91859154831044e-10
+        },
+        "blind_exact_output": {
+          "attempted": 3978,
+          "exact_matches": 382,
+          "amount_matches": 2192,
+          "price_matches": 382,
+          "tick_matches": 3976,
+          "exceptions": 0,
+          "absolute_price_error_bps_median": 5.652019718915966e-19,
+          "absolute_price_error_bps_p95": 1.7509005000849657e-10,
+          "absolute_price_error_bps_max": 7.672375077843393e-10
+        },
+        "conditional_exact_input": {
+          "attempted": 118,
+          "exact_matches": 118,
+          "amount_matches": 118,
+          "price_matches": 118,
+          "tick_matches": 118,
+          "exceptions": 0,
+          "absolute_price_error_bps_median": 0.0,
+          "absolute_price_error_bps_p95": 0.0,
+          "absolute_price_error_bps_max": 0.0
+        },
+        "conditional_exact_output": {
+          "attempted": 118,
+          "exact_matches": 118,
+          "amount_matches": 118,
+          "price_matches": 118,
+          "tick_matches": 118,
+          "exceptions": 0,
+          "absolute_price_error_bps_median": 0.0,
+          "absolute_price_error_bps_p95": 0.0,
+          "absolute_price_error_bps_max": 0.0
+        }
+      },
+      "runtime_seconds": 30.061,
+      "weeks": 53,
+      "population_swaps": 2115778
+    },
+    "USDC_WETH_3000": {
+      "sampled_swaps": 3904,
+      "random_sample_swaps": 3392,
+      "large_order_sample_swaps": 424,
+      "large_tick_move_sample_swaps": 424,
+      "classification_counts": {
+        "blind_both": 0,
+        "blind_exact_input_only": 3711,
+        "blind_exact_output_only": 91,
+        "conditional_match": 102,
+        "unmatched": 0,
+        "data_issue": 0,
+        "zero_amount_unidentifiable": 0
+      },
+      "blind_exact_matches": 3802,
+      "blind_exact_match_rate": 0.9738729508196722,
+      "conditional_matches": 102,
+      "combined_consistency_rate": 1.0,
+      "weighted_random_blind_match_rate": 0.9731043743741564,
+      "weighted_random_conditional_match_rate": 0.02689562562584353,
+      "candidate_statistics": {
+        "blind_exact_input": {
+          "attempted": 3904,
+          "exact_matches": 3711,
+          "amount_matches": 3803,
+          "price_matches": 3711,
+          "tick_matches": 3904,
+          "exceptions": 0,
+          "absolute_price_error_bps_median": 0.0,
+          "absolute_price_error_bps_p95": 0.0,
+          "absolute_price_error_bps_max": 7.32563446755087e-10
+        },
+        "blind_exact_output": {
+          "attempted": 3895,
+          "exact_matches": 91,
+          "amount_matches": 2436,
+          "price_matches": 91,
+          "tick_matches": 3893,
+          "exceptions": 0,
+          "absolute_price_error_bps_median": 5.0295692111075985e-19,
+          "absolute_price_error_bps_p95": 2.9849613162208705e-10,
+          "absolute_price_error_bps_max": 1.544824475973433e-09
+        },
+        "conditional_exact_input": {
+          "attempted": 102,
+          "exact_matches": 102,
+          "amount_matches": 102,
+          "price_matches": 102,
+          "tick_matches": 102,
+          "exceptions": 0,
+          "absolute_price_error_bps_median": 0.0,
+          "absolute_price_error_bps_p95": 0.0,
+          "absolute_price_error_bps_max": 0.0
+        },
+        "conditional_exact_output": {
+          "attempted": 102,
+          "exact_matches": 102,
+          "amount_matches": 102,
+          "price_matches": 102,
+          "tick_matches": 102,
+          "exceptions": 0,
+          "absolute_price_error_bps_median": 0.0,
+          "absolute_price_error_bps_p95": 0.0,
+          "absolute_price_error_bps_max": 0.0
+        }
+      },
+      "runtime_seconds": 12.354,
+      "weeks": 53,
+      "population_swaps": 229690
+    },
+    "USDC_USDT_100": {
+      "sampled_swaps": 4060,
+      "random_sample_swaps": 3392,
+      "large_order_sample_swaps": 424,
+      "large_tick_move_sample_swaps": 424,
+      "classification_counts": {
+        "blind_both": 15,
+        "blind_exact_input_only": 3283,
+        "blind_exact_output_only": 741,
+        "conditional_match": 21,
+        "unmatched": 0,
+        "data_issue": 0,
+        "zero_amount_unidentifiable": 0
+      },
+      "blind_exact_matches": 4039,
+      "blind_exact_match_rate": 0.9948275862068966,
+      "conditional_matches": 21,
+      "combined_consistency_rate": 1.0,
+      "weighted_random_blind_match_rate": 0.9996834497464095,
+      "weighted_random_conditional_match_rate": 0.0003165502535904659,
+      "candidate_statistics": {
+        "blind_exact_input": {
+          "attempted": 4060,
+          "exact_matches": 3298,
+          "amount_matches": 4052,
+          "price_matches": 3298,
+          "tick_matches": 4058,
+          "exceptions": 0,
+          "absolute_price_error_bps_median": 0.0,
+          "absolute_price_error_bps_p95": 4.2480663919861227e-13,
+          "absolute_price_error_bps_max": 1.6281638256620352e-07
+        },
+        "blind_exact_output": {
+          "attempted": 4060,
+          "exact_matches": 756,
+          "amount_matches": 4026,
+          "price_matches": 756,
+          "tick_matches": 4050,
+          "exceptions": 0,
+          "absolute_price_error_bps_median": 1.6007981374056791e-13,
+          "absolute_price_error_bps_p95": 2.0665550055469253e-12,
+          "absolute_price_error_bps_max": 2.095538268404237e-06
+        },
+        "conditional_exact_input": {
+          "attempted": 21,
+          "exact_matches": 21,
+          "amount_matches": 21,
+          "price_matches": 21,
+          "tick_matches": 21,
+          "exceptions": 0,
+          "absolute_price_error_bps_median": 0.0,
+          "absolute_price_error_bps_p95": 0.0,
+          "absolute_price_error_bps_max": 0.0
+        },
+        "conditional_exact_output": {
+          "attempted": 21,
+          "exact_matches": 21,
+          "amount_matches": 21,
+          "price_matches": 21,
+          "tick_matches": 21,
+          "exceptions": 0,
+          "absolute_price_error_bps_median": 0.0,
+          "absolute_price_error_bps_p95": 0.0,
+          "absolute_price_error_bps_max": 0.0
+        }
+      },
+      "runtime_seconds": 11.179,
+      "weeks": 53,
+      "population_swaps": 463937
+    },
+    "USDC_USDT_500": {
+      "sampled_swaps": 3840,
+      "random_sample_swaps": 3372,
+      "large_order_sample_swaps": 424,
+      "large_tick_move_sample_swaps": 424,
+      "classification_counts": {
+        "blind_both": 0,
+        "blind_exact_input_only": 2204,
+        "blind_exact_output_only": 1632,
+        "conditional_match": 4,
+        "unmatched": 0,
+        "data_issue": 0,
+        "zero_amount_unidentifiable": 0
+      },
+      "blind_exact_matches": 3836,
+      "blind_exact_match_rate": 0.9989583333333333,
+      "conditional_matches": 4,
+      "combined_consistency_rate": 1.0,
+      "weighted_random_blind_match_rate": 0.9992950955180014,
+      "weighted_random_conditional_match_rate": 0.0007049044819985305,
+      "candidate_statistics": {
+        "blind_exact_input": {
+          "attempted": 3840,
+          "exact_matches": 2204,
+          "amount_matches": 3833,
+          "price_matches": 2204,
+          "tick_matches": 3840,
+          "exceptions": 0,
+          "absolute_price_error_bps_median": 0.0,
+          "absolute_price_error_bps_p95": 5.529758670738252e-11,
+          "absolute_price_error_bps_max": 1.0921204921193143e-09
+        },
+        "blind_exact_output": {
+          "attempted": 3840,
+          "exact_matches": 1632,
+          "amount_matches": 3834,
+          "price_matches": 1632,
+          "tick_matches": 3840,
+          "exceptions": 0,
+          "absolute_price_error_bps_median": 6.921685186529528e-12,
+          "absolute_price_error_bps_p95": 1.0015361801562962e-10,
+          "absolute_price_error_bps_max": 2.6306929017440164e-06
+        },
+        "conditional_exact_input": {
+          "attempted": 4,
+          "exact_matches": 4,
+          "amount_matches": 4,
+          "price_matches": 4,
+          "tick_matches": 4,
+          "exceptions": 0,
+          "absolute_price_error_bps_median": 0.0,
+          "absolute_price_error_bps_p95": 0.0,
+          "absolute_price_error_bps_max": 0.0
+        },
+        "conditional_exact_output": {
+          "attempted": 4,
+          "exact_matches": 4,
+          "amount_matches": 4,
+          "price_matches": 4,
+          "tick_matches": 4,
+          "exceptions": 0,
+          "absolute_price_error_bps_median": 0.0,
+          "absolute_price_error_bps_p95": 0.0,
+          "absolute_price_error_bps_max": 0.0
+        }
+      },
+      "runtime_seconds": 7.385,
+      "weeks": 53,
+      "population_swaps": 20415
+    },
+    "WBTC_WETH_500": {
+      "sampled_swaps": 3926,
+      "random_sample_swaps": 3392,
+      "large_order_sample_swaps": 424,
+      "large_tick_move_sample_swaps": 424,
+      "classification_counts": {
+        "blind_both": 1,
+        "blind_exact_input_only": 3459,
+        "blind_exact_output_only": 396,
+        "conditional_match": 70,
+        "unmatched": 0,
+        "data_issue": 0,
+        "zero_amount_unidentifiable": 0
+      },
+      "blind_exact_matches": 3856,
+      "blind_exact_match_rate": 0.9821701477330617,
+      "conditional_matches": 70,
+      "combined_consistency_rate": 1.0,
+      "weighted_random_blind_match_rate": 0.9818676857275487,
+      "weighted_random_conditional_match_rate": 0.018132314272451305,
+      "candidate_statistics": {
+        "blind_exact_input": {
+          "attempted": 3926,
+          "exact_matches": 3460,
+          "amount_matches": 3757,
+          "price_matches": 3460,
+          "tick_matches": 3926,
+          "exceptions": 0,
+          "absolute_price_error_bps_median": 0.0,
+          "absolute_price_error_bps_p95": 6.515310985310792e-19,
+          "absolute_price_error_bps_max": 6.273738784262191e-07
+        },
+        "blind_exact_output": {
+          "attempted": 3926,
+          "exact_matches": 397,
+          "amount_matches": 2284,
+          "price_matches": 397,
+          "tick_matches": 3922,
+          "exceptions": 0,
+          "absolute_price_error_bps_median": 2.293254369733613e-19,
+          "absolute_price_error_bps_p95": 8.606437183751459e-08,
+          "absolute_price_error_bps_max": 2.9079900804992916e-06
+        },
+        "conditional_exact_input": {
+          "attempted": 70,
+          "exact_matches": 70,
+          "amount_matches": 70,
+          "price_matches": 70,
+          "tick_matches": 70,
+          "exceptions": 0,
+          "absolute_price_error_bps_median": 0.0,
+          "absolute_price_error_bps_p95": 0.0,
+          "absolute_price_error_bps_max": 0.0
+        },
+        "conditional_exact_output": {
+          "attempted": 70,
+          "exact_matches": 70,
+          "amount_matches": 70,
+          "price_matches": 70,
+          "tick_matches": 70,
+          "exceptions": 0,
+          "absolute_price_error_bps_median": 0.0,
+          "absolute_price_error_bps_p95": 0.0,
+          "absolute_price_error_bps_max": 0.0
+        }
+      },
+      "runtime_seconds": 13.884,
+      "weeks": 53,
+      "population_swaps": 654884
+    },
+    "WBTC_WETH_3000": {
+      "sampled_swaps": 3851,
+      "random_sample_swaps": 3392,
+      "large_order_sample_swaps": 424,
+      "large_tick_move_sample_swaps": 424,
+      "classification_counts": {
+        "blind_both": 0,
+        "blind_exact_input_only": 3685,
+        "blind_exact_output_only": 128,
+        "conditional_match": 38,
+        "unmatched": 0,
+        "data_issue": 0,
+        "zero_amount_unidentifiable": 0
+      },
+      "blind_exact_matches": 3813,
+      "blind_exact_match_rate": 0.9901324331342508,
+      "conditional_matches": 38,
+      "combined_consistency_rate": 1.0,
+      "weighted_random_blind_match_rate": 0.9849118648594511,
+      "weighted_random_conditional_match_rate": 0.01508813514054884,
+      "candidate_statistics": {
+        "blind_exact_input": {
+          "attempted": 3851,
+          "exact_matches": 3685,
+          "amount_matches": 3788,
+          "price_matches": 3685,
+          "tick_matches": 3851,
+          "exceptions": 0,
+          "absolute_price_error_bps_median": 0.0,
+          "absolute_price_error_bps_p95": 0.0,
+          "absolute_price_error_bps_max": 4.901616226380879e-07
+        },
+        "blind_exact_output": {
+          "attempted": 3839,
+          "exact_matches": 128,
+          "amount_matches": 2414,
+          "price_matches": 128,
+          "tick_matches": 3835,
+          "exceptions": 0,
+          "absolute_price_error_bps_median": 6.1611565307024e-19,
+          "absolute_price_error_bps_p95": 2.4043884234463095e-07,
+          "absolute_price_error_bps_max": 9.739831233079803e-07
+        },
+        "conditional_exact_input": {
+          "attempted": 38,
+          "exact_matches": 38,
+          "amount_matches": 38,
+          "price_matches": 38,
+          "tick_matches": 38,
+          "exceptions": 0,
+          "absolute_price_error_bps_median": 0.0,
+          "absolute_price_error_bps_p95": 0.0,
+          "absolute_price_error_bps_max": 0.0
+        },
+        "conditional_exact_output": {
+          "attempted": 38,
+          "exact_matches": 38,
+          "amount_matches": 38,
+          "price_matches": 38,
+          "tick_matches": 38,
+          "exceptions": 0,
+          "absolute_price_error_bps_median": 0.0,
+          "absolute_price_error_bps_p95": 0.0,
+          "absolute_price_error_bps_max": 0.0
+        }
+      },
+      "runtime_seconds": 9.858,
+      "weeks": 53,
+      "population_swaps": 74885
+    }
+  },
+  "performance": {
+    "staging_seconds": 2.009,
+    "replay_seconds": 85.289,
+    "plot_seconds": 0.44,
+    "total_seconds": 88.548
+  },
+  "local_cache": {
+    "files": 651,
+    "size_mib": 504.923
+  },
+  "summary": {
+    "pools": 6,
+    "weekly_reconciliations": 318,
+    "weeks_reused": 0,
+    "events_replayed": 3738906,
+    "swap_population": 3559589,
+    "sampled_swaps": 23560,
+    "random_sample_swaps": 20332,
+    "large_order_sample_swaps": 2544,
+    "large_tick_move_sample_swaps": 2544,
+    "classification_counts": {
+      "blind_both": 18,
+      "blind_exact_input_only": 19821,
+      "blind_exact_output_only": 3368,
+      "conditional_match": 353,
+      "unmatched": 0,
+      "data_issue": 0,
+      "zero_amount_unidentifiable": 0
+    },
+    "blind_exact_matches": 23207,
+    "blind_exact_match_rate": 0.9850169779286927,
+    "conditional_matches": 353,
+    "combined_consistency_rate": 1.0,
+    "weighted_random_blind_match_rate": 0.9775073488118994,
+    "weighted_random_conditional_match_rate": 0.02249265118810065,
+    "candidate_statistics": {
+      "blind_exact_input": {
+        "attempted": 23560,
+        "exact_matches": 19839,
+        "amount_matches": 23013,
+        "price_matches": 19839,
+        "tick_matches": 23558,
+        "exceptions": 0,
+        "absolute_price_error_bps_median": 0.0,
+        "absolute_price_error_bps_p95": 2.80759110224298e-11,
+        "absolute_price_error_bps_max": 6.273738784262191e-07
+      },
+      "blind_exact_output": {
+        "attempted": 23538,
+        "exact_matches": 3386,
+        "amount_matches": 17186,
+        "price_matches": 3386,
+        "tick_matches": 23516,
+        "exceptions": 0,
+        "absolute_price_error_bps_median": 2.9861373422212285e-16,
+        "absolute_price_error_bps_p95": 6.01838475892639e-08,
+        "absolute_price_error_bps_max": 2.9079900804992916e-06
+      },
+      "conditional_exact_input": {
+        "attempted": 353,
+        "exact_matches": 353,
+        "amount_matches": 353,
+        "price_matches": 353,
+        "tick_matches": 353,
+        "exceptions": 0,
+        "absolute_price_error_bps_median": 0.0,
+        "absolute_price_error_bps_p95": 0.0,
+        "absolute_price_error_bps_max": 0.0
+      },
+      "conditional_exact_output": {
+        "attempted": 353,
+        "exact_matches": 353,
+        "amount_matches": 353,
+        "price_matches": 353,
+        "tick_matches": 353,
+        "exceptions": 0,
+        "absolute_price_error_bps_median": 0.0,
+        "absolute_price_error_bps_p95": 0.0,
+        "absolute_price_error_bps_max": 0.0
+      }
+    },
+    "cross_pool_summary": [
+      {
+        "pool": "USDC_WETH_500",
+        "sampled_swaps": 3979,
+        "population_swaps": 2115778,
+        "random_sample_swaps": 3392,
+        "blind_matches": 3861,
+        "conditional_matches": 118,
+        "blind_rate": 0.9703443076,
+        "conditional_rate": 0.0296556924,
+        "unresolved_rate": 5.204170428e-17,
+        "weighted_random_blind_rate": 0.9713007461,
+        "blind_both": 2,
+        "blind_exact_input_only": 3479,
+        "blind_exact_output_only": 380,
+        "conditional_match": 118,
+        "unmatched": 0,
+        "data_issue": 0,
+        "zero_amount_unidentifiable": 0
+      },
+      {
+        "pool": "USDC_WETH_3000",
+        "sampled_swaps": 3904,
+        "population_swaps": 229690,
+        "random_sample_swaps": 3392,
+        "blind_matches": 3802,
+        "conditional_matches": 102,
+        "blind_rate": 0.9738729508,
+        "conditional_rate": 0.0261270492,
+        "unresolved_rate": 0.0,
+        "weighted_random_blind_rate": 0.9731043744,
+        "blind_both": 0,
+        "blind_exact_input_only": 3711,
+        "blind_exact_output_only": 91,
+        "conditional_match": 102,
+        "unmatched": 0,
+        "data_issue": 0,
+        "zero_amount_unidentifiable": 0
+      },
+      {
+        "pool": "USDC_USDT_100",
+        "sampled_swaps": 4060,
+        "population_swaps": 463937,
+        "random_sample_swaps": 3392,
+        "blind_matches": 4039,
+        "conditional_matches": 21,
+        "blind_rate": 0.9948275862,
+        "conditional_rate": 0.0051724138,
+        "unresolved_rate": 0.0,
+        "weighted_random_blind_rate": 0.9996834497,
+        "blind_both": 15,
+        "blind_exact_input_only": 3283,
+        "blind_exact_output_only": 741,
+        "conditional_match": 21,
+        "unmatched": 0,
+        "data_issue": 0,
+        "zero_amount_unidentifiable": 0
+      },
+      {
+        "pool": "USDC_USDT_500",
+        "sampled_swaps": 3840,
+        "population_swaps": 20415,
+        "random_sample_swaps": 3372,
+        "blind_matches": 3836,
+        "conditional_matches": 4,
+        "blind_rate": 0.9989583333,
+        "conditional_rate": 0.0010416667,
+        "unresolved_rate": 5.182486384e-17,
+        "weighted_random_blind_rate": 0.9992950955,
+        "blind_both": 0,
+        "blind_exact_input_only": 2204,
+        "blind_exact_output_only": 1632,
+        "conditional_match": 4,
+        "unmatched": 0,
+        "data_issue": 0,
+        "zero_amount_unidentifiable": 0
+      },
+      {
+        "pool": "WBTC_WETH_500",
+        "sampled_swaps": 3926,
+        "population_swaps": 654884,
+        "random_sample_swaps": 3392,
+        "blind_matches": 3856,
+        "conditional_matches": 70,
+        "blind_rate": 0.9821701477,
+        "conditional_rate": 0.0178298523,
+        "unresolved_rate": 0.0,
+        "weighted_random_blind_rate": 0.9818676857,
+        "blind_both": 1,
+        "blind_exact_input_only": 3459,
+        "blind_exact_output_only": 396,
+        "conditional_match": 70,
+        "unmatched": 0,
+        "data_issue": 0,
+        "zero_amount_unidentifiable": 0
+      },
+      {
+        "pool": "WBTC_WETH_3000",
+        "sampled_swaps": 3851,
+        "population_swaps": 74885,
+        "random_sample_swaps": 3392,
+        "blind_matches": 3813,
+        "conditional_matches": 38,
+        "blind_rate": 0.9901324331,
+        "conditional_rate": 0.0098675669,
+        "unresolved_rate": 3.295974604e-17,
+        "weighted_random_blind_rate": 0.9849118649,
+        "blind_both": 0,
+        "blind_exact_input_only": 3685,
+        "blind_exact_output_only": 128,
+        "conditional_match": 38,
+        "unmatched": 0,
+        "data_issue": 0,
+        "zero_amount_unidentifiable": 0
+      }
+    ],
+    "sample_breakdown": [
+      {
+        "pool": "USDC_WETH_500",
+        "sample": "random",
+        "observations": 3392,
+        "blind_match_rate": 0.9714033019,
+        "conditional_match_rate": 0.0285966981
+      },
+      {
+        "pool": "USDC_WETH_500",
+        "sample": "large_order",
+        "observations": 424,
+        "blind_match_rate": 0.9622641509,
+        "conditional_match_rate": 0.0377358491
+      },
+      {
+        "pool": "USDC_WETH_500",
+        "sample": "large_tick_move",
+        "observations": 424,
+        "blind_match_rate": 0.9669811321,
+        "conditional_match_rate": 0.0330188679
+      },
+      {
+        "pool": "USDC_WETH_3000",
+        "sample": "random",
+        "observations": 3392,
+        "blind_match_rate": 0.9749410377,
+        "conditional_match_rate": 0.0250589623
+      },
+      {
+        "pool": "USDC_WETH_3000",
+        "sample": "large_order",
+        "observations": 424,
+        "blind_match_rate": 0.9693396226,
+        "conditional_match_rate": 0.0306603774
+      },
+      {
+        "pool": "USDC_WETH_3000",
+        "sample": "large_tick_move",
+        "observations": 424,
+        "blind_match_rate": 0.9693396226,
+        "conditional_match_rate": 0.0306603774
+      },
+      {
+        "pool": "USDC_USDT_100",
+        "sample": "random",
+        "observations": 3392,
+        "blind_match_rate": 0.9997051887,
+        "conditional_match_rate": 0.0002948113
+      },
+      {
+        "pool": "USDC_USDT_100",
+        "sample": "large_order",
+        "observations": 424,
+        "blind_match_rate": 0.9599056604,
+        "conditional_match_rate": 0.0400943396
+      },
+      {
+        "pool": "USDC_USDT_100",
+        "sample": "large_tick_move",
+        "observations": 424,
+        "blind_match_rate": 0.9575471698,
+        "conditional_match_rate": 0.0424528302
+      },
+      {
+        "pool": "USDC_USDT_500",
+        "sample": "random",
+        "observations": 3372,
+        "blind_match_rate": 0.9994068802,
+        "conditional_match_rate": 0.0005931198
+      },
+      {
+        "pool": "USDC_USDT_500",
+        "sample": "large_order",
+        "observations": 424,
+        "blind_match_rate": 0.9952830189,
+        "conditional_match_rate": 0.0047169811
+      },
+      {
+        "pool": "USDC_USDT_500",
+        "sample": "large_tick_move",
+        "observations": 424,
+        "blind_match_rate": 0.9952830189,
+        "conditional_match_rate": 0.0047169811
+      },
+      {
+        "pool": "WBTC_WETH_500",
+        "sample": "random",
+        "observations": 3392,
+        "blind_match_rate": 0.9858490566,
+        "conditional_match_rate": 0.0141509434
+      },
+      {
+        "pool": "WBTC_WETH_500",
+        "sample": "large_order",
+        "observations": 424,
+        "blind_match_rate": 0.9504716981,
+        "conditional_match_rate": 0.0495283019
+      },
+      {
+        "pool": "WBTC_WETH_500",
+        "sample": "large_tick_move",
+        "observations": 424,
+        "blind_match_rate": 0.9716981132,
+        "conditional_match_rate": 0.0283018868
+      },
+      {
+        "pool": "WBTC_WETH_3000",
+        "sample": "random",
+        "observations": 3392,
+        "blind_match_rate": 0.9899764151,
+        "conditional_match_rate": 0.0100235849
+      },
+      {
+        "pool": "WBTC_WETH_3000",
+        "sample": "large_order",
+        "observations": 424,
+        "blind_match_rate": 0.9905660377,
+        "conditional_match_rate": 0.0094339623
+      },
+      {
+        "pool": "WBTC_WETH_3000",
+        "sample": "large_tick_move",
+        "observations": 424,
+        "blind_match_rate": 0.9929245283,
+        "conditional_match_rate": 0.0070754717
+      }
+    ],
+    "unresolved_examples": []
+  },
+  "methodology": {
+    "pre_state": "Strictly before current block/log event",
+    "random_sample": "Up to 64 uniform swaps per pool-week",
+    "stress_sample": "Up to 8 largest abs(amount0) and 8 largest absolute tick movements per pool-week",
+    "deduplication": "Union of sampling sets; overlapping flags retained",
+    "blind_replay": "Observed executed input or output, without observed terminal price as a limit",
+    "conditional_replay": "Observed terminal price used as a candidate limit, with hypothetical excess specified amount",
+    "exact_match": "Both signed raw amounts, sqrtPriceX96 and final tick match exactly",
+    "weighted_random_rate": "Pool-week population size divided by random sample size",
+    "history_update": "Always advance using observed historical post-state, not simulated results"
+  },
+  "limitations": [
+    "Validation uses a subgraph dataset, not independent raw RPC logs or transaction traces.",
+    "Original amountSpecified, exact-input/exact-output mode and sqrtPriceLimitX96 are unavailable.",
+    "Blind match establishes arithmetic compatibility, not identification of the original order mode.",
+    "Conditional match uses the observed outcome and is not an independent predictive success.",
+    "Stress samples overlap with random samples.",
+    "Pooled unweighted sample rates are not population-wide estimates.",
+    "Raw Swap liquidity is absent from the dataset; post-swap active liquidity is not independently validated for each event.",
+    "No gas, router constraints, transaction inclusion, MEV or EVM callback simulation."
+  ],
+  "figure": "/content/drive/MyDrive/DEX_Liquidity_Intelligence/outputs/phase1/figures/empirical_execution_validation/01_empirical_validation.png",
+  "pipeline_status": "PASS",
+  "finished_at": "2026-12-03T13:38:17.808531+00:00"
+}

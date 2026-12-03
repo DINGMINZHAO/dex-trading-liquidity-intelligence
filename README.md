@@ -1,19 +1,44 @@
 # DEX Trading & Liquidity Intelligence
 
-## Research update — December 2, 2026
+*AI for Market Microstructure, Liquidity Dynamics & Quantitative Trading*
 
-The project is expanding from the original Q3 two-pool study into a full-year, six-pool Uniswap V3 market-state and quantitative execution research platform.
+## Research update — December 3, 2026
 
-**Phase I: Market State & Execution Engine (in progress)**
+**Phase I — Market State & Execution Engine: core development completed; empirical validation reviewed with documented limitations.**
 
-- Reconstructed historical market states from 3,738,906 indexed Swap, Mint and Burn events across six pools, October 2025–September 2026.
-- Reconciled all 318 weekly partitions against historical checkpoints and produced 52,560 hourly states.
-- Built exact sparse liquidity surfaces and explored spatial concentration, temporal persistence, extreme liquidity and cross-pool heterogeneity.
-- Completed the full-year exploratory analysis; market depth, multi-tick execution simulation and empirical execution validation remain in development.
+This project studies the market microstructure of six Ethereum Uniswap V3 pools over a full year (October 1, 2025–October 1, 2026, end exclusive, UTC). Phase I reconstructs historical market states and translates AMM mechanics into executable liquidity and transaction-cost measures. Predictive modeling and strategy optimization are reserved for subsequent phases.
 
-[Read the Phase I progress report](reports/phase1/README.md) · [Market state notebook](notebooks/01_Market_State_Engine.ipynb) · [Cross-pool statistics](reports/phase1/cross_pool_summary.csv)
+| Research scope | Result |
+|---|---:|
+| Indexed Swap, Mint and Burn events | 3,738,906 |
+| Trusted historical checkpoints | 324 |
+| Weekly state reconciliations | 318/318 |
+| Hourly market states | 52,560 |
+| Sparse liquidity interval records | 29,476,713 |
+| Integer market-depth quotes | 840,960 |
+| Historical swap validation sample | 23,560 |
+| Blind exact matches | 23,207 (98.50%) |
+| Population-weighted random-sample blind match estimate | 97.75% |
+| Additional conditional matches | 353 (1.50%) |
+| Unresolved sample cases | 0 |
+
+**Research findings**
+
+- Event-ordered decomposition separates price-crossing effects from LP liquidity changes. LP events account for most gross active-liquidity variation in each of the six pools.
+- Of 10,045 detected high-active-liquidity episodes, 9,731 have zero elapsed timestamp duration. This illustrates the limitations of hourly sampling; same-block Mint/Burn signatures are not proof of JIT strategies.
+- The lower-fee USDC/WETH pool has deeper +50 bps buy-side liquidity in 64.53% of paired hourly observations, leaving substantial scope for execution venue comparison.
+- USDC/USDT 0.01% liquidity is highly concentrated: the median hourly ratio of +10 bps depth to +100 bps depth is 87.95%.
+- A deterministic multi-tick simulator supports exact-input and exact-output orders, price limits, partial fills and fee/impact cost decomposition.
+
+[Phase I research report](reports/phase1/README.md) · [Research notebook](notebooks/01_Market_State_Engine.ipynb) · [Empirical validation](reports/phase1/14_empirical_execution_validation.txt)
 
 ![Full-year Uniswap V3 liquidity surfaces](reports/figures/phase1/05_full_year_liquidity_surfaces_3d.png)
+
+![Historical market depth profiles](reports/figures/phase1/12_annual_depth_profiles.png)
+
+![Execution cost curves](reports/figures/phase1/14_execution_cost_curves.png)
+
+The empirical validation pipeline passed; its strict blind-match status remains `REVIEW_REQUIRED`. Conditional matches use the observed terminal price, so cumulative 100% arithmetic consistency must not be interpreted as 100% independent replay accuracy. The original transaction mode and price limit are unavailable in the indexed data. No trading profitability, live execution reliability or forecasting performance is claimed.
 
 The original Q3 research and dashboard are retained below.
 

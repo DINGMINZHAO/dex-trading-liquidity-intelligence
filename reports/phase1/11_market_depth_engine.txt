@@ -1,0 +1,268 @@
+{
+  "step": "Market Depth Engine",
+  "version": "1.0.0",
+  "status": "PASS",
+  "started_at": "2026-12-03T12:39:23.295402+00:00",
+  "unit_tests": [
+    "TickMath zero",
+    "TickMath positive one",
+    "TickMath negative one",
+    "TickMath lower limit",
+    "TickMath upper limit",
+    "Token0 analytical delta",
+    "Token1 analytical delta",
+    "Token0 floor rounding",
+    "Token0 ceiling rounding",
+    "Fee arithmetic",
+    "Positive display-price impact",
+    "Negative display-price impact",
+    "Negative bitmap word boundary",
+    "Positive bitmap word boundary",
+    "Multi-word traversal",
+    "Positive output",
+    "Initialized zero-net tick preserved",
+    "Exact boundary downward crossing",
+    "Zero-liquidity gap detection"
+  ],
+  "historical_tests": [
+    {
+      "pool": "USDC_WETH_500",
+      "sample": "initial",
+      "block": 23479243,
+      "quotes": 16,
+      "status": "PASS"
+    },
+    {
+      "pool": "USDC_WETH_500",
+      "sample": "middle",
+      "block": 24831255,
+      "quotes": 16,
+      "status": "PASS"
+    },
+    {
+      "pool": "USDC_WETH_500",
+      "sample": "final",
+      "block": 26093736,
+      "quotes": 16,
+      "status": "PASS"
+    },
+    {
+      "pool": "USDC_WETH_3000",
+      "sample": "initial",
+      "block": 23479243,
+      "quotes": 16,
+      "status": "PASS"
+    },
+    {
+      "pool": "USDC_WETH_3000",
+      "sample": "middle",
+      "block": 24831244,
+      "quotes": 16,
+      "status": "PASS"
+    },
+    {
+      "pool": "USDC_WETH_3000",
+      "sample": "final",
+      "block": 26093718,
+      "quotes": 16,
+      "status": "PASS"
+    },
+    {
+      "pool": "USDC_USDT_100",
+      "sample": "initial",
+      "block": 23479244,
+      "quotes": 16,
+      "status": "PASS"
+    },
+    {
+      "pool": "USDC_USDT_100",
+      "sample": "middle",
+      "block": 24831243,
+      "quotes": 16,
+      "status": "PASS"
+    },
+    {
+      "pool": "USDC_USDT_100",
+      "sample": "final",
+      "block": 26093729,
+      "quotes": 16,
+      "status": "PASS"
+    },
+    {
+      "pool": "USDC_USDT_500",
+      "sample": "initial",
+      "block": 23479388,
+      "quotes": 16,
+      "status": "PASS"
+    },
+    {
+      "pool": "USDC_USDT_500",
+      "sample": "middle",
+      "block": 24831062,
+      "quotes": 16,
+      "status": "PASS"
+    },
+    {
+      "pool": "USDC_USDT_500",
+      "sample": "final",
+      "block": 26092857,
+      "quotes": 16,
+      "status": "PASS"
+    },
+    {
+      "pool": "WBTC_WETH_500",
+      "sample": "initial",
+      "block": 23479256,
+      "quotes": 16,
+      "status": "PASS"
+    },
+    {
+      "pool": "WBTC_WETH_500",
+      "sample": "middle",
+      "block": 24831246,
+      "quotes": 16,
+      "status": "PASS"
+    },
+    {
+      "pool": "WBTC_WETH_500",
+      "sample": "final",
+      "block": 26093724,
+      "quotes": 16,
+      "status": "PASS"
+    },
+    {
+      "pool": "WBTC_WETH_3000",
+      "sample": "initial",
+      "block": 23479420,
+      "quotes": 16,
+      "status": "PASS"
+    },
+    {
+      "pool": "WBTC_WETH_3000",
+      "sample": "middle",
+      "block": 24831208,
+      "quotes": 16,
+      "status": "PASS"
+    },
+    {
+      "pool": "WBTC_WETH_3000",
+      "sample": "final",
+      "block": 26093668,
+      "quotes": 16,
+      "status": "PASS"
+    },
+    {
+      "pool": "USDC_WETH_500",
+      "sample": "pre_swap",
+      "block": 23479244,
+      "log_index": 244,
+      "quotes": 16,
+      "status": "PASS"
+    }
+  ],
+  "performance": {
+    "historical_tests_seconds": 18.29,
+    "plot_seconds": 2.293,
+    "total_seconds": 21.638
+  },
+  "summary": {
+    "unit_tests": 19,
+    "historical_states": 19,
+    "depth_queries": 304,
+    "pools": 6,
+    "queries_crossing_initialized_ticks": 227,
+    "queries_crossing_empty_bitmap_boundaries": 7,
+    "queries_with_zero_liquidity_segments": 0,
+    "maximum_swap_steps": 63,
+    "cross_pool_depth_pilot": [
+      {
+        "pool": "USDC_WETH_500",
+        "-100_bps": 919102.7723720346,
+        "-50_bps": 453755.8505652968,
+        "-10_bps": 89954.043808976,
+        "+10_bps": 89763.5981477081,
+        "+50_bps": 446064.49547715,
+        "+100_bps": 883127.9603187091,
+        "imbalance_50bps": -0.0085476563
+      },
+      {
+        "pool": "USDC_WETH_3000",
+        "-100_bps": 355074.1847801169,
+        "-50_bps": 176687.5238014031,
+        "-10_bps": 35226.4457599333,
+        "+10_bps": 35173.6456858489,
+        "+50_bps": 175454.9201914921,
+        "+100_bps": 349493.7205685077,
+        "imbalance_50bps": -0.0035002983
+      },
+      {
+        "pool": "USDC_USDT_100",
+        "-100_bps": 12805563.976965012,
+        "-50_bps": 12773122.481217798,
+        "-10_bps": 12304312.872805929,
+        "+10_bps": 9219050.23735687,
+        "+50_bps": 9700241.709985469,
+        "+100_bps": 9710961.00200617,
+        "imbalance_50bps": -0.1367343467
+      },
+      {
+        "pool": "USDC_USDT_500",
+        "-100_bps": 275757.3671394464,
+        "-50_bps": 235248.1250097987,
+        "-10_bps": 172925.5357007253,
+        "+10_bps": 172837.580773966,
+        "+50_bps": 234324.0526510051,
+        "+100_bps": 274615.8677572481,
+        "imbalance_50bps": -0.0019679027
+      },
+      {
+        "pool": "WBTC_WETH_500",
+        "-100_bps": 24.7197053931,
+        "-50_bps": 12.1550225878,
+        "-10_bps": 2.409645153,
+        "+10_bps": 2.4080949889,
+        "+50_bps": 11.9466581595,
+        "+100_bps": 23.5473618575,
+        "imbalance_50bps": -0.008645224
+      },
+      {
+        "pool": "WBTC_WETH_3000",
+        "-100_bps": 4.8949848532,
+        "-50_bps": 2.4276580591,
+        "-10_bps": 0.4826878389,
+        "+10_bps": 0.4819643497,
+        "+50_bps": 2.3241802871,
+        "+100_bps": 4.5927594454,
+        "imbalance_50bps": -0.0217763662
+      }
+    ]
+  },
+  "methodology": {
+    "display_price": "token0 per token1",
+    "bps_definition": "Arithmetic relative display-price change",
+    "integer_arithmetic": "Python arbitrary-precision integers",
+    "depth_notional": "Token1 traded valued at initial spot, expressed in token0 units",
+    "fee_model": "Per-step integer rounding",
+    "tick_traversal": "Initialized ticks and bitmap word boundaries",
+    "validation": "Synthetic arithmetic tests, continuous integral rounding bounds, historical state consistency and monotonicity",
+    "sources": [
+      "https://github.com/Uniswap/v3-core/blob/main/contracts/libraries/TickMath.sol",
+      "https://github.com/Uniswap/v3-core/blob/main/contracts/libraries/SqrtPriceMath.sol",
+      "https://github.com/Uniswap/v3-core/blob/main/contracts/libraries/TickBitmap.sol",
+      "https://github.com/Uniswap/v3-core/blob/main/contracts/libraries/SwapMath.sol"
+    ]
+  },
+  "limitations": [
+    "Static historical market state, not future liquidity.",
+    "No empirical matching against actual swap amounts yet.",
+    "No gas, MEV, ordering costs or external hedging costs.",
+    "Depth is expressed in token0 units, not necessarily USD.",
+    "Zero-liquidity gaps may permit price traversal with no token exchange.",
+    "Computed input is the amount consumed by traversal with sufficient remaining input; a fixed exact-input budget may stop earlier at a zero-liquidity gap.",
+    "Python arithmetic does not emulate all Solidity overflow, balance, callback and revert conditions.",
+    "Historical tests are pilot states, not full-year depth."
+  ],
+  "module": "/content/drive/MyDrive/DEX_Liquidity_Intelligence/outputs/phase1/modules/market_depth_engine.py",
+  "figure": "/content/drive/MyDrive/DEX_Liquidity_Intelligence/outputs/phase1/figures/market_depth_pilot/01_market_depth_profiles.png",
+  "finished_at": "2026-12-03T12:39:43.985861+00:00"
+}

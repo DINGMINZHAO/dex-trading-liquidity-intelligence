@@ -1,0 +1,951 @@
+{
+  "step": "Liquidity Shock Duration Analysis",
+  "version": "1.0.0",
+  "status": "PASS",
+  "started_at": "2026-12-03T11:42:23.351602+00:00",
+  "pools": {
+    "USDC_WETH_500": {
+      "status": "PASS",
+      "pool": "USDC_WETH_500",
+      "source_nonzero_events": 323147,
+      "hourly_reconciliations": 8760,
+      "hourly_shock_samples": 111,
+      "hourly_shock_runs": 28,
+      "exact_float_boundary_differences": 0,
+      "all_episodes": 7449,
+      "complete_episodes": 7449,
+      "censored_episodes": 0,
+      "zero_timestamp_episodes": 7202,
+      "positive_duration_episodes": 247,
+      "zero_timestamp_fraction": 0.9668411867364747,
+      "duration_seconds": {
+        "p0": 0.0,
+        "p10": 0.0,
+        "p25": 0.0,
+        "p50": 0.0,
+        "p75": 0.0,
+        "p90": 0.0,
+        "p95": 0.0,
+        "p99": 372.47999999998865,
+        "p100": 135385.0
+      },
+      "positive_duration_seconds": {
+        "p0": 12.0,
+        "p10": 12.0,
+        "p25": 36.0,
+        "p50": 144.0,
+        "p75": 504.0,
+        "p90": 1488.0000000000014,
+        "p95": 3166.7999999999965,
+        "p99": 8886.47999999997,
+        "p100": 135385.0
+      },
+      "positive_duration_below_60s": 0.291497975708502,
+      "positive_duration_below_300s": 0.6234817813765182,
+      "positive_duration_below_900s": 0.8582995951417004,
+      "positive_duration_below_3600s": 0.9554655870445344,
+      "start_cause_counts": {
+        "mints": 6645,
+        "swaps": 804
+      },
+      "same_block_mint_burn_signatures": 6523,
+      "duration_by_start_cause": {
+        "mints": {
+          "episodes": 6645,
+          "zero_timestamp_episodes": 6641,
+          "duration_seconds": {
+            "p0": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "p99": 0.0,
+            "p100": 708.0
+          },
+          "positive_duration_seconds": {
+            "p0": 12.0,
+            "p10": 19.200000000000003,
+            "p25": 30.0,
+            "p50": 126.0,
+            "p75": 339.0,
+            "p90": 560.4000000000001,
+            "p95": 634.1999999999998,
+            "p99": 693.2399999999999,
+            "p100": 708.0
+          }
+        },
+        "swaps": {
+          "episodes": 804,
+          "zero_timestamp_episodes": 561,
+          "duration_seconds": {
+            "p0": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 24.0,
+            "p90": 324.0,
+            "p95": 796.7999999999956,
+            "p99": 4321.20000000001,
+            "p100": 135385.0
+          },
+          "positive_duration_seconds": {
+            "p0": 12.0,
+            "p10": 12.0,
+            "p25": 36.0,
+            "p50": 144.0,
+            "p75": 504.0,
+            "p90": 1584.0000000000027,
+            "p95": 3231.5999999999926,
+            "p99": 9030.959999999943,
+            "p100": 135385.0
+          }
+        }
+      },
+      "sampling_sensitivity": {
+        "60m": {
+          "captured_complete_episodes": 39,
+          "complete_episode_capture_rate": 0.005235602094240838,
+          "captured_positive_duration_episodes": 39,
+          "positive_duration_capture_rate": 0.15789473684210525,
+          "shock_samples": 111
+        },
+        "15m": {
+          "captured_complete_episodes": 90,
+          "complete_episode_capture_rate": 0.012082158679017317,
+          "captured_positive_duration_episodes": 90,
+          "positive_duration_capture_rate": 0.3643724696356275,
+          "shock_samples": 435
+        },
+        "5m": {
+          "captured_complete_episodes": 135,
+          "complete_episode_capture_rate": 0.018123238018525976,
+          "captured_positive_duration_episodes": 135,
+          "positive_duration_capture_rate": 0.5465587044534413,
+          "shock_samples": 1269
+        },
+        "1m": {
+          "captured_complete_episodes": 205,
+          "complete_episode_capture_rate": 0.02752047254665056,
+          "captured_positive_duration_episodes": 205,
+          "positive_duration_capture_rate": 0.8299595141700404,
+          "shock_samples": 6329
+        }
+      },
+      "runtime_seconds": 4.223,
+      "reused_checkpoint": false
+    },
+    "USDC_WETH_3000": {
+      "status": "PASS",
+      "pool": "USDC_WETH_3000",
+      "source_nonzero_events": 26984,
+      "hourly_reconciliations": 8760,
+      "hourly_shock_samples": 4,
+      "hourly_shock_runs": 2,
+      "exact_float_boundary_differences": 0,
+      "all_episodes": 1484,
+      "complete_episodes": 1484,
+      "censored_episodes": 0,
+      "zero_timestamp_episodes": 1480,
+      "positive_duration_episodes": 4,
+      "zero_timestamp_fraction": 0.9973045822102425,
+      "duration_seconds": {
+        "p0": 0.0,
+        "p10": 0.0,
+        "p25": 0.0,
+        "p50": 0.0,
+        "p75": 0.0,
+        "p90": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "p100": 5352.0
+      },
+      "positive_duration_seconds": {
+        "p0": 108.0,
+        "p10": 522.0,
+        "p25": 1143.0,
+        "p50": 2010.0,
+        "p75": 3237.0,
+        "p90": 4506.0,
+        "p95": 4928.999999999999,
+        "p99": 5267.4,
+        "p100": 5352.0
+      },
+      "positive_duration_below_60s": 0.0,
+      "positive_duration_below_300s": 0.25,
+      "positive_duration_below_900s": 0.25,
+      "positive_duration_below_3600s": 0.75,
+      "start_cause_counts": {
+        "mints": 1476,
+        "swaps": 8
+      },
+      "same_block_mint_burn_signatures": 1474,
+      "duration_by_start_cause": {
+        "mints": {
+          "episodes": 1476,
+          "zero_timestamp_episodes": 1474,
+          "duration_seconds": {
+            "p0": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "p99": 0.0,
+            "p100": 2532.0
+          },
+          "positive_duration_seconds": {
+            "p0": 108.0,
+            "p10": 350.4,
+            "p25": 714.0,
+            "p50": 1320.0,
+            "p75": 1926.0,
+            "p90": 2289.6,
+            "p95": 2410.7999999999997,
+            "p99": 2507.7599999999998,
+            "p100": 2532.0
+          }
+        },
+        "swaps": {
+          "episodes": 8,
+          "zero_timestamp_episodes": 6,
+          "duration_seconds": {
+            "p0": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 372.0,
+            "p90": 2647.1999999999994,
+            "p95": 3999.5999999999976,
+            "p99": 5081.519999999999,
+            "p100": 5352.0
+          },
+          "positive_duration_seconds": {
+            "p0": 1488.0,
+            "p10": 1874.4,
+            "p25": 2454.0,
+            "p50": 3420.0,
+            "p75": 4386.0,
+            "p90": 4965.6,
+            "p95": 5158.8,
+            "p99": 5313.36,
+            "p100": 5352.0
+          }
+        }
+      },
+      "sampling_sensitivity": {
+        "60m": {
+          "captured_complete_episodes": 3,
+          "complete_episode_capture_rate": 0.0020215633423180594,
+          "captured_positive_duration_episodes": 3,
+          "positive_duration_capture_rate": 0.75,
+          "shock_samples": 4
+        },
+        "15m": {
+          "captured_complete_episodes": 3,
+          "complete_episode_capture_rate": 0.0020215633423180594,
+          "captured_positive_duration_episodes": 3,
+          "positive_duration_capture_rate": 0.75,
+          "shock_samples": 11
+        },
+        "5m": {
+          "captured_complete_episodes": 4,
+          "complete_episode_capture_rate": 0.0026954177897574125,
+          "captured_positive_duration_episodes": 4,
+          "positive_duration_capture_rate": 1.0,
+          "shock_samples": 33
+        },
+        "1m": {
+          "captured_complete_episodes": 4,
+          "complete_episode_capture_rate": 0.0026954177897574125,
+          "captured_positive_duration_episodes": 4,
+          "positive_duration_capture_rate": 1.0,
+          "shock_samples": 159
+        }
+      },
+      "runtime_seconds": 1.282,
+      "reused_checkpoint": false
+    },
+    "USDC_USDT_100": {
+      "status": "PASS",
+      "pool": "USDC_USDT_100",
+      "source_nonzero_events": 18755,
+      "hourly_reconciliations": 8760,
+      "hourly_shock_samples": 10,
+      "hourly_shock_runs": 1,
+      "exact_float_boundary_differences": 0,
+      "all_episodes": 65,
+      "complete_episodes": 65,
+      "censored_episodes": 0,
+      "zero_timestamp_episodes": 64,
+      "positive_duration_episodes": 1,
+      "zero_timestamp_fraction": 0.9846153846153847,
+      "duration_seconds": {
+        "p0": 0.0,
+        "p10": 0.0,
+        "p25": 0.0,
+        "p50": 0.0,
+        "p75": 0.0,
+        "p90": 0.0,
+        "p95": 0.0,
+        "p99": 12428.99999999998,
+        "p100": 34525.0
+      },
+      "positive_duration_seconds": {
+        "p0": 34525.0,
+        "p10": 34525.0,
+        "p25": 34525.0,
+        "p50": 34525.0,
+        "p75": 34525.0,
+        "p90": 34525.0,
+        "p95": 34525.0,
+        "p99": 34525.0,
+        "p100": 34525.0
+      },
+      "positive_duration_below_60s": 0.0,
+      "positive_duration_below_300s": 0.0,
+      "positive_duration_below_900s": 0.0,
+      "positive_duration_below_3600s": 0.0,
+      "start_cause_counts": {
+        "swaps": 9,
+        "mints": 56
+      },
+      "same_block_mint_burn_signatures": 56,
+      "duration_by_start_cause": {
+        "mints": {
+          "episodes": 56,
+          "zero_timestamp_episodes": 56,
+          "duration_seconds": {
+            "p0": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "p99": 0.0,
+            "p100": 0.0
+          },
+          "positive_duration_seconds": {}
+        },
+        "swaps": {
+          "episodes": 9,
+          "zero_timestamp_episodes": 8,
+          "duration_seconds": {
+            "p0": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p90": 6905.000000000006,
+            "p95": 20714.999999999985,
+            "p99": 31762.999999999996,
+            "p100": 34525.0
+          },
+          "positive_duration_seconds": {
+            "p0": 34525.0,
+            "p10": 34525.0,
+            "p25": 34525.0,
+            "p50": 34525.0,
+            "p75": 34525.0,
+            "p90": 34525.0,
+            "p95": 34525.0,
+            "p99": 34525.0,
+            "p100": 34525.0
+          }
+        }
+      },
+      "sampling_sensitivity": {
+        "60m": {
+          "captured_complete_episodes": 1,
+          "complete_episode_capture_rate": 0.015384615384615385,
+          "captured_positive_duration_episodes": 1,
+          "positive_duration_capture_rate": 1.0,
+          "shock_samples": 10
+        },
+        "15m": {
+          "captured_complete_episodes": 1,
+          "complete_episode_capture_rate": 0.015384615384615385,
+          "captured_positive_duration_episodes": 1,
+          "positive_duration_capture_rate": 1.0,
+          "shock_samples": 39
+        },
+        "5m": {
+          "captured_complete_episodes": 1,
+          "complete_episode_capture_rate": 0.015384615384615385,
+          "captured_positive_duration_episodes": 1,
+          "positive_duration_capture_rate": 1.0,
+          "shock_samples": 116
+        },
+        "1m": {
+          "captured_complete_episodes": 1,
+          "complete_episode_capture_rate": 0.015384615384615385,
+          "captured_positive_duration_episodes": 1,
+          "positive_duration_capture_rate": 1.0,
+          "shock_samples": 576
+        }
+      },
+      "runtime_seconds": 0.747,
+      "reused_checkpoint": false
+    },
+    "USDC_USDT_500": {
+      "status": "PASS",
+      "pool": "USDC_USDT_500",
+      "source_nonzero_events": 1241,
+      "hourly_reconciliations": 8760,
+      "hourly_shock_samples": 110,
+      "hourly_shock_runs": 7,
+      "exact_float_boundary_differences": 0,
+      "all_episodes": 264,
+      "complete_episodes": 264,
+      "censored_episodes": 0,
+      "zero_timestamp_episodes": 253,
+      "positive_duration_episodes": 11,
+      "zero_timestamp_fraction": 0.9583333333333334,
+      "duration_seconds": {
+        "p0": 0.0,
+        "p10": 0.0,
+        "p25": 0.0,
+        "p50": 0.0,
+        "p75": 0.0,
+        "p90": 0.0,
+        "p95": 0.0,
+        "p99": 34897.33000000014,
+        "p100": 231805.0
+      },
+      "positive_duration_seconds": {
+        "p0": 12.0,
+        "p10": 36.0,
+        "p25": 96.0,
+        "p50": 6265.0,
+        "p75": 38928.5,
+        "p90": 67524.0,
+        "p95": 149664.5,
+        "p99": 215376.90000000005,
+        "p100": 231805.0
+      },
+      "positive_duration_below_60s": 0.2727272727272727,
+      "positive_duration_below_300s": 0.36363636363636365,
+      "positive_duration_below_900s": 0.36363636363636365,
+      "positive_duration_below_3600s": 0.36363636363636365,
+      "start_cause_counts": {
+        "swaps": 13,
+        "mints": 251
+      },
+      "same_block_mint_burn_signatures": 251,
+      "duration_by_start_cause": {
+        "mints": {
+          "episodes": 251,
+          "zero_timestamp_episodes": 251,
+          "duration_seconds": {
+            "p0": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "p99": 0.0,
+            "p100": 0.0
+          },
+          "positive_duration_seconds": {}
+        },
+        "swaps": {
+          "episodes": 13,
+          "zero_timestamp_episodes": 2,
+          "duration_seconds": {
+            "p0": 0.0,
+            "p10": 2.400000000000002,
+            "p25": 36.0,
+            "p50": 4020.0,
+            "p75": 23424.0,
+            "p90": 64905.80000000001,
+            "p95": 133236.39999999976,
+            "p99": 212091.27999999982,
+            "p100": 231805.0
+          },
+          "positive_duration_seconds": {
+            "p0": 12.0,
+            "p10": 36.0,
+            "p25": 96.0,
+            "p50": 6265.0,
+            "p75": 38928.5,
+            "p90": 67524.0,
+            "p95": 149664.5,
+            "p99": 215376.90000000005,
+            "p100": 231805.0
+          }
+        }
+      },
+      "sampling_sensitivity": {
+        "60m": {
+          "captured_complete_episodes": 7,
+          "complete_episode_capture_rate": 0.026515151515151516,
+          "captured_positive_duration_episodes": 7,
+          "positive_duration_capture_rate": 0.6363636363636364,
+          "shock_samples": 110
+        },
+        "15m": {
+          "captured_complete_episodes": 7,
+          "complete_episode_capture_rate": 0.026515151515151516,
+          "captured_positive_duration_episodes": 7,
+          "positive_duration_capture_rate": 0.6363636363636364,
+          "shock_samples": 442
+        },
+        "5m": {
+          "captured_complete_episodes": 7,
+          "complete_episode_capture_rate": 0.026515151515151516,
+          "captured_positive_duration_episodes": 7,
+          "positive_duration_capture_rate": 0.6363636363636364,
+          "shock_samples": 1322
+        },
+        "1m": {
+          "captured_complete_episodes": 10,
+          "complete_episode_capture_rate": 0.03787878787878788,
+          "captured_positive_duration_episodes": 10,
+          "positive_duration_capture_rate": 0.9090909090909091,
+          "shock_samples": 6613
+        }
+      },
+      "runtime_seconds": 0.649,
+      "reused_checkpoint": false
+    },
+    "WBTC_WETH_500": {
+      "status": "PASS",
+      "pool": "WBTC_WETH_500",
+      "source_nonzero_events": 56559,
+      "hourly_reconciliations": 8760,
+      "hourly_shock_samples": 103,
+      "hourly_shock_runs": 15,
+      "exact_float_boundary_differences": 0,
+      "all_episodes": 554,
+      "complete_episodes": 554,
+      "censored_episodes": 0,
+      "zero_timestamp_episodes": 504,
+      "positive_duration_episodes": 50,
+      "zero_timestamp_fraction": 0.9097472924187726,
+      "duration_seconds": {
+        "p0": 0.0,
+        "p10": 0.0,
+        "p25": 0.0,
+        "p50": 0.0,
+        "p75": 0.0,
+        "p90": 0.0,
+        "p95": 669.0000000000014,
+        "p99": 5113.920000000042,
+        "p100": 258672.0
+      },
+      "positive_duration_seconds": {
+        "p0": 12.0,
+        "p10": 82.80000000000001,
+        "p25": 213.0,
+        "p50": 942.0,
+        "p75": 1905.0,
+        "p90": 5947.200000000001,
+        "p95": 9622.79999999999,
+        "p99": 151209.60999999958,
+        "p100": 258672.0
+      },
+      "positive_duration_below_60s": 0.06,
+      "positive_duration_below_300s": 0.32,
+      "positive_duration_below_900s": 0.48,
+      "positive_duration_below_3600s": 0.86,
+      "start_cause_counts": {
+        "mints": 456,
+        "swaps": 98
+      },
+      "same_block_mint_burn_signatures": 441,
+      "duration_by_start_cause": {
+        "mints": {
+          "episodes": 456,
+          "zero_timestamp_episodes": 452,
+          "duration_seconds": {
+            "p0": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "p99": 0.0,
+            "p100": 258672.0
+          },
+          "positive_duration_seconds": {
+            "p0": 588.0,
+            "p10": 2247.6000000000004,
+            "p25": 4737.0,
+            "p50": 22740.5,
+            "p75": 94188.75,
+            "p90": 192878.70000000004,
+            "p95": 225775.34999999992,
+            "p99": 252092.66999999995,
+            "p100": 258672.0
+          }
+        },
+        "swaps": {
+          "episodes": 98,
+          "zero_timestamp_episodes": 52,
+          "duration_seconds": {
+            "p0": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 693.0,
+            "p90": 1791.5999999999992,
+            "p95": 2837.999999999999,
+            "p99": 7763.280000000004,
+            "p100": 11232.0
+          },
+          "positive_duration_seconds": {
+            "p0": 12.0,
+            "p10": 78.0,
+            "p25": 204.0,
+            "p50": 834.0,
+            "p75": 1644.0,
+            "p90": 2880.0,
+            "p95": 5544.0,
+            "p99": 9622.79999999999,
+            "p100": 11232.0
+          }
+        }
+      },
+      "sampling_sensitivity": {
+        "60m": {
+          "captured_complete_episodes": 17,
+          "complete_episode_capture_rate": 0.030685920577617327,
+          "captured_positive_duration_episodes": 17,
+          "positive_duration_capture_rate": 0.34,
+          "shock_samples": 103
+        },
+        "15m": {
+          "captured_complete_episodes": 35,
+          "complete_episode_capture_rate": 0.0631768953068592,
+          "captured_positive_duration_episodes": 35,
+          "positive_duration_capture_rate": 0.7,
+          "shock_samples": 417
+        },
+        "5m": {
+          "captured_complete_episodes": 40,
+          "complete_episode_capture_rate": 0.07220216606498195,
+          "captured_positive_duration_episodes": 40,
+          "positive_duration_capture_rate": 0.8,
+          "shock_samples": 1244
+        },
+        "1m": {
+          "captured_complete_episodes": 49,
+          "complete_episode_capture_rate": 0.08844765342960288,
+          "captured_positive_duration_episodes": 49,
+          "positive_duration_capture_rate": 0.98,
+          "shock_samples": 6207
+        }
+      },
+      "runtime_seconds": 1.111,
+      "reused_checkpoint": false
+    },
+    "WBTC_WETH_3000": {
+      "status": "PASS",
+      "pool": "WBTC_WETH_3000",
+      "source_nonzero_events": 10060,
+      "hourly_reconciliations": 8760,
+      "hourly_shock_samples": 5,
+      "hourly_shock_runs": 1,
+      "exact_float_boundary_differences": 0,
+      "all_episodes": 229,
+      "complete_episodes": 229,
+      "censored_episodes": 0,
+      "zero_timestamp_episodes": 228,
+      "positive_duration_episodes": 1,
+      "zero_timestamp_fraction": 0.9956331877729258,
+      "duration_seconds": {
+        "p0": 0.0,
+        "p10": 0.0,
+        "p25": 0.0,
+        "p50": 0.0,
+        "p75": 0.0,
+        "p90": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "p100": 19932.0
+      },
+      "positive_duration_seconds": {
+        "p0": 19932.0,
+        "p10": 19932.0,
+        "p25": 19932.0,
+        "p50": 19932.0,
+        "p75": 19932.0,
+        "p90": 19932.0,
+        "p95": 19932.0,
+        "p99": 19932.0,
+        "p100": 19932.0
+      },
+      "positive_duration_below_60s": 0.0,
+      "positive_duration_below_300s": 0.0,
+      "positive_duration_below_900s": 0.0,
+      "positive_duration_below_3600s": 0.0,
+      "start_cause_counts": {
+        "mints": 225,
+        "swaps": 4
+      },
+      "same_block_mint_burn_signatures": 225,
+      "duration_by_start_cause": {
+        "mints": {
+          "episodes": 225,
+          "zero_timestamp_episodes": 225,
+          "duration_seconds": {
+            "p0": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "p99": 0.0,
+            "p100": 0.0
+          },
+          "positive_duration_seconds": {}
+        },
+        "swaps": {
+          "episodes": 4,
+          "zero_timestamp_episodes": 3,
+          "duration_seconds": {
+            "p0": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 4983.0,
+            "p90": 13952.400000000003,
+            "p95": 16942.199999999993,
+            "p99": 19334.039999999994,
+            "p100": 19932.0
+          },
+          "positive_duration_seconds": {
+            "p0": 19932.0,
+            "p10": 19932.0,
+            "p25": 19932.0,
+            "p50": 19932.0,
+            "p75": 19932.0,
+            "p90": 19932.0,
+            "p95": 19932.0,
+            "p99": 19932.0,
+            "p100": 19932.0
+          }
+        }
+      },
+      "sampling_sensitivity": {
+        "60m": {
+          "captured_complete_episodes": 1,
+          "complete_episode_capture_rate": 0.004366812227074236,
+          "captured_positive_duration_episodes": 1,
+          "positive_duration_capture_rate": 1.0,
+          "shock_samples": 5
+        },
+        "15m": {
+          "captured_complete_episodes": 1,
+          "complete_episode_capture_rate": 0.004366812227074236,
+          "captured_positive_duration_episodes": 1,
+          "positive_duration_capture_rate": 1.0,
+          "shock_samples": 22
+        },
+        "5m": {
+          "captured_complete_episodes": 1,
+          "complete_episode_capture_rate": 0.004366812227074236,
+          "captured_positive_duration_episodes": 1,
+          "positive_duration_capture_rate": 1.0,
+          "shock_samples": 67
+        },
+        "1m": {
+          "captured_complete_episodes": 1,
+          "complete_episode_capture_rate": 0.004366812227074236,
+          "captured_positive_duration_episodes": 1,
+          "positive_duration_capture_rate": 1.0,
+          "shock_samples": 332
+        }
+      },
+      "runtime_seconds": 0.805,
+      "reused_checkpoint": false
+    }
+  },
+  "performance": {
+    "staging_seconds": 0.746,
+    "analysis_seconds": 9.047,
+    "plot_seconds": 2.026,
+    "total_seconds": 11.958
+  },
+  "local_cache": {
+    "files": 324,
+    "size_mib": 15.743
+  },
+  "summary": {
+    "pools": 6,
+    "source_nonzero_events": 436746,
+    "hourly_reconciliations": 52560,
+    "all_episodes": 10045,
+    "complete_episodes": 10045,
+    "zero_timestamp_complete_episodes": 9731,
+    "cross_pool_statistics": [
+      {
+        "pool": "USDC_WETH_500",
+        "all_episodes": 7449,
+        "complete_episodes": 7449,
+        "censored_episodes": 0,
+        "zero_timestamp_episodes": 7202,
+        "positive_duration_episodes": 247,
+        "median_positive_seconds": 144.0,
+        "p90_positive_seconds": 1488.0,
+        "same_block_mint_burn_signatures": 6523,
+        "swap_started": 804,
+        "mint_started": 6645,
+        "threshold_started": 0,
+        "capture_60m": 0.0052356021,
+        "positive_capture_60m": 0.1578947368,
+        "capture_15m": 0.0120821587,
+        "positive_capture_15m": 0.3643724696,
+        "capture_5m": 0.018123238,
+        "positive_capture_5m": 0.5465587045,
+        "capture_1m": 0.0275204725,
+        "positive_capture_1m": 0.8299595142
+      },
+      {
+        "pool": "USDC_WETH_3000",
+        "all_episodes": 1484,
+        "complete_episodes": 1484,
+        "censored_episodes": 0,
+        "zero_timestamp_episodes": 1480,
+        "positive_duration_episodes": 4,
+        "median_positive_seconds": 2010.0,
+        "p90_positive_seconds": 4506.0,
+        "same_block_mint_burn_signatures": 1474,
+        "swap_started": 8,
+        "mint_started": 1476,
+        "threshold_started": 0,
+        "capture_60m": 0.0020215633,
+        "positive_capture_60m": 0.75,
+        "capture_15m": 0.0020215633,
+        "positive_capture_15m": 0.75,
+        "capture_5m": 0.0026954178,
+        "positive_capture_5m": 1.0,
+        "capture_1m": 0.0026954178,
+        "positive_capture_1m": 1.0
+      },
+      {
+        "pool": "USDC_USDT_100",
+        "all_episodes": 65,
+        "complete_episodes": 65,
+        "censored_episodes": 0,
+        "zero_timestamp_episodes": 64,
+        "positive_duration_episodes": 1,
+        "median_positive_seconds": 34525.0,
+        "p90_positive_seconds": 34525.0,
+        "same_block_mint_burn_signatures": 56,
+        "swap_started": 9,
+        "mint_started": 56,
+        "threshold_started": 0,
+        "capture_60m": 0.0153846154,
+        "positive_capture_60m": 1.0,
+        "capture_15m": 0.0153846154,
+        "positive_capture_15m": 1.0,
+        "capture_5m": 0.0153846154,
+        "positive_capture_5m": 1.0,
+        "capture_1m": 0.0153846154,
+        "positive_capture_1m": 1.0
+      },
+      {
+        "pool": "USDC_USDT_500",
+        "all_episodes": 264,
+        "complete_episodes": 264,
+        "censored_episodes": 0,
+        "zero_timestamp_episodes": 253,
+        "positive_duration_episodes": 11,
+        "median_positive_seconds": 6265.0,
+        "p90_positive_seconds": 67524.0,
+        "same_block_mint_burn_signatures": 251,
+        "swap_started": 13,
+        "mint_started": 251,
+        "threshold_started": 0,
+        "capture_60m": 0.0265151515,
+        "positive_capture_60m": 0.6363636364,
+        "capture_15m": 0.0265151515,
+        "positive_capture_15m": 0.6363636364,
+        "capture_5m": 0.0265151515,
+        "positive_capture_5m": 0.6363636364,
+        "capture_1m": 0.0378787879,
+        "positive_capture_1m": 0.9090909091
+      },
+      {
+        "pool": "WBTC_WETH_500",
+        "all_episodes": 554,
+        "complete_episodes": 554,
+        "censored_episodes": 0,
+        "zero_timestamp_episodes": 504,
+        "positive_duration_episodes": 50,
+        "median_positive_seconds": 942.0,
+        "p90_positive_seconds": 5947.2,
+        "same_block_mint_burn_signatures": 441,
+        "swap_started": 98,
+        "mint_started": 456,
+        "threshold_started": 0,
+        "capture_60m": 0.0306859206,
+        "positive_capture_60m": 0.34,
+        "capture_15m": 0.0631768953,
+        "positive_capture_15m": 0.7,
+        "capture_5m": 0.0722021661,
+        "positive_capture_5m": 0.8,
+        "capture_1m": 0.0884476534,
+        "positive_capture_1m": 0.98
+      },
+      {
+        "pool": "WBTC_WETH_3000",
+        "all_episodes": 229,
+        "complete_episodes": 229,
+        "censored_episodes": 0,
+        "zero_timestamp_episodes": 228,
+        "positive_duration_episodes": 1,
+        "median_positive_seconds": 19932.0,
+        "p90_positive_seconds": 19932.0,
+        "same_block_mint_burn_signatures": 225,
+        "swap_started": 4,
+        "mint_started": 225,
+        "threshold_started": 0,
+        "capture_60m": 0.0043668122,
+        "positive_capture_60m": 1.0,
+        "capture_15m": 0.0043668122,
+        "positive_capture_15m": 1.0,
+        "capture_5m": 0.0043668122,
+        "positive_capture_5m": 1.0,
+        "capture_1m": 0.0043668122,
+        "positive_capture_1m": 1.0
+      }
+    ]
+  },
+  "methodology": {
+    "shock_multiple": 5,
+    "baseline_window_hours": 168,
+    "minimum_history_hours": 24,
+    "threshold_update": "Hourly; uses preceding hourly observations only",
+    "event_order": "Block number and log index",
+    "sampling_semantics": "Strictly before sampling timestamp",
+    "duration_definition": "End timestamp minus start timestamp",
+    "positive_duration_capture": "At least one scheduled sample inside the episode",
+    "event_replay_recomputed": false,
+    "threshold_arithmetic": "Exact Python integers; twice-median comparison"
+  },
+  "limitations": [
+    "Durations use blockchain timestamps, not wall-clock measurements.",
+    "Same-timestamp episodes have zero recorded seconds but may contain multiple ordered events.",
+    "Censored episodes are excluded from duration distributions and capture-rate denominators.",
+    "Threshold updates may create or terminate episodes without any change in Active Liquidity.",
+    "Sampling sensitivity uses one fixed UTC-aligned grid; alternative sampling phases may differ.",
+    "A sampled episode need not be fully reconstructed by that sampling frequency.",
+    "Same-block Mint/Burn signatures do not prove JIT liquidity or common LP ownership.",
+    "The analysis covers high Active Liquidity shocks, not liquidity depletion shocks.",
+    "Results are conditional on the existing indexed event data.",
+    "The 5x threshold is a descriptive research definition."
+  ],
+  "figures": [
+    "/content/drive/MyDrive/DEX_Liquidity_Intelligence/outputs/phase1/figures/liquidity_shock_duration/01_liquidity_shock_durations.png",
+    "/content/drive/MyDrive/DEX_Liquidity_Intelligence/outputs/phase1/figures/liquidity_shock_duration/02_sampling_sensitivity.png"
+  ],
+  "finished_at": "2026-12-03T11:42:35.309465+00:00"
+}
