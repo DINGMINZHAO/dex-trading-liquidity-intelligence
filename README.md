@@ -1,4 +1,6 @@
-# DEX Trading & Liquidity Intelligence
+# The Physics of Liquidity
+
+*Market Microstructure, Liquidity Dynamics & Optimal Execution in Decentralized Markets*
 
 Hi, welcome! 👋
 
