@@ -1,0 +1,250 @@
+{
+  "version": "1.0.0",
+  "seed": 42,
+  "test_start_utc": "2026-07-01",
+  "test_end_exclusive_utc": "2026-10-01",
+  "execution_deadline_minutes": 30,
+  "fixed_order_stride_hours": 6,
+  "capacity_sweep_stride_hours": 12,
+  "static_policy_fit_month": "2026-04",
+  "primary_actions": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    17,
+    19,
+    21,
+    23,
+    30,
+    32,
+    34,
+    39,
+    41,
+    44,
+    45,
+    46
+  ],
+  "fine_actions": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "size_multipliers": [
+    0.1,
+    0.5,
+    1.0
+  ],
+  "transition_thresholds_bps": [
+    0.01,
+    0.1,
+    1.0
+  ],
+  "economic_headroom_threshold_bps": 0.1,
+  "economic_transition_rate_threshold": 0.05,
+  "eta_grid": [
+    0.25,
+    0.5,
+    0.8,
+    1.0,
+    1.2,
+    1.5,
+    2.0
+  ],
+  "near_boundary": [
+    0.8,
+    1.0,
+    1.2
+  ],
+  "execution_grids": {
+    "2": [
+      0,
+      30
+    ],
+    "3": [
+      0,
+      15,
+      30
+    ],
+    "4": [
+      0,
+      5,
+      15,
+      30
+    ]
+  },
+  "impact_limits_bps": [
+    100,
+    500
+  ],
+  "shortfall_penalties_bps": [
+    300.0,
+    600.0,
+    1200.0
+  ],
+  "base_gas_bps": 0.5,
+  "base_penalty_bps": 600.0,
+  "bootstrap_reps": 1000,
+  "static_policies": {
+    "USDC_WETH": {
+      "buy_0.1": {
+        "liquidity": 4,
+        "joint": 0
+      },
+      "buy_0.5": {
+        "liquidity": 45,
+        "joint": 19
+      },
+      "buy_1.0": {
+        "liquidity": 45,
+        "joint": 45
+      },
+      "sell_0.1": {
+        "liquidity": 4,
+        "joint": 41
+      },
+      "sell_0.5": {
+        "liquidity": 45,
+        "joint": 45
+      },
+      "sell_1.0": {
+        "liquidity": 45,
+        "joint": 45
+      }
+    },
+    "USDC_USDT": {
+      "buy_0.1": {
+        "liquidity": 0,
+        "joint": 8
+      },
+      "buy_0.5": {
+        "liquidity": 45,
+        "joint": 45
+      },
+      "buy_1.0": {
+        "liquidity": 45,
+        "joint": 45
+      },
+      "sell_0.1": {
+        "liquidity": 44,
+        "joint": 44
+      },
+      "sell_0.5": {
+        "liquidity": 4,
+        "joint": 30
+      },
+      "sell_1.0": {
+        "liquidity": 45,
+        "joint": 45
+      }
+    },
+    "WBTC_WETH": {
+      "buy_0.1": {
+        "liquidity": 34,
+        "joint": 0
+      },
+      "buy_0.5": {
+        "liquidity": 45,
+        "joint": 45
+      },
+      "buy_1.0": {
+        "liquidity": 45,
+        "joint": 45
+      },
+      "sell_0.1": {
+        "liquidity": 34,
+        "joint": 34
+      },
+      "sell_0.5": {
+        "liquidity": 45,
+        "joint": 45
+      },
+      "sell_1.0": {
+        "liquidity": 45,
+        "joint": 45
+      }
+    }
+  },
+  "input_manifest": {
+    "USDC_WETH": {
+      "metadata_sha256": "c4c03eb76f9e2a89b6d0a8cb3c266a0adc889c2f30959156c853fe4d52b3daae",
+      "development_audit_sha256": "07fada168fb3ac1ad54f6961c7179ff16dc699acf14e08ab08f40abedb2488f3",
+      "development_matrix_sha256": "2e7df86d02f7df1e24c8b041edd028e2209ebea7c610fba116d7daeae7e30896"
+    },
+    "USDC_USDT": {
+      "metadata_sha256": "c46cee2461cd4521e740cf40005da60f536176f0831d14065b2fc7e04b18545c",
+      "development_audit_sha256": "9bf31953470ded87b223134e18ec2c5f75c6965c9a339bbc6646db41dba1fe08",
+      "development_matrix_sha256": "0c512bf564b059f9e1f6f5c104f5409f003092c9bf2a2340ed9d04d10f0dc46a"
+    },
+    "WBTC_WETH": {
+      "metadata_sha256": "bd13df4c9be63801a0e69f5a51dc3c3fd14e0826515af2d7cf6b75f86f5d6ad5",
+      "development_audit_sha256": "82945712a06e99a88a91970942c89b9fceccf6e15b5518fdc1611661aae4bc3c",
+      "development_matrix_sha256": "cf6a463dadcdf5552f7049b346584e8ee252459c9678b2729d77becbc0f6ef2b"
+    }
+  },
+  "engine_sha256": "70dadfcba7de4a61106b9b0821b310c88a92d3a4118fe763974efcf4159ac60a",
+  "development_report_sha256": "a27bfbecdec71d1590b5b4bac27e83558f24b0636fd2fdcd575805e968c18003",
+  "action_space_sha256": "a3b53d2b4893387ce41e3f9ada08f8474305ef801c45943756566b248fbd4ce3",
+  "hypotheses": {
+    "H1": "Mean liquidity-only headroom remains below the economic threshold; price-only headroom exceeds liquidity-only headroom in the pooled market sample.",
+    "H2": "The fraction of orders with liquidity-only headroom above 0.1bps remains below 5%.",
+    "H3": "Current-state adaptation gain exceeds remaining perfect future liquidity headroom relative to the April-fitted policy.",
+    "H4": "Near-boundary utilization has greater liquidity headroom than away-boundary utilization under baseline cost assumptions."
+  },
+  "primary_capacity_test": {
+    "impact_limit_bps": 500,
+    "penalty_bps": 600,
+    "opportunities": [
+      2,
+      3,
+      4
+    ],
+    "contrast": "Mean of eta 0.8, 1.0, 1.2 minus mean of eta 0.25, 0.5, 1.5, 2.0"
+  },
+  "neural_test_inference_included": false
+}

@@ -1,0 +1,3185 @@
+{
+  "step": "Frozen Probabilistic Inference",
+  "status": "PASS",
+  "configuration": {
+    "version": "1.0.0",
+    "models": [
+      "Historical",
+      "Recent-Historical",
+      "EWMA",
+      "Neural-Fast",
+      "Neural-Cross",
+      "Quantile-LightGBM"
+    ],
+    "joint_models": [
+      "Historical",
+      "Recent-Historical",
+      "EWMA",
+      "Neural-Fast",
+      "Neural-Cross"
+    ],
+    "test_start": "2026-07-01",
+    "test_end_exclusive": "2026-10-01",
+    "forecast_stride_minutes": 5,
+    "execution_stride_seconds": 21600,
+    "maximum_horizon_seconds": 3600,
+    "cell06_configuration": {
+      "version": "1.0.0",
+      "seed": 42,
+      "horizons": [
+        5,
+        15,
+        30,
+        60
+      ],
+      "quantiles": [
+        0.05,
+        0.1,
+        0.25,
+        0.5,
+        0.75,
+        0.9,
+        0.95
+      ],
+      "fast_length": 60,
+      "slow_length": 24,
+      "patch_size": 5,
+      "d_model": 64,
+      "heads": 4,
+      "ff_dim": 128,
+      "dropout": 0.1,
+      "batch_size": 256,
+      "epochs": 5,
+      "learning_rate": 0.0003,
+      "ewma_halflife_minutes": 360,
+      "scale_min": 0.05,
+      "scale_max": 20.0,
+      "scenario_draws": 64,
+      "bootstrap_repetitions": 500,
+      "calibration_start": "2026-03-01",
+      "training_end": "2026-04-01",
+      "validation_end": "2026-07-01",
+      "final_test_reserved": true
+    },
+    "interface_audit_sha256": "5a2e874a4cf96188164f324b914eb11a2b272ad36489c8f9e9f3f88e54b4a161",
+    "source_hashes": {
+      "cell04": "ea9d693f7e258c470abdbb7a1d7df9eb996ed31d367fe7d5523440dd37309f5d",
+      "cell06": "aae9171f49fe5dbac32f59f703bbcaf145d9ba32527c6a2e8f314d82b0064e42",
+      "cell07": "41951b865efc4725a0c33b7566cba6b4e8e9d5e31b399b1e1cc5e81c2dcc2673",
+      "cell08": "5c6899fa300676d43ac980a685a50358531f7538bca0aaed8b4f513b9978c7d1"
+    },
+    "training_performed": false,
+    "hyperparameter_tuning_performed": false,
+    "model_weights_modified": false,
+    "test_economic_results_previously_visible": true,
+    "statistical_sample_policy": "Cell 04 complete-case origin eligibility before Cell 06 volatility repair",
+    "execution_sample_policy": "All frozen six-hour origins with complete repaired current features and valid horizon"
+  },
+  "device": "Tesla T4",
+  "torch_version": "2.14.1+cu130",
+  "pandas_version": "2.2.3",
+  "started_at": "2026-12-04T10:27:28.121576+00:00",
+  "pools": {
+    "USDC_WETH_500": {
+      "status": "PASS",
+      "pool": "USDC_WETH_500",
+      "input_manifest": {
+        "data/forecasting/USDC_WETH_500/feature_metadata.json": {
+          "size": 7089,
+          "mtime_ns": 1796362485000000000
+        },
+        "data/forecasting/USDC_WETH_500/fast_minute_features.parquet": {
+          "size": 121118492,
+          "mtime_ns": 1796362484000000000
+        },
+        "data/forecasting/USDC_WETH_500/slow_hourly_features.parquet": {
+          "size": 1989418,
+          "mtime_ns": 1796362485000000000
+        },
+        "data/probabilistic_dynamics/USDC_WETH_500/distribution_metadata.json": {
+          "size": 2730,
+          "mtime_ns": 1796366211000000000
+        },
+        "data/probabilistic_dynamics/USDC_WETH_500/validation_scales.parquet": {
+          "size": 6466457,
+          "mtime_ns": 1796366211000000000
+        },
+        "data/probabilistic_dynamics/USDC_WETH_500/validation_actual.parquet": {
+          "size": 2163631,
+          "mtime_ns": 1796366211000000000
+        },
+        "data/probabilistic_dynamics/USDC_WETH_500/lightgbm_quantiles.parquet": {
+          "size": 20546238,
+          "mtime_ns": 1796366211000000000
+        },
+        "models/probabilistic_dynamics/USDC_WETH_500/Quantile-LightGBM.joblib": {
+          "size": 6239191,
+          "mtime_ns": 1796366190000000000
+        },
+        "data/probabilistic_dynamics/USDC_WETH_500/bank_Historical.parquet": {
+          "size": 5916142,
+          "mtime_ns": 1796366210000000000
+        },
+        "data/probabilistic_dynamics/USDC_WETH_500/bank_Recent-Historical.parquet": {
+          "size": 1042818,
+          "mtime_ns": 1796366210000000000
+        },
+        "data/probabilistic_dynamics/USDC_WETH_500/bank_EWMA.parquet": {
+          "size": 1043654,
+          "mtime_ns": 1796366210000000000
+        },
+        "data/probabilistic_dynamics/USDC_WETH_500/bank_Neural-Fast.parquet": {
+          "size": 1043420,
+          "mtime_ns": 1796366211000000000
+        },
+        "data/probabilistic_dynamics/USDC_WETH_500/bank_Neural-Cross.parquet": {
+          "size": 1043210,
+          "mtime_ns": 1796366211000000000
+        },
+        "models/probabilistic_dynamics/USDC_WETH_500/Neural-Fast.pt": {
+          "size": 272343,
+          "mtime_ns": 1796366197000000000,
+          "sha256": "ba1cf184b541cac663b86e693da0360a8d47378ed70ea692802845fe0cb6236c"
+        },
+        "models/probabilistic_dynamics/USDC_WETH_500/Neural-Cross.pt": {
+          "size": 514471,
+          "mtime_ns": 1796366206000000000,
+          "sha256": "c130c05d97cab1acc1fafcb36cf55dc81f0582f2fbc5162c4b1f920426a87b42"
+        },
+        "data/minute_full/USDC_WETH_500/2025-10-01_minute_state.parquet": {
+          "size": 3032130,
+          "mtime_ns": 1796358264000000000
+        },
+        "data/minute_full/USDC_WETH_500/2025-10-08_minute_state.parquet": {
+          "size": 3247765,
+          "mtime_ns": 1796358295000000000
+        },
+        "data/minute_full/USDC_WETH_500/2025-10-15_minute_state.parquet": {
+          "size": 3098284,
+          "mtime_ns": 1796358325000000000
+        },
+        "data/minute_full/USDC_WETH_500/2025-10-22_minute_state.parquet": {
+          "size": 2972817,
+          "mtime_ns": 1796358354000000000
+        },
+        "data/minute_full/USDC_WETH_500/2025-10-29_minute_state.parquet": {
+          "size": 3056164,
+          "mtime_ns": 1796358384000000000
+        },
+        "data/minute_full/USDC_WETH_500/2025-11-05_minute_state.parquet": {
+          "size": 3131274,
+          "mtime_ns": 1796358414000000000
+        },
+        "data/minute_full/USDC_WETH_500/2025-11-12_minute_state.parquet": {
+          "size": 3207188,
+          "mtime_ns": 1796358446000000000
+        },
+        "data/minute_full/USDC_WETH_500/2025-11-19_minute_state.parquet": {
+          "size": 3216434,
+          "mtime_ns": 1796358478000000000
+        },
+        "data/minute_full/USDC_WETH_500/2025-11-26_minute_state.parquet": {
+          "size": 3046871,
+          "mtime_ns": 1796358508000000000
+        },
+        "data/minute_full/USDC_WETH_500/2025-12-03_minute_state.parquet": {
+          "size": 2953810,
+          "mtime_ns": 1796358537000000000
+        },
+        "data/minute_full/USDC_WETH_500/2025-12-10_minute_state.parquet": {
+          "size": 2930605,
+          "mtime_ns": 1796358566000000000
+        },
+        "data/minute_full/USDC_WETH_500/2025-12-17_minute_state.parquet": {
+          "size": 2920293,
+          "mtime_ns": 1796358595000000000
+        },
+        "data/minute_full/USDC_WETH_500/2025-12-24_minute_state.parquet": {
+          "size": 2783367,
+          "mtime_ns": 1796358622000000000
+        },
+        "data/minute_full/USDC_WETH_500/2025-12-31_minute_state.parquet": {
+          "size": 2846099,
+          "mtime_ns": 1796358651000000000
+        },
+        "data/minute_full/USDC_WETH_500/2026-01-07_minute_state.parquet": {
+          "size": 2808490,
+          "mtime_ns": 1796358679000000000
+        },
+        "data/minute_full/USDC_WETH_500/2026-01-14_minute_state.parquet": {
+          "size": 2894076,
+          "mtime_ns": 1796358707000000000
+        },
+        "data/minute_full/USDC_WETH_500/2026-01-21_minute_state.parquet": {
+          "size": 2861542,
+          "mtime_ns": 1796358736000000000
+        },
+        "data/minute_full/USDC_WETH_500/2026-01-28_minute_state.parquet": {
+          "size": 3159143,
+          "mtime_ns": 1796358767000000000
+        },
+        "data/minute_full/USDC_WETH_500/2026-02-04_minute_state.parquet": {
+          "size": 3297916,
+          "mtime_ns": 1796358800000000000
+        },
+        "data/minute_full/USDC_WETH_500/2026-02-11_minute_state.parquet": {
+          "size": 3223866,
+          "mtime_ns": 1796358833000000000
+        },
+        "data/minute_full/USDC_WETH_500/2026-02-18_minute_state.parquet": {
+          "size": 3127731,
+          "mtime_ns": 1796358865000000000
+        },
+        "data/minute_full/USDC_WETH_500/2026-02-25_minute_state.parquet": {
+          "size": 3264898,
+          "mtime_ns": 1796358899000000000
+        },
+        "data/minute_full/USDC_WETH_500/2026-03-04_minute_state.parquet": {
+          "size": 3199971,
+          "mtime_ns": 1796358932000000000
+        },
+        "data/minute_full/USDC_WETH_500/2026-03-11_minute_state.parquet": {
+          "size": 3136217,
+          "mtime_ns": 1796358964000000000
+        },
+        "data/minute_full/USDC_WETH_500/2026-03-18_minute_state.parquet": {
+          "size": 3206247,
+          "mtime_ns": 1796358996000000000
+        },
+        "data/minute_full/USDC_WETH_500/2026-03-25_minute_state.parquet": {
+          "size": 3049539,
+          "mtime_ns": 1796359027000000000
+        },
+        "data/minute_full/USDC_WETH_500/2026-04-01_minute_state.parquet": {
+          "size": 2818315,
+          "mtime_ns": 1796359057000000000
+        },
+        "data/minute_full/USDC_WETH_500/2026-04-08_minute_state.parquet": {
+          "size": 2947404,
+          "mtime_ns": 1796359088000000000
+        },
+        "data/minute_full/USDC_WETH_500/2026-04-15_minute_state.parquet": {
+          "size": 3075965,
+          "mtime_ns": 1796359120000000000
+        },
+        "data/minute_full/USDC_WETH_500/2026-04-22_minute_state.parquet": {
+          "size": 3036745,
+          "mtime_ns": 1796359151000000000
+        },
+        "data/minute_full/USDC_WETH_500/2026-04-29_minute_state.parquet": {
+          "size": 2892330,
+          "mtime_ns": 1796359180000000000
+        },
+        "data/minute_full/USDC_WETH_500/2026-05-06_minute_state.parquet": {
+          "size": 3038387,
+          "mtime_ns": 1796359211000000000
+        },
+        "data/minute_full/USDC_WETH_500/2026-05-13_minute_state.parquet": {
+          "size": 2801677,
+          "mtime_ns": 1796359240000000000
+        },
+        "data/minute_full/USDC_WETH_500/2026-05-20_minute_state.parquet": {
+          "size": 2857804,
+          "mtime_ns": 1796359269000000000
+        },
+        "data/minute_full/USDC_WETH_500/2026-05-27_minute_state.parquet": {
+          "size": 2998998,
+          "mtime_ns": 1796359301000000000
+        },
+        "data/minute_full/USDC_WETH_500/2026-06-03_minute_state.parquet": {
+          "size": 3326631,
+          "mtime_ns": 1796359336000000000
+        },
+        "data/minute_full/USDC_WETH_500/2026-06-10_minute_state.parquet": {
+          "size": 3010383,
+          "mtime_ns": 1796359367000000000
+        },
+        "data/minute_full/USDC_WETH_500/2026-06-17_minute_state.parquet": {
+          "size": 2991777,
+          "mtime_ns": 1796359398000000000
+        },
+        "data/minute_full/USDC_WETH_500/2026-06-24_minute_state.parquet": {
+          "size": 3043420,
+          "mtime_ns": 1796359430000000000
+        },
+        "data/minute_full/USDC_WETH_500/2026-07-01_minute_state.parquet": {
+          "size": 3004779,
+          "mtime_ns": 1796359461000000000
+        },
+        "data/minute_full/USDC_WETH_500/2026-07-08_minute_state.parquet": {
+          "size": 2923746,
+          "mtime_ns": 1796359491000000000
+        },
+        "data/minute_full/USDC_WETH_500/2026-07-15_minute_state.parquet": {
+          "size": 2826670,
+          "mtime_ns": 1796359521000000000
+        },
+        "data/minute_full/USDC_WETH_500/2026-07-22_minute_state.parquet": {
+          "size": 2888033,
+          "mtime_ns": 1796359551000000000
+        },
+        "data/minute_full/USDC_WETH_500/2026-07-29_minute_state.parquet": {
+          "size": 2921365,
+          "mtime_ns": 1796359581000000000
+        },
+        "data/minute_full/USDC_WETH_500/2026-08-05_minute_state.parquet": {
+          "size": 2744849,
+          "mtime_ns": 1796359609000000000
+        },
+        "data/minute_full/USDC_WETH_500/2026-08-12_minute_state.parquet": {
+          "size": 2569196,
+          "mtime_ns": 1796359636000000000
+        },
+        "data/minute_full/USDC_WETH_500/2026-08-19_minute_state.parquet": {
+          "size": 3199527,
+          "mtime_ns": 1796359669000000000
+        },
+        "data/minute_full/USDC_WETH_500/2026-08-26_minute_state.parquet": {
+          "size": 3091657,
+          "mtime_ns": 1796359701000000000
+        },
+        "data/minute_full/USDC_WETH_500/2026-09-02_minute_state.parquet": {
+          "size": 3153108,
+          "mtime_ns": 1796359734000000000
+        },
+        "data/minute_full/USDC_WETH_500/2026-09-09_minute_state.parquet": {
+          "size": 3125584,
+          "mtime_ns": 1796359765000000000
+        },
+        "data/minute_full/USDC_WETH_500/2026-09-16_minute_state.parquet": {
+          "size": 3246500,
+          "mtime_ns": 1796359798000000000
+        },
+        "data/minute_full/USDC_WETH_500/2026-09-23_minute_state.parquet": {
+          "size": 3168788,
+          "mtime_ns": 1796359830000000000
+        },
+        "data/minute_full/USDC_WETH_500/2026-09-30_minute_state.parquet": {
+          "size": 446513,
+          "mtime_ns": 1796359836000000000
+        }
+      },
+      "sample_audit": {
+        "raw_minutes": 525600,
+        "candidate_statistical_origins": 26485,
+        "statistical_origins": 26485,
+        "excluded_statistical_origins": 0,
+        "candidate_execution_origins": 368,
+        "execution_origins": 368,
+        "excluded_execution_origins": 0,
+        "execution_origins_not_in_statistical_sample": 0,
+        "volatility_repair_counts": {
+          "realized_volatility_5m": 9,
+          "realized_volatility_15m": 0,
+          "realized_volatility_60m": 0,
+          "slow_volatility_6h": 0,
+          "slow_volatility_24h": 0,
+          "slow_volatility_168h": 0
+        }
+      },
+      "development_replication_max_errors": {
+        "targets": 0.0,
+        "EWMA": 0.0,
+        "Neural-Fast": 3.5762786865234375e-07,
+        "Neural-Cross": 1.1920928955078125e-07,
+        "Quantile-LightGBM": 4.440892098500626e-16
+      },
+      "lightgbm_raw_crossing_fraction": 0.1408407274557926,
+      "depth_summary": [
+        {
+          "model": "EWMA",
+          "crps_skill": 0.028992490527558132,
+          "coverage_90": 0.9017037946007174,
+          "interval_width_90_z": 0.5071838345342659,
+          "qlike": -0.36971979840994706,
+          "depth_drop_brier": 0.013260829088680839
+        },
+        {
+          "model": "Historical",
+          "crps_skill": 0.0,
+          "coverage_90": 0.9426609401548046,
+          "interval_width_90_z": 0.8818724132671424,
+          "qlike": 0.06401352783804763,
+          "depth_drop_brier": 0.013600945384352563
+        },
+        {
+          "model": "Neural-Cross",
+          "crps_skill": 0.03584263566770916,
+          "coverage_90": 0.8812582593921088,
+          "interval_width_90_z": 0.4242167610750969,
+          "qlike": 1.7002548109290325,
+          "depth_drop_brier": 0.013265451320622275
+        },
+        {
+          "model": "Neural-Fast",
+          "crps_skill": 0.021710280218793315,
+          "coverage_90": 0.9330045308665282,
+          "interval_width_90_z": 0.9049768329689565,
+          "qlike": -0.001236658532624113,
+          "depth_drop_brier": 0.012992239054999102
+        },
+        {
+          "model": "Quantile-LightGBM",
+          "crps_skill": 0.1297025027644407,
+          "coverage_90": 0.9458372663771947,
+          "interval_width_90_z": 0.9377880642621947,
+          "qlike": null,
+          "depth_drop_brier": null
+        },
+        {
+          "model": "Recent-Historical",
+          "crps_skill": 0.018996222647582453,
+          "coverage_90": 0.8763309420426657,
+          "interval_width_90_z": 0.24382884165668378,
+          "qlike": -0.5746271593284219,
+          "depth_drop_brier": 0.013604133277789348
+        }
+      ],
+      "joint_summary": [
+        {
+          "pool": "USDC_WETH_500",
+          "model": "Historical",
+          "energy_score": 0.9334595112424362,
+          "energy_skill": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "innovation_vectors": 50100
+        },
+        {
+          "pool": "USDC_WETH_500",
+          "model": "Recent-Historical",
+          "energy_score": 0.9177979822908665,
+          "energy_skill": 0.016777941370723304,
+          "ci_low": 0.01325213634858229,
+          "ci_high": 0.0203870171690281,
+          "innovation_vectors": 8917
+        },
+        {
+          "pool": "USDC_WETH_500",
+          "model": "EWMA",
+          "energy_score": 0.8938026146862188,
+          "energy_skill": 0.04248378861492774,
+          "ci_low": 0.026798607232322174,
+          "ci_high": 0.05766712426667305,
+          "innovation_vectors": 8917
+        },
+        {
+          "pool": "USDC_WETH_500",
+          "model": "Neural-Fast",
+          "energy_score": 0.9020763579478102,
+          "energy_skill": 0.03362026195743084,
+          "ci_low": 0.02362256163448984,
+          "ci_high": 0.04448452074891364,
+          "innovation_vectors": 8917
+        },
+        {
+          "pool": "USDC_WETH_500",
+          "model": "Neural-Cross",
+          "energy_score": 0.8966121209187689,
+          "energy_skill": 0.03947401025955943,
+          "ci_low": 0.029726203127817367,
+          "ci_high": 0.04817666943920721,
+          "innovation_vectors": 8917
+        }
+      ],
+      "output_files": {
+        "test_scales.parquet": "f3c3682fea046e63338742b8b4e843b6fa93951587f4d3d580f5083b709d0237",
+        "execution_scales.parquet": "460708cbff4f33c423221c91750bfecfa3d0ff5a5635acb11724b4f7e83f9f5c",
+        "test_actual.parquet": "a32b4b11dbffda8361bbd00f18de83301c7e6fea4a2ec4ff27d296500f341aef",
+        "test_quantiles.parquet": "3146da67e27a27486ac8a8f6741370a17f079cb783690f3096ef5e087b11c2e8",
+        "marginal_metrics.parquet": "dbe9f7c278907aaf9fa86c80234664d2e64c7ae95278f19bd52901dc0074e816",
+        "joint_metrics.parquet": "d5150972d1139a0edbf41c154a2dc542bcf9bb7da139af1e8d6da9a4a043a768",
+        "weekly_scores.parquet": "173cddb585cae1fbe41cbe213eefef8ccd273f1d5e3d6318ea22eb1896e84876"
+      },
+      "runtime_seconds": 39.11081480100074,
+      "reused_checkpoint": false
+    },
+    "USDC_WETH_3000": {
+      "status": "PASS",
+      "pool": "USDC_WETH_3000",
+      "input_manifest": {
+        "data/forecasting/USDC_WETH_3000/feature_metadata.json": {
+          "size": 7082,
+          "mtime_ns": 1796362511000000000
+        },
+        "data/forecasting/USDC_WETH_3000/fast_minute_features.parquet": {
+          "size": 63248957,
+          "mtime_ns": 1796362510000000000
+        },
+        "data/forecasting/USDC_WETH_3000/slow_hourly_features.parquet": {
+          "size": 1915002,
+          "mtime_ns": 1796362511000000000
+        },
+        "data/probabilistic_dynamics/USDC_WETH_3000/distribution_metadata.json": {
+          "size": 2731,
+          "mtime_ns": 1796366559000000000
+        },
+        "data/probabilistic_dynamics/USDC_WETH_3000/validation_scales.parquet": {
+          "size": 6388789,
+          "mtime_ns": 1796366559000000000
+        },
+        "data/probabilistic_dynamics/USDC_WETH_3000/validation_actual.parquet": {
+          "size": 1745171,
+          "mtime_ns": 1796366559000000000
+        },
+        "data/probabilistic_dynamics/USDC_WETH_3000/lightgbm_quantiles.parquet": {
+          "size": 17520917,
+          "mtime_ns": 1796366559000000000
+        },
+        "models/probabilistic_dynamics/USDC_WETH_3000/Quantile-LightGBM.joblib": {
+          "size": 6190072,
+          "mtime_ns": 1796366540000000000
+        },
+        "data/probabilistic_dynamics/USDC_WETH_3000/bank_Historical.parquet": {
+          "size": 4981607,
+          "mtime_ns": 1796366559000000000
+        },
+        "data/probabilistic_dynamics/USDC_WETH_3000/bank_Recent-Historical.parquet": {
+          "size": 852236,
+          "mtime_ns": 1796366559000000000
+        },
+        "data/probabilistic_dynamics/USDC_WETH_3000/bank_EWMA.parquet": {
+          "size": 939622,
+          "mtime_ns": 1796366559000000000
+        },
+        "data/probabilistic_dynamics/USDC_WETH_3000/bank_Neural-Fast.parquet": {
+          "size": 939261,
+          "mtime_ns": 1796366559000000000
+        },
+        "data/probabilistic_dynamics/USDC_WETH_3000/bank_Neural-Cross.parquet": {
+          "size": 940266,
+          "mtime_ns": 1796366559000000000
+        },
+        "models/probabilistic_dynamics/USDC_WETH_3000/Neural-Fast.pt": {
+          "size": 272343,
+          "mtime_ns": 1796366546000000000,
+          "sha256": "a337607eb8a041eb9fb7fbf6fb030f7484e54b00496ad696bad9d623affe4167"
+        },
+        "models/probabilistic_dynamics/USDC_WETH_3000/Neural-Cross.pt": {
+          "size": 514471,
+          "mtime_ns": 1796366555000000000,
+          "sha256": "2b87559a37497e8150b51d657527e7c1bf7fa5030a02003ffc223961eb71c75a"
+        },
+        "data/minute_full/USDC_WETH_3000/2025-10-01_minute_state.parquet": {
+          "size": 898418,
+          "mtime_ns": 1796358247000000000
+        },
+        "data/minute_full/USDC_WETH_3000/2025-10-08_minute_state.parquet": {
+          "size": 1178570,
+          "mtime_ns": 1796358258000000000
+        },
+        "data/minute_full/USDC_WETH_3000/2025-10-15_minute_state.parquet": {
+          "size": 1085578,
+          "mtime_ns": 1796358268000000000
+        },
+        "data/minute_full/USDC_WETH_3000/2025-10-22_minute_state.parquet": {
+          "size": 1154277,
+          "mtime_ns": 1796358279000000000
+        },
+        "data/minute_full/USDC_WETH_3000/2025-10-29_minute_state.parquet": {
+          "size": 1250995,
+          "mtime_ns": 1796358291000000000
+        },
+        "data/minute_full/USDC_WETH_3000/2025-11-05_minute_state.parquet": {
+          "size": 1141542,
+          "mtime_ns": 1796358302000000000
+        },
+        "data/minute_full/USDC_WETH_3000/2025-11-12_minute_state.parquet": {
+          "size": 1291143,
+          "mtime_ns": 1796358314000000000
+        },
+        "data/minute_full/USDC_WETH_3000/2025-11-19_minute_state.parquet": {
+          "size": 1217772,
+          "mtime_ns": 1796358325000000000
+        },
+        "data/minute_full/USDC_WETH_3000/2025-11-26_minute_state.parquet": {
+          "size": 989115,
+          "mtime_ns": 1796358335000000000
+        },
+        "data/minute_full/USDC_WETH_3000/2025-12-03_minute_state.parquet": {
+          "size": 1188346,
+          "mtime_ns": 1796358346000000000
+        },
+        "data/minute_full/USDC_WETH_3000/2025-12-10_minute_state.parquet": {
+          "size": 990530,
+          "mtime_ns": 1796358356000000000
+        },
+        "data/minute_full/USDC_WETH_3000/2025-12-17_minute_state.parquet": {
+          "size": 968193,
+          "mtime_ns": 1796358366000000000
+        },
+        "data/minute_full/USDC_WETH_3000/2025-12-24_minute_state.parquet": {
+          "size": 893882,
+          "mtime_ns": 1796358376000000000
+        },
+        "data/minute_full/USDC_WETH_3000/2025-12-31_minute_state.parquet": {
+          "size": 829188,
+          "mtime_ns": 1796358385000000000
+        },
+        "data/minute_full/USDC_WETH_3000/2026-01-07_minute_state.parquet": {
+          "size": 820953,
+          "mtime_ns": 1796358393000000000
+        },
+        "data/minute_full/USDC_WETH_3000/2026-01-14_minute_state.parquet": {
+          "size": 817053,
+          "mtime_ns": 1796358402000000000
+        },
+        "data/minute_full/USDC_WETH_3000/2026-01-21_minute_state.parquet": {
+          "size": 936689,
+          "mtime_ns": 1796358412000000000
+        },
+        "data/minute_full/USDC_WETH_3000/2026-01-28_minute_state.parquet": {
+          "size": 1247156,
+          "mtime_ns": 1796358423000000000
+        },
+        "data/minute_full/USDC_WETH_3000/2026-02-04_minute_state.parquet": {
+          "size": 1306691,
+          "mtime_ns": 1796358435000000000
+        },
+        "data/minute_full/USDC_WETH_3000/2026-02-11_minute_state.parquet": {
+          "size": 962026,
+          "mtime_ns": 1796358445000000000
+        },
+        "data/minute_full/USDC_WETH_3000/2026-02-18_minute_state.parquet": {
+          "size": 909561,
+          "mtime_ns": 1796358455000000000
+        },
+        "data/minute_full/USDC_WETH_3000/2026-02-25_minute_state.parquet": {
+          "size": 1109246,
+          "mtime_ns": 1796358465000000000
+        },
+        "data/minute_full/USDC_WETH_3000/2026-03-04_minute_state.parquet": {
+          "size": 943041,
+          "mtime_ns": 1796358475000000000
+        },
+        "data/minute_full/USDC_WETH_3000/2026-03-11_minute_state.parquet": {
+          "size": 946618,
+          "mtime_ns": 1796358485000000000
+        },
+        "data/minute_full/USDC_WETH_3000/2026-03-18_minute_state.parquet": {
+          "size": 1143719,
+          "mtime_ns": 1796358496000000000
+        },
+        "data/minute_full/USDC_WETH_3000/2026-03-25_minute_state.parquet": {
+          "size": 815122,
+          "mtime_ns": 1796358505000000000
+        },
+        "data/minute_full/USDC_WETH_3000/2026-04-01_minute_state.parquet": {
+          "size": 722158,
+          "mtime_ns": 1796358513000000000
+        },
+        "data/minute_full/USDC_WETH_3000/2026-04-08_minute_state.parquet": {
+          "size": 800181,
+          "mtime_ns": 1796358522000000000
+        },
+        "data/minute_full/USDC_WETH_3000/2026-04-15_minute_state.parquet": {
+          "size": 872107,
+          "mtime_ns": 1796358531000000000
+        },
+        "data/minute_full/USDC_WETH_3000/2026-04-22_minute_state.parquet": {
+          "size": 786047,
+          "mtime_ns": 1796358539000000000
+        },
+        "data/minute_full/USDC_WETH_3000/2026-04-29_minute_state.parquet": {
+          "size": 804890,
+          "mtime_ns": 1796358548000000000
+        },
+        "data/minute_full/USDC_WETH_3000/2026-05-06_minute_state.parquet": {
+          "size": 811445,
+          "mtime_ns": 1796358556000000000
+        },
+        "data/minute_full/USDC_WETH_3000/2026-05-13_minute_state.parquet": {
+          "size": 631704,
+          "mtime_ns": 1796358564000000000
+        },
+        "data/minute_full/USDC_WETH_3000/2026-05-20_minute_state.parquet": {
+          "size": 614651,
+          "mtime_ns": 1796358571000000000
+        },
+        "data/minute_full/USDC_WETH_3000/2026-05-27_minute_state.parquet": {
+          "size": 741634,
+          "mtime_ns": 1796358580000000000
+        },
+        "data/minute_full/USDC_WETH_3000/2026-06-03_minute_state.parquet": {
+          "size": 1667767,
+          "mtime_ns": 1796358594000000000
+        },
+        "data/minute_full/USDC_WETH_3000/2026-06-10_minute_state.parquet": {
+          "size": 1121672,
+          "mtime_ns": 1796358604000000000
+        },
+        "data/minute_full/USDC_WETH_3000/2026-06-17_minute_state.parquet": {
+          "size": 1038726,
+          "mtime_ns": 1796358614000000000
+        },
+        "data/minute_full/USDC_WETH_3000/2026-06-24_minute_state.parquet": {
+          "size": 1167136,
+          "mtime_ns": 1796358626000000000
+        },
+        "data/minute_full/USDC_WETH_3000/2026-07-01_minute_state.parquet": {
+          "size": 891245,
+          "mtime_ns": 1796358635000000000
+        },
+        "data/minute_full/USDC_WETH_3000/2026-07-08_minute_state.parquet": {
+          "size": 735003,
+          "mtime_ns": 1796358643000000000
+        },
+        "data/minute_full/USDC_WETH_3000/2026-07-15_minute_state.parquet": {
+          "size": 579300,
+          "mtime_ns": 1796358650000000000
+        },
+        "data/minute_full/USDC_WETH_3000/2026-07-22_minute_state.parquet": {
+          "size": 736267,
+          "mtime_ns": 1796358659000000000
+        },
+        "data/minute_full/USDC_WETH_3000/2026-07-29_minute_state.parquet": {
+          "size": 1024982,
+          "mtime_ns": 1796358669000000000
+        },
+        "data/minute_full/USDC_WETH_3000/2026-08-05_minute_state.parquet": {
+          "size": 692483,
+          "mtime_ns": 1796358677000000000
+        },
+        "data/minute_full/USDC_WETH_3000/2026-08-12_minute_state.parquet": {
+          "size": 540567,
+          "mtime_ns": 1796358684000000000
+        },
+        "data/minute_full/USDC_WETH_3000/2026-08-19_minute_state.parquet": {
+          "size": 1043350,
+          "mtime_ns": 1796358694000000000
+        },
+        "data/minute_full/USDC_WETH_3000/2026-08-26_minute_state.parquet": {
+          "size": 790933,
+          "mtime_ns": 1796358702000000000
+        },
+        "data/minute_full/USDC_WETH_3000/2026-09-02_minute_state.parquet": {
+          "size": 910643,
+          "mtime_ns": 1796358712000000000
+        },
+        "data/minute_full/USDC_WETH_3000/2026-09-09_minute_state.parquet": {
+          "size": 872434,
+          "mtime_ns": 1796358722000000000
+        },
+        "data/minute_full/USDC_WETH_3000/2026-09-16_minute_state.parquet": {
+          "size": 872115,
+          "mtime_ns": 1796358731000000000
+        },
+        "data/minute_full/USDC_WETH_3000/2026-09-23_minute_state.parquet": {
+          "size": 1066989,
+          "mtime_ns": 1796358742000000000
+        },
+        "data/minute_full/USDC_WETH_3000/2026-09-30_minute_state.parquet": {
+          "size": 162445,
+          "mtime_ns": 1796358746000000000
+        }
+      },
+      "sample_audit": {
+        "raw_minutes": 525600,
+        "candidate_statistical_origins": 26485,
+        "statistical_origins": 26465,
+        "excluded_statistical_origins": 20,
+        "candidate_execution_origins": 368,
+        "execution_origins": 368,
+        "excluded_execution_origins": 0,
+        "execution_origins_not_in_statistical_sample": 0,
+        "volatility_repair_counts": {
+          "realized_volatility_5m": 5577,
+          "realized_volatility_15m": 175,
+          "realized_volatility_60m": 7,
+          "slow_volatility_6h": 0,
+          "slow_volatility_24h": 0,
+          "slow_volatility_168h": 0
+        }
+      },
+      "development_replication_max_errors": {
+        "targets": 0.0,
+        "EWMA": 0.0,
+        "Neural-Fast": 1.1920928955078125e-07,
+        "Neural-Cross": 1.1920928955078125e-07,
+        "Quantile-LightGBM": 8.881784197001252e-16
+      },
+      "lightgbm_raw_crossing_fraction": 0.27333270357075384,
+      "depth_summary": [
+        {
+          "model": "EWMA",
+          "crps_skill": 0.017663703488797186,
+          "coverage_90": 0.9408889098809748,
+          "interval_width_90_z": 1.026124603323196,
+          "qlike": 1.499285073318449,
+          "depth_drop_brier": 0.00727298585560094
+        },
+        {
+          "model": "Historical",
+          "crps_skill": 0.0,
+          "coverage_90": 0.9676506706971472,
+          "interval_width_90_z": 0.7293077082669501,
+          "qlike": 1.1606093898735812,
+          "depth_drop_brier": 0.0075697853156483875
+        },
+        {
+          "model": "Neural-Cross",
+          "crps_skill": -0.028818394144006693,
+          "coverage_90": 0.9671641791044776,
+          "interval_width_90_z": 1.280723227383212,
+          "qlike": 0.5007528272997035,
+          "depth_drop_brier": 0.007614856465730424
+        },
+        {
+          "model": "Neural-Fast",
+          "crps_skill": 0.0372122520245281,
+          "coverage_90": 0.9605941809937654,
+          "interval_width_90_z": 0.798291364836252,
+          "qlike": -1.0407981318442572,
+          "depth_drop_brier": 0.006986785780030239
+        },
+        {
+          "model": "Quantile-LightGBM",
+          "crps_skill": 0.0767675722263979,
+          "coverage_90": 0.9487341772151898,
+          "interval_width_90_z": 0.860443362296442,
+          "qlike": null,
+          "depth_drop_brier": null
+        },
+        {
+          "model": "Recent-Historical",
+          "crps_skill": -0.004999065890043286,
+          "coverage_90": 0.9675467598715284,
+          "interval_width_90_z": 0.7628596673303298,
+          "qlike": 1.9700244094714043,
+          "depth_drop_brier": 0.007562699772057272
+        }
+      ],
+      "joint_summary": [
+        {
+          "pool": "USDC_WETH_3000",
+          "model": "Historical",
+          "energy_score": 1.0138585579059418,
+          "energy_skill": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "innovation_vectors": 48970
+        },
+        {
+          "pool": "USDC_WETH_3000",
+          "model": "Recent-Historical",
+          "energy_score": 1.0158092304073643,
+          "energy_skill": -0.0019240085179648148,
+          "ci_low": -0.005680524433586365,
+          "ci_high": 0.0015278507277539557,
+          "innovation_vectors": 8879
+        },
+        {
+          "pool": "USDC_WETH_3000",
+          "model": "EWMA",
+          "energy_score": 0.9582159644397529,
+          "energy_skill": 0.054882007980595504,
+          "ci_low": 0.03735752348131726,
+          "ci_high": 0.08639619467263858,
+          "innovation_vectors": 8879
+        },
+        {
+          "pool": "USDC_WETH_3000",
+          "model": "Neural-Fast",
+          "energy_score": 0.9485044649403896,
+          "energy_skill": 0.06446075979329569,
+          "ci_low": 0.0551551746644665,
+          "ci_high": 0.07687753202917755,
+          "innovation_vectors": 8879
+        },
+        {
+          "pool": "USDC_WETH_3000",
+          "model": "Neural-Cross",
+          "energy_score": 1.0125680931521168,
+          "energy_skill": 0.001272825231647623,
+          "ci_low": -0.06314062023969938,
+          "ci_high": 0.0409403574181742,
+          "innovation_vectors": 8879
+        }
+      ],
+      "output_files": {
+        "test_scales.parquet": "8662f44a6bdf767ff1b67a8d250ca236705135b9fa0836056c33f1820368a2c5",
+        "execution_scales.parquet": "71e7209c01218c25acfd995eb76b4ba05db8144bb52a1d245b6ffe1f32edebf5",
+        "test_actual.parquet": "3df7f79f4662e6cbaa817e5912f85429318c3cf9773926ab1301b1ab1c73e1d4",
+        "test_quantiles.parquet": "4cc56620b27ab03802227755bb35429b96b46762bc0ea1721f277c96374a8562",
+        "marginal_metrics.parquet": "0152532c12a665c3e2d49c1d525d87b2c00def99fe95e3310a3a9c6d3d35d388",
+        "joint_metrics.parquet": "b6e1d4b501e32295379989dc277695dd814bd1073ca89b3ab3919cc0ca07b665",
+        "weekly_scores.parquet": "1df281e4228116a9a217978ec39b238a9d8af79afd5ecfc58ed5ef2a084f0417"
+      },
+      "runtime_seconds": 23.729805287999625,
+      "reused_checkpoint": false
+    },
+    "USDC_USDT_100": {
+      "status": "PASS",
+      "pool": "USDC_USDT_100",
+      "input_manifest": {
+        "data/forecasting/USDC_USDT_100/feature_metadata.json": {
+          "size": 7069,
+          "mtime_ns": 1796362538000000000
+        },
+        "data/forecasting/USDC_USDT_100/fast_minute_features.parquet": {
+          "size": 103071996,
+          "mtime_ns": 1796362538000000000
+        },
+        "data/forecasting/USDC_USDT_100/slow_hourly_features.parquet": {
+          "size": 1926863,
+          "mtime_ns": 1796362538000000000
+        },
+        "data/probabilistic_dynamics/USDC_USDT_100/distribution_metadata.json": {
+          "size": 2724,
+          "mtime_ns": 1796366921000000000
+        },
+        "data/probabilistic_dynamics/USDC_USDT_100/validation_scales.parquet": {
+          "size": 6602840,
+          "mtime_ns": 1796366921000000000
+        },
+        "data/probabilistic_dynamics/USDC_USDT_100/validation_actual.parquet": {
+          "size": 2143023,
+          "mtime_ns": 1796366921000000000
+        },
+        "data/probabilistic_dynamics/USDC_USDT_100/lightgbm_quantiles.parquet": {
+          "size": 20323753,
+          "mtime_ns": 1796366921000000000
+        },
+        "models/probabilistic_dynamics/USDC_USDT_100/Quantile-LightGBM.joblib": {
+          "size": 6233280,
+          "mtime_ns": 1796366902000000000
+        },
+        "data/probabilistic_dynamics/USDC_USDT_100/bank_Historical.parquet": {
+          "size": 5824730,
+          "mtime_ns": 1796366921000000000
+        },
+        "data/probabilistic_dynamics/USDC_USDT_100/bank_Recent-Historical.parquet": {
+          "size": 1034367,
+          "mtime_ns": 1796366921000000000
+        },
+        "data/probabilistic_dynamics/USDC_USDT_100/bank_EWMA.parquet": {
+          "size": 1034781,
+          "mtime_ns": 1796366921000000000
+        },
+        "data/probabilistic_dynamics/USDC_USDT_100/bank_Neural-Fast.parquet": {
+          "size": 1034548,
+          "mtime_ns": 1796366921000000000
+        },
+        "data/probabilistic_dynamics/USDC_USDT_100/bank_Neural-Cross.parquet": {
+          "size": 1034774,
+          "mtime_ns": 1796366921000000000
+        },
+        "models/probabilistic_dynamics/USDC_USDT_100/Neural-Fast.pt": {
+          "size": 272343,
+          "mtime_ns": 1796366907000000000,
+          "sha256": "de884bf45559cbecf2c51dd325bed01c02cb2b99241a718510971db5ab150bfe"
+        },
+        "models/probabilistic_dynamics/USDC_USDT_100/Neural-Cross.pt": {
+          "size": 514471,
+          "mtime_ns": 1796366917000000000,
+          "sha256": "a254bc9809b1f69b10f4787a0785de10fd66119d52d328df528f86b41a98f0c2"
+        },
+        "data/minute_full/USDC_USDT_100/2025-10-01_minute_state.parquet": {
+          "size": 2243549,
+          "mtime_ns": 1796358254000000000
+        },
+        "data/minute_full/USDC_USDT_100/2025-10-08_minute_state.parquet": {
+          "size": 2401776,
+          "mtime_ns": 1796358271000000000
+        },
+        "data/minute_full/USDC_USDT_100/2025-10-15_minute_state.parquet": {
+          "size": 2161272,
+          "mtime_ns": 1796358286000000000
+        },
+        "data/minute_full/USDC_USDT_100/2025-10-22_minute_state.parquet": {
+          "size": 2238005,
+          "mtime_ns": 1796358302000000000
+        },
+        "data/minute_full/USDC_USDT_100/2025-10-29_minute_state.parquet": {
+          "size": 2140222,
+          "mtime_ns": 1796358317000000000
+        },
+        "data/minute_full/USDC_USDT_100/2025-11-05_minute_state.parquet": {
+          "size": 2067644,
+          "mtime_ns": 1796358332000000000
+        },
+        "data/minute_full/USDC_USDT_100/2025-11-12_minute_state.parquet": {
+          "size": 2252269,
+          "mtime_ns": 1796358348000000000
+        },
+        "data/minute_full/USDC_USDT_100/2025-11-19_minute_state.parquet": {
+          "size": 2225209,
+          "mtime_ns": 1796358364000000000
+        },
+        "data/minute_full/USDC_USDT_100/2025-11-26_minute_state.parquet": {
+          "size": 1969881,
+          "mtime_ns": 1796358378000000000
+        },
+        "data/minute_full/USDC_USDT_100/2025-12-03_minute_state.parquet": {
+          "size": 1733362,
+          "mtime_ns": 1796358391000000000
+        },
+        "data/minute_full/USDC_USDT_100/2025-12-10_minute_state.parquet": {
+          "size": 1606190,
+          "mtime_ns": 1796358403000000000
+        },
+        "data/minute_full/USDC_USDT_100/2025-12-17_minute_state.parquet": {
+          "size": 1463500,
+          "mtime_ns": 1796358414000000000
+        },
+        "data/minute_full/USDC_USDT_100/2025-12-24_minute_state.parquet": {
+          "size": 1391675,
+          "mtime_ns": 1796358425000000000
+        },
+        "data/minute_full/USDC_USDT_100/2025-12-31_minute_state.parquet": {
+          "size": 1409326,
+          "mtime_ns": 1796358436000000000
+        },
+        "data/minute_full/USDC_USDT_100/2026-01-07_minute_state.parquet": {
+          "size": 1383353,
+          "mtime_ns": 1796358448000000000
+        },
+        "data/minute_full/USDC_USDT_100/2026-01-14_minute_state.parquet": {
+          "size": 1732045,
+          "mtime_ns": 1796358460000000000
+        },
+        "data/minute_full/USDC_USDT_100/2026-01-21_minute_state.parquet": {
+          "size": 1750587,
+          "mtime_ns": 1796358473000000000
+        },
+        "data/minute_full/USDC_USDT_100/2026-01-28_minute_state.parquet": {
+          "size": 2048027,
+          "mtime_ns": 1796358489000000000
+        },
+        "data/minute_full/USDC_USDT_100/2026-02-04_minute_state.parquet": {
+          "size": 2144318,
+          "mtime_ns": 1796358504000000000
+        },
+        "data/minute_full/USDC_USDT_100/2026-02-11_minute_state.parquet": {
+          "size": 1689614,
+          "mtime_ns": 1796358517000000000
+        },
+        "data/minute_full/USDC_USDT_100/2026-02-18_minute_state.parquet": {
+          "size": 1645638,
+          "mtime_ns": 1796358529000000000
+        },
+        "data/minute_full/USDC_USDT_100/2026-02-25_minute_state.parquet": {
+          "size": 1802553,
+          "mtime_ns": 1796358542000000000
+        },
+        "data/minute_full/USDC_USDT_100/2026-03-04_minute_state.parquet": {
+          "size": 1817599,
+          "mtime_ns": 1796358556000000000
+        },
+        "data/minute_full/USDC_USDT_100/2026-03-11_minute_state.parquet": {
+          "size": 1869178,
+          "mtime_ns": 1796358570000000000
+        },
+        "data/minute_full/USDC_USDT_100/2026-03-18_minute_state.parquet": {
+          "size": 1792126,
+          "mtime_ns": 1796358583000000000
+        },
+        "data/minute_full/USDC_USDT_100/2026-03-25_minute_state.parquet": {
+          "size": 1688778,
+          "mtime_ns": 1796358596000000000
+        },
+        "data/minute_full/USDC_USDT_100/2026-04-01_minute_state.parquet": {
+          "size": 1532485,
+          "mtime_ns": 1796358608000000000
+        },
+        "data/minute_full/USDC_USDT_100/2026-04-08_minute_state.parquet": {
+          "size": 1654473,
+          "mtime_ns": 1796358621000000000
+        },
+        "data/minute_full/USDC_USDT_100/2026-04-15_minute_state.parquet": {
+          "size": 1844011,
+          "mtime_ns": 1796358634000000000
+        },
+        "data/minute_full/USDC_USDT_100/2026-04-22_minute_state.parquet": {
+          "size": 1687303,
+          "mtime_ns": 1796358647000000000
+        },
+        "data/minute_full/USDC_USDT_100/2026-04-29_minute_state.parquet": {
+          "size": 1876008,
+          "mtime_ns": 1796358661000000000
+        },
+        "data/minute_full/USDC_USDT_100/2026-05-06_minute_state.parquet": {
+          "size": 2075532,
+          "mtime_ns": 1796358677000000000
+        },
+        "data/minute_full/USDC_USDT_100/2026-05-13_minute_state.parquet": {
+          "size": 1827648,
+          "mtime_ns": 1796358690000000000
+        },
+        "data/minute_full/USDC_USDT_100/2026-05-20_minute_state.parquet": {
+          "size": 1919282,
+          "mtime_ns": 1796358705000000000
+        },
+        "data/minute_full/USDC_USDT_100/2026-05-27_minute_state.parquet": {
+          "size": 1966273,
+          "mtime_ns": 1796358720000000000
+        },
+        "data/minute_full/USDC_USDT_100/2026-06-03_minute_state.parquet": {
+          "size": 2191103,
+          "mtime_ns": 1796358736000000000
+        },
+        "data/minute_full/USDC_USDT_100/2026-06-10_minute_state.parquet": {
+          "size": 1771647,
+          "mtime_ns": 1796358749000000000
+        },
+        "data/minute_full/USDC_USDT_100/2026-06-17_minute_state.parquet": {
+          "size": 1755073,
+          "mtime_ns": 1796358763000000000
+        },
+        "data/minute_full/USDC_USDT_100/2026-06-24_minute_state.parquet": {
+          "size": 1886807,
+          "mtime_ns": 1796358777000000000
+        },
+        "data/minute_full/USDC_USDT_100/2026-07-01_minute_state.parquet": {
+          "size": 1897262,
+          "mtime_ns": 1796358791000000000
+        },
+        "data/minute_full/USDC_USDT_100/2026-07-08_minute_state.parquet": {
+          "size": 1891767,
+          "mtime_ns": 1796358805000000000
+        },
+        "data/minute_full/USDC_USDT_100/2026-07-15_minute_state.parquet": {
+          "size": 1840076,
+          "mtime_ns": 1796358819000000000
+        },
+        "data/minute_full/USDC_USDT_100/2026-07-22_minute_state.parquet": {
+          "size": 1749538,
+          "mtime_ns": 1796358832000000000
+        },
+        "data/minute_full/USDC_USDT_100/2026-07-29_minute_state.parquet": {
+          "size": 2014401,
+          "mtime_ns": 1796358847000000000
+        },
+        "data/minute_full/USDC_USDT_100/2026-08-05_minute_state.parquet": {
+          "size": 2049043,
+          "mtime_ns": 1796358862000000000
+        },
+        "data/minute_full/USDC_USDT_100/2026-08-12_minute_state.parquet": {
+          "size": 1758425,
+          "mtime_ns": 1796358876000000000
+        },
+        "data/minute_full/USDC_USDT_100/2026-08-19_minute_state.parquet": {
+          "size": 2175719,
+          "mtime_ns": 1796358892000000000
+        },
+        "data/minute_full/USDC_USDT_100/2026-08-26_minute_state.parquet": {
+          "size": 2010040,
+          "mtime_ns": 1796358907000000000
+        },
+        "data/minute_full/USDC_USDT_100/2026-09-02_minute_state.parquet": {
+          "size": 1960631,
+          "mtime_ns": 1796358921000000000
+        },
+        "data/minute_full/USDC_USDT_100/2026-09-09_minute_state.parquet": {
+          "size": 1842309,
+          "mtime_ns": 1796358935000000000
+        },
+        "data/minute_full/USDC_USDT_100/2026-09-16_minute_state.parquet": {
+          "size": 2089391,
+          "mtime_ns": 1796358950000000000
+        },
+        "data/minute_full/USDC_USDT_100/2026-09-23_minute_state.parquet": {
+          "size": 1894435,
+          "mtime_ns": 1796358963000000000
+        },
+        "data/minute_full/USDC_USDT_100/2026-09-30_minute_state.parquet": {
+          "size": 321996,
+          "mtime_ns": 1796358968000000000
+        }
+      },
+      "sample_audit": {
+        "raw_minutes": 525600,
+        "candidate_statistical_origins": 26485,
+        "statistical_origins": 26485,
+        "excluded_statistical_origins": 0,
+        "candidate_execution_origins": 368,
+        "execution_origins": 368,
+        "excluded_execution_origins": 0,
+        "execution_origins_not_in_statistical_sample": 0,
+        "volatility_repair_counts": {
+          "realized_volatility_5m": 126,
+          "realized_volatility_15m": 8,
+          "realized_volatility_60m": 0,
+          "slow_volatility_6h": 0,
+          "slow_volatility_24h": 0,
+          "slow_volatility_168h": 0
+        }
+      },
+      "development_replication_max_errors": {
+        "targets": 0.0,
+        "EWMA": 0.0,
+        "Neural-Fast": 8.940696716308594e-08,
+        "Neural-Cross": 2.384185791015625e-07,
+        "Quantile-LightGBM": 8.881784197001252e-16
+      },
+      "lightgbm_raw_crossing_fraction": 0.08561449877289032,
+      "depth_summary": [
+        {
+          "model": "EWMA",
+          "crps_skill": 0.03290110019857001,
+          "coverage_90": 0.8890268076269586,
+          "interval_width_90_z": 1.0224814328868745,
+          "qlike": -0.552932393636003,
+          "depth_drop_brier": 0.007259481169629324
+        },
+        {
+          "model": "Historical",
+          "crps_skill": 0.0,
+          "coverage_90": 0.9395034925429488,
+          "interval_width_90_z": 1.5434075917929844,
+          "qlike": 0.30262465949673495,
+          "depth_drop_brier": 0.007320077798178111
+        },
+        {
+          "model": "Neural-Cross",
+          "crps_skill": 0.022595363506477034,
+          "coverage_90": 0.950141589579007,
+          "interval_width_90_z": 1.7885271957957734,
+          "qlike": -0.07611521881658619,
+          "depth_drop_brier": 0.007492109492724592
+        },
+        {
+          "model": "Neural-Fast",
+          "crps_skill": 0.04001482321684528,
+          "coverage_90": 0.932376817066264,
+          "interval_width_90_z": 1.3971794462272098,
+          "qlike": -0.3594105356170215,
+          "depth_drop_brier": 0.007337773564873952
+        },
+        {
+          "model": "Quantile-LightGBM",
+          "crps_skill": 0.05381080628784353,
+          "coverage_90": 0.9518642627902586,
+          "interval_width_90_z": 1.529484040563067,
+          "qlike": null,
+          "depth_drop_brier": null
+        },
+        {
+          "model": "Recent-Historical",
+          "crps_skill": 0.006949151347314705,
+          "coverage_90": 0.8902208797432509,
+          "interval_width_90_z": 0.9779835396830697,
+          "qlike": 0.37896628516008835,
+          "depth_drop_brier": 0.007309731212650279
+        }
+      ],
+      "joint_summary": [
+        {
+          "pool": "USDC_USDT_100",
+          "model": "Historical",
+          "energy_score": 0.85313049556939,
+          "energy_skill": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "innovation_vectors": 50071
+        },
+        {
+          "pool": "USDC_USDT_100",
+          "model": "Recent-Historical",
+          "energy_score": 0.8443961007856418,
+          "energy_skill": 0.010238052477444914,
+          "ci_low": -0.0016465437313363473,
+          "ci_high": 0.0227586658592903,
+          "innovation_vectors": 8916
+        },
+        {
+          "pool": "USDC_USDT_100",
+          "model": "EWMA",
+          "energy_score": 0.8326602296280338,
+          "energy_skill": 0.023994296356378952,
+          "ci_low": 0.01500619304285715,
+          "ci_high": 0.033247869858443205,
+          "innovation_vectors": 8916
+        },
+        {
+          "pool": "USDC_USDT_100",
+          "model": "Neural-Fast",
+          "energy_score": 0.8298250303603913,
+          "energy_skill": 0.027317585445640558,
+          "ci_low": 0.015389115258989157,
+          "ci_high": 0.03951673926372277,
+          "innovation_vectors": 8916
+        },
+        {
+          "pool": "USDC_USDT_100",
+          "model": "Neural-Cross",
+          "energy_score": 0.8499630794834369,
+          "energy_skill": 0.003712698235970535,
+          "ci_low": -0.007947805025266857,
+          "ci_high": 0.014560927182841944,
+          "innovation_vectors": 8916
+        }
+      ],
+      "output_files": {
+        "test_scales.parquet": "0c1120bf4bd6a34b7a66583021b807e09a4bbdedd84475f59bef25159bba49a3",
+        "execution_scales.parquet": "e93c8da3f48db6c63273e3a4a6263628fcdcd113bf600ed72cd0385691e5ae39",
+        "test_actual.parquet": "7463cd0e482f7dc5bd7bc0ced6c3ab83d465cd134b163f4e49d4eefb89e96bc6",
+        "test_quantiles.parquet": "77261dad115858a456eadc6c8940026efd204b692174ba8b9880a1adb8e39b45",
+        "marginal_metrics.parquet": "100050dcfd6105675d832ed3ad3ee02bb96c6163a19b763dda0dd5d31a706f68",
+        "joint_metrics.parquet": "2cb9e3316bedca9ca7126df389450b0093df64b67b616027efeb724974034c98",
+        "weekly_scores.parquet": "9ad61b83feeec3e440074fe8c4bc0b6b105ed897ee0c2d113c4039651a4a05eb"
+      },
+      "runtime_seconds": 24.73285808899891,
+      "reused_checkpoint": false
+    },
+    "USDC_USDT_500": {
+      "status": "PASS",
+      "pool": "USDC_USDT_500",
+      "input_manifest": {
+        "data/forecasting/USDC_USDT_500/feature_metadata.json": {
+          "size": 7082,
+          "mtime_ns": 1796362565000000000
+        },
+        "data/forecasting/USDC_USDT_500/fast_minute_features.parquet": {
+          "size": 16298405,
+          "mtime_ns": 1796362565000000000
+        },
+        "data/forecasting/USDC_USDT_500/slow_hourly_features.parquet": {
+          "size": 1693226,
+          "mtime_ns": 1796362565000000000
+        },
+        "data/probabilistic_dynamics/USDC_USDT_500/distribution_metadata.json": {
+          "size": 2746,
+          "mtime_ns": 1796367196000000000
+        },
+        "data/probabilistic_dynamics/USDC_USDT_500/validation_scales.parquet": {
+          "size": 6680817,
+          "mtime_ns": 1796367196000000000
+        },
+        "data/probabilistic_dynamics/USDC_USDT_500/validation_actual.parquet": {
+          "size": 510400,
+          "mtime_ns": 1796367196000000000
+        },
+        "data/probabilistic_dynamics/USDC_USDT_500/lightgbm_quantiles.parquet": {
+          "size": 8349172,
+          "mtime_ns": 1796367196000000000
+        },
+        "models/probabilistic_dynamics/USDC_USDT_500/Quantile-LightGBM.joblib": {
+          "size": 5812572,
+          "mtime_ns": 1796367176000000000
+        },
+        "data/probabilistic_dynamics/USDC_USDT_500/bank_Historical.parquet": {
+          "size": 1955905,
+          "mtime_ns": 1796367196000000000
+        },
+        "data/probabilistic_dynamics/USDC_USDT_500/bank_Recent-Historical.parquet": {
+          "size": 397535,
+          "mtime_ns": 1796367196000000000
+        },
+        "data/probabilistic_dynamics/USDC_USDT_500/bank_EWMA.parquet": {
+          "size": 660033,
+          "mtime_ns": 1796367196000000000
+        },
+        "data/probabilistic_dynamics/USDC_USDT_500/bank_Neural-Fast.parquet": {
+          "size": 660046,
+          "mtime_ns": 1796367196000000000
+        },
+        "data/probabilistic_dynamics/USDC_USDT_500/bank_Neural-Cross.parquet": {
+          "size": 659887,
+          "mtime_ns": 1796367196000000000
+        },
+        "models/probabilistic_dynamics/USDC_USDT_500/Neural-Fast.pt": {
+          "size": 272343,
+          "mtime_ns": 1796367182000000000,
+          "sha256": "555e92308d16ecf2b87e7abf2e63abee4f13e7aa40340da2f49267d4c64709c6"
+        },
+        "models/probabilistic_dynamics/USDC_USDT_500/Neural-Cross.pt": {
+          "size": 514471,
+          "mtime_ns": 1796367191000000000,
+          "sha256": "92d82abb1309080b856cecfa71528e9d9c453434245084aff1bb6df1ea7e7f8a"
+        },
+        "data/minute_full/USDC_USDT_500/2025-10-01_minute_state.parquet": {
+          "size": 216136,
+          "mtime_ns": 1796358755000000000
+        },
+        "data/minute_full/USDC_USDT_500/2025-10-08_minute_state.parquet": {
+          "size": 215934,
+          "mtime_ns": 1796358759000000000
+        },
+        "data/minute_full/USDC_USDT_500/2025-10-15_minute_state.parquet": {
+          "size": 167879,
+          "mtime_ns": 1796358764000000000
+        },
+        "data/minute_full/USDC_USDT_500/2025-10-22_minute_state.parquet": {
+          "size": 174624,
+          "mtime_ns": 1796358768000000000
+        },
+        "data/minute_full/USDC_USDT_500/2025-10-29_minute_state.parquet": {
+          "size": 179903,
+          "mtime_ns": 1796358773000000000
+        },
+        "data/minute_full/USDC_USDT_500/2025-11-05_minute_state.parquet": {
+          "size": 223788,
+          "mtime_ns": 1796358778000000000
+        },
+        "data/minute_full/USDC_USDT_500/2025-11-12_minute_state.parquet": {
+          "size": 188210,
+          "mtime_ns": 1796358783000000000
+        },
+        "data/minute_full/USDC_USDT_500/2025-11-19_minute_state.parquet": {
+          "size": 242195,
+          "mtime_ns": 1796358787000000000
+        },
+        "data/minute_full/USDC_USDT_500/2025-11-26_minute_state.parquet": {
+          "size": 214246,
+          "mtime_ns": 1796358792000000000
+        },
+        "data/minute_full/USDC_USDT_500/2025-12-03_minute_state.parquet": {
+          "size": 194945,
+          "mtime_ns": 1796358797000000000
+        },
+        "data/minute_full/USDC_USDT_500/2025-12-10_minute_state.parquet": {
+          "size": 201904,
+          "mtime_ns": 1796358801000000000
+        },
+        "data/minute_full/USDC_USDT_500/2025-12-17_minute_state.parquet": {
+          "size": 236159,
+          "mtime_ns": 1796358806000000000
+        },
+        "data/minute_full/USDC_USDT_500/2025-12-24_minute_state.parquet": {
+          "size": 194503,
+          "mtime_ns": 1796358810000000000
+        },
+        "data/minute_full/USDC_USDT_500/2025-12-31_minute_state.parquet": {
+          "size": 247504,
+          "mtime_ns": 1796358815000000000
+        },
+        "data/minute_full/USDC_USDT_500/2026-01-07_minute_state.parquet": {
+          "size": 232662,
+          "mtime_ns": 1796358820000000000
+        },
+        "data/minute_full/USDC_USDT_500/2026-01-14_minute_state.parquet": {
+          "size": 242641,
+          "mtime_ns": 1796358825000000000
+        },
+        "data/minute_full/USDC_USDT_500/2026-01-21_minute_state.parquet": {
+          "size": 234627,
+          "mtime_ns": 1796358829000000000
+        },
+        "data/minute_full/USDC_USDT_500/2026-01-28_minute_state.parquet": {
+          "size": 297835,
+          "mtime_ns": 1796358834000000000
+        },
+        "data/minute_full/USDC_USDT_500/2026-02-04_minute_state.parquet": {
+          "size": 276416,
+          "mtime_ns": 1796358839000000000
+        },
+        "data/minute_full/USDC_USDT_500/2026-02-11_minute_state.parquet": {
+          "size": 240936,
+          "mtime_ns": 1796358844000000000
+        },
+        "data/minute_full/USDC_USDT_500/2026-02-18_minute_state.parquet": {
+          "size": 288697,
+          "mtime_ns": 1796358849000000000
+        },
+        "data/minute_full/USDC_USDT_500/2026-02-25_minute_state.parquet": {
+          "size": 281019,
+          "mtime_ns": 1796358854000000000
+        },
+        "data/minute_full/USDC_USDT_500/2026-03-04_minute_state.parquet": {
+          "size": 293191,
+          "mtime_ns": 1796358859000000000
+        },
+        "data/minute_full/USDC_USDT_500/2026-03-11_minute_state.parquet": {
+          "size": 242627,
+          "mtime_ns": 1796358864000000000
+        },
+        "data/minute_full/USDC_USDT_500/2026-03-18_minute_state.parquet": {
+          "size": 276396,
+          "mtime_ns": 1796358869000000000
+        },
+        "data/minute_full/USDC_USDT_500/2026-03-25_minute_state.parquet": {
+          "size": 235178,
+          "mtime_ns": 1796358874000000000
+        },
+        "data/minute_full/USDC_USDT_500/2026-04-01_minute_state.parquet": {
+          "size": 125736,
+          "mtime_ns": 1796358878000000000
+        },
+        "data/minute_full/USDC_USDT_500/2026-04-08_minute_state.parquet": {
+          "size": 137966,
+          "mtime_ns": 1796358882000000000
+        },
+        "data/minute_full/USDC_USDT_500/2026-04-15_minute_state.parquet": {
+          "size": 238101,
+          "mtime_ns": 1796358887000000000
+        },
+        "data/minute_full/USDC_USDT_500/2026-04-22_minute_state.parquet": {
+          "size": 127419,
+          "mtime_ns": 1796358892000000000
+        },
+        "data/minute_full/USDC_USDT_500/2026-04-29_minute_state.parquet": {
+          "size": 129415,
+          "mtime_ns": 1796358896000000000
+        },
+        "data/minute_full/USDC_USDT_500/2026-05-06_minute_state.parquet": {
+          "size": 113062,
+          "mtime_ns": 1796358900000000000
+        },
+        "data/minute_full/USDC_USDT_500/2026-05-13_minute_state.parquet": {
+          "size": 184621,
+          "mtime_ns": 1796358904000000000
+        },
+        "data/minute_full/USDC_USDT_500/2026-05-20_minute_state.parquet": {
+          "size": 185034,
+          "mtime_ns": 1796358909000000000
+        },
+        "data/minute_full/USDC_USDT_500/2026-05-27_minute_state.parquet": {
+          "size": 174764,
+          "mtime_ns": 1796358913000000000
+        },
+        "data/minute_full/USDC_USDT_500/2026-06-03_minute_state.parquet": {
+          "size": 228984,
+          "mtime_ns": 1796358918000000000
+        },
+        "data/minute_full/USDC_USDT_500/2026-06-10_minute_state.parquet": {
+          "size": 178048,
+          "mtime_ns": 1796358922000000000
+        },
+        "data/minute_full/USDC_USDT_500/2026-06-17_minute_state.parquet": {
+          "size": 230803,
+          "mtime_ns": 1796358926000000000
+        },
+        "data/minute_full/USDC_USDT_500/2026-06-24_minute_state.parquet": {
+          "size": 137919,
+          "mtime_ns": 1796358931000000000
+        },
+        "data/minute_full/USDC_USDT_500/2026-07-01_minute_state.parquet": {
+          "size": 133318,
+          "mtime_ns": 1796358935000000000
+        },
+        "data/minute_full/USDC_USDT_500/2026-07-08_minute_state.parquet": {
+          "size": 121403,
+          "mtime_ns": 1796358940000000000
+        },
+        "data/minute_full/USDC_USDT_500/2026-07-15_minute_state.parquet": {
+          "size": 99753,
+          "mtime_ns": 1796358944000000000
+        },
+        "data/minute_full/USDC_USDT_500/2026-07-22_minute_state.parquet": {
+          "size": 141772,
+          "mtime_ns": 1796358948000000000
+        },
+        "data/minute_full/USDC_USDT_500/2026-07-29_minute_state.parquet": {
+          "size": 115926,
+          "mtime_ns": 1796358952000000000
+        },
+        "data/minute_full/USDC_USDT_500/2026-08-05_minute_state.parquet": {
+          "size": 129736,
+          "mtime_ns": 1796358957000000000
+        },
+        "data/minute_full/USDC_USDT_500/2026-08-12_minute_state.parquet": {
+          "size": 129089,
+          "mtime_ns": 1796358961000000000
+        },
+        "data/minute_full/USDC_USDT_500/2026-08-19_minute_state.parquet": {
+          "size": 148055,
+          "mtime_ns": 1796358966000000000
+        },
+        "data/minute_full/USDC_USDT_500/2026-08-26_minute_state.parquet": {
+          "size": 204346,
+          "mtime_ns": 1796358970000000000
+        },
+        "data/minute_full/USDC_USDT_500/2026-09-02_minute_state.parquet": {
+          "size": 172065,
+          "mtime_ns": 1796358974000000000
+        },
+        "data/minute_full/USDC_USDT_500/2026-09-09_minute_state.parquet": {
+          "size": 136561,
+          "mtime_ns": 1796358979000000000
+        },
+        "data/minute_full/USDC_USDT_500/2026-09-16_minute_state.parquet": {
+          "size": 171578,
+          "mtime_ns": 1796358984000000000
+        },
+        "data/minute_full/USDC_USDT_500/2026-09-23_minute_state.parquet": {
+          "size": 139427,
+          "mtime_ns": 1796358988000000000
+        },
+        "data/minute_full/USDC_USDT_500/2026-09-30_minute_state.parquet": {
+          "size": 52409,
+          "mtime_ns": 1796358991000000000
+        }
+      },
+      "sample_audit": {
+        "raw_minutes": 525600,
+        "candidate_statistical_origins": 26485,
+        "statistical_origins": 26484,
+        "excluded_statistical_origins": 1,
+        "candidate_execution_origins": 368,
+        "execution_origins": 368,
+        "excluded_execution_origins": 0,
+        "execution_origins_not_in_statistical_sample": 0,
+        "volatility_repair_counts": {
+          "realized_volatility_5m": 0,
+          "realized_volatility_15m": 2,
+          "realized_volatility_60m": 41,
+          "slow_volatility_6h": 0,
+          "slow_volatility_24h": 0,
+          "slow_volatility_168h": 0
+        }
+      },
+      "development_replication_max_errors": {
+        "targets": 0.0,
+        "EWMA": 0.0,
+        "Neural-Fast": 4.76837158203125e-07,
+        "Neural-Cross": 1.1920928955078125e-07,
+        "Quantile-LightGBM": 4.440892098500626e-16
+      },
+      "lightgbm_raw_crossing_fraction": 0.11428913054422796,
+      "depth_summary": [
+        {
+          "model": "EWMA",
+          "crps_skill": -0.004630426264221721,
+          "coverage_90": 0.9186820344358858,
+          "interval_width_90_z": 0.5303197245952026,
+          "qlike": 0.4530956494814166,
+          "depth_drop_brier": 0.0008656159521850049
+        },
+        {
+          "model": "Historical",
+          "crps_skill": 0.0,
+          "coverage_90": 0.9350268086391784,
+          "interval_width_90_z": 0.584539471649529,
+          "qlike": 0.26214732301736254,
+          "depth_drop_brier": 0.0008495651459882959
+        },
+        {
+          "model": "Neural-Cross",
+          "crps_skill": -0.047445102919518256,
+          "coverage_90": 0.9410729119468358,
+          "interval_width_90_z": 1.1122592101266904,
+          "qlike": 0.8187650067775449,
+          "depth_drop_brier": 0.0009538402104406817
+        },
+        {
+          "model": "Neural-Fast",
+          "crps_skill": -0.00633195157471253,
+          "coverage_90": 0.9358622186980818,
+          "interval_width_90_z": 0.6417568092802401,
+          "qlike": 0.12257892711161865,
+          "depth_drop_brier": 0.0008625103956148595
+        },
+        {
+          "model": "Quantile-LightGBM",
+          "crps_skill": -0.08122132891199174,
+          "coverage_90": 0.9591309847455067,
+          "interval_width_90_z": 1.2917871395234655,
+          "qlike": null,
+          "depth_drop_brier": null
+        },
+        {
+          "model": "Recent-Historical",
+          "crps_skill": -0.006393889442291328,
+          "coverage_90": 0.9386705180486331,
+          "interval_width_90_z": 0.6342719863075368,
+          "qlike": 0.04306772208533027,
+          "depth_drop_brier": 0.0008495546582931786
+        }
+      ],
+      "joint_summary": [
+        {
+          "pool": "USDC_USDT_500",
+          "model": "Historical",
+          "energy_score": 0.4878448816221066,
+          "energy_skill": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "innovation_vectors": 50092
+        },
+        {
+          "pool": "USDC_USDT_500",
+          "model": "Recent-Historical",
+          "energy_score": 0.48833157892067147,
+          "energy_skill": -0.000997647647642541,
+          "ci_low": -0.008075247307261058,
+          "ci_high": 0.006036037863780041,
+          "innovation_vectors": 8917
+        },
+        {
+          "pool": "USDC_USDT_500",
+          "model": "EWMA",
+          "energy_score": 0.48907697213537826,
+          "energy_skill": -0.002525578436274545,
+          "ci_low": -0.019418804390354642,
+          "ci_high": 0.0169028158722203,
+          "innovation_vectors": 8917
+        },
+        {
+          "pool": "USDC_USDT_500",
+          "model": "Neural-Fast",
+          "energy_score": 0.4920670103153936,
+          "energy_skill": -0.008654654076205803,
+          "ci_low": -0.021786177138291847,
+          "ci_high": 0.00552315913989873,
+          "innovation_vectors": 8917
+        },
+        {
+          "pool": "USDC_USDT_500",
+          "model": "Neural-Cross",
+          "energy_score": 0.5236008684484935,
+          "energy_skill": -0.0732937623686789,
+          "ci_low": -0.1394816036026158,
+          "ci_high": -0.018784327338779515,
+          "innovation_vectors": 8917
+        }
+      ],
+      "output_files": {
+        "test_scales.parquet": "edd30b051c38d769896ef9e9a9229039c1a0dc5dcfcc92f449aeb4c9832a585d",
+        "execution_scales.parquet": "1793fc7d59a68ef7223c45eb87677f8585eef3a3ca777f80a2f3430b430bfbdb",
+        "test_actual.parquet": "3ff7e7a48ddbb3eab87d6e7457d3a418b8aab98e0a0030aeda31800b219fdc76",
+        "test_quantiles.parquet": "e14d258581ac99c1c82d91ec1f7aebf6e6d5204a224e1f2b80957d838c030aa2",
+        "marginal_metrics.parquet": "f08f962d037bf43de11b2ad8770585bb78836ea87e396b5faa7bbe312ef0b2c5",
+        "joint_metrics.parquet": "5276bd3121883e2210ce1acf9789599dbe7c4f09d5d895ac90e9aae0b9e954d5",
+        "weekly_scores.parquet": "e4814f79df0a47f77a1087e1b821cfb26c2173b03e835653c0192ac0ee524a67"
+      },
+      "runtime_seconds": 22.284273475999726,
+      "reused_checkpoint": false
+    },
+    "WBTC_WETH_500": {
+      "status": "PASS",
+      "pool": "WBTC_WETH_500",
+      "input_manifest": {
+        "data/forecasting/WBTC_WETH_500/feature_metadata.json": {
+          "size": 7138,
+          "mtime_ns": 1796362587000000000
+        },
+        "data/forecasting/WBTC_WETH_500/fast_minute_features.parquet": {
+          "size": 101551649,
+          "mtime_ns": 1796362587000000000
+        },
+        "data/forecasting/WBTC_WETH_500/slow_hourly_features.parquet": {
+          "size": 1936826,
+          "mtime_ns": 1796362587000000000
+        },
+        "data/probabilistic_dynamics/WBTC_WETH_500/distribution_metadata.json": {
+          "size": 2790,
+          "mtime_ns": 1796367551000000000
+        },
+        "data/probabilistic_dynamics/WBTC_WETH_500/validation_scales.parquet": {
+          "size": 6571952,
+          "mtime_ns": 1796367550000000000
+        },
+        "data/probabilistic_dynamics/WBTC_WETH_500/validation_actual.parquet": {
+          "size": 2093034,
+          "mtime_ns": 1796367551000000000
+        },
+        "data/probabilistic_dynamics/WBTC_WETH_500/lightgbm_quantiles.parquet": {
+          "size": 20017311,
+          "mtime_ns": 1796367551000000000
+        },
+        "models/probabilistic_dynamics/WBTC_WETH_500/Quantile-LightGBM.joblib": {
+          "size": 6260094,
+          "mtime_ns": 1796367531000000000
+        },
+        "data/probabilistic_dynamics/WBTC_WETH_500/bank_Historical.parquet": {
+          "size": 5825722,
+          "mtime_ns": 1796367550000000000
+        },
+        "data/probabilistic_dynamics/WBTC_WETH_500/bank_Recent-Historical.parquet": {
+          "size": 1018591,
+          "mtime_ns": 1796367550000000000
+        },
+        "data/probabilistic_dynamics/WBTC_WETH_500/bank_EWMA.parquet": {
+          "size": 1025746,
+          "mtime_ns": 1796367550000000000
+        },
+        "data/probabilistic_dynamics/WBTC_WETH_500/bank_Neural-Fast.parquet": {
+          "size": 1025406,
+          "mtime_ns": 1796367550000000000
+        },
+        "data/probabilistic_dynamics/WBTC_WETH_500/bank_Neural-Cross.parquet": {
+          "size": 1025271,
+          "mtime_ns": 1796367550000000000
+        },
+        "models/probabilistic_dynamics/WBTC_WETH_500/Neural-Fast.pt": {
+          "size": 272343,
+          "mtime_ns": 1796367536000000000,
+          "sha256": "588b50250b352ea76188ad720ae8f868248acab185b9bf2352d65bf10b60b103"
+        },
+        "models/probabilistic_dynamics/WBTC_WETH_500/Neural-Cross.pt": {
+          "size": 514471,
+          "mtime_ns": 1796367547000000000,
+          "sha256": "1ef1bd2c9d7b0ccdf2feb035d0682be10182988dfb9d53777931046d9b01284b"
+        },
+        "data/minute_full/WBTC_WETH_500/2025-10-01_minute_state.parquet": {
+          "size": 1865147,
+          "mtime_ns": 1796358987000000000
+        },
+        "data/minute_full/WBTC_WETH_500/2025-10-08_minute_state.parquet": {
+          "size": 2240169,
+          "mtime_ns": 1796359004000000000
+        },
+        "data/minute_full/WBTC_WETH_500/2025-10-15_minute_state.parquet": {
+          "size": 2243199,
+          "mtime_ns": 1796359021000000000
+        },
+        "data/minute_full/WBTC_WETH_500/2025-10-22_minute_state.parquet": {
+          "size": 1971562,
+          "mtime_ns": 1796359035000000000
+        },
+        "data/minute_full/WBTC_WETH_500/2025-10-29_minute_state.parquet": {
+          "size": 2106031,
+          "mtime_ns": 1796359051000000000
+        },
+        "data/minute_full/WBTC_WETH_500/2025-11-05_minute_state.parquet": {
+          "size": 2213959,
+          "mtime_ns": 1796359067000000000
+        },
+        "data/minute_full/WBTC_WETH_500/2025-11-12_minute_state.parquet": {
+          "size": 2470409,
+          "mtime_ns": 1796359085000000000
+        },
+        "data/minute_full/WBTC_WETH_500/2025-11-19_minute_state.parquet": {
+          "size": 2401321,
+          "mtime_ns": 1796359103000000000
+        },
+        "data/minute_full/WBTC_WETH_500/2025-11-26_minute_state.parquet": {
+          "size": 2157539,
+          "mtime_ns": 1796359120000000000
+        },
+        "data/minute_full/WBTC_WETH_500/2025-12-03_minute_state.parquet": {
+          "size": 2162393,
+          "mtime_ns": 1796359136000000000
+        },
+        "data/minute_full/WBTC_WETH_500/2025-12-10_minute_state.parquet": {
+          "size": 2062667,
+          "mtime_ns": 1796359151000000000
+        },
+        "data/minute_full/WBTC_WETH_500/2025-12-17_minute_state.parquet": {
+          "size": 2078087,
+          "mtime_ns": 1796359167000000000
+        },
+        "data/minute_full/WBTC_WETH_500/2025-12-24_minute_state.parquet": {
+          "size": 1696893,
+          "mtime_ns": 1796359180000000000
+        },
+        "data/minute_full/WBTC_WETH_500/2025-12-31_minute_state.parquet": {
+          "size": 1861291,
+          "mtime_ns": 1796359195000000000
+        },
+        "data/minute_full/WBTC_WETH_500/2026-01-07_minute_state.parquet": {
+          "size": 1838555,
+          "mtime_ns": 1796359209000000000
+        },
+        "data/minute_full/WBTC_WETH_500/2026-01-14_minute_state.parquet": {
+          "size": 1910907,
+          "mtime_ns": 1796359223000000000
+        },
+        "data/minute_full/WBTC_WETH_500/2026-01-21_minute_state.parquet": {
+          "size": 2087649,
+          "mtime_ns": 1796359239000000000
+        },
+        "data/minute_full/WBTC_WETH_500/2026-01-28_minute_state.parquet": {
+          "size": 2469386,
+          "mtime_ns": 1796359257000000000
+        },
+        "data/minute_full/WBTC_WETH_500/2026-02-04_minute_state.parquet": {
+          "size": 2570855,
+          "mtime_ns": 1796359276000000000
+        },
+        "data/minute_full/WBTC_WETH_500/2026-02-11_minute_state.parquet": {
+          "size": 2167069,
+          "mtime_ns": 1796359292000000000
+        },
+        "data/minute_full/WBTC_WETH_500/2026-02-18_minute_state.parquet": {
+          "size": 1986853,
+          "mtime_ns": 1796359308000000000
+        },
+        "data/minute_full/WBTC_WETH_500/2026-02-25_minute_state.parquet": {
+          "size": 2296536,
+          "mtime_ns": 1796359326000000000
+        },
+        "data/minute_full/WBTC_WETH_500/2026-03-04_minute_state.parquet": {
+          "size": 2032427,
+          "mtime_ns": 1796359342000000000
+        },
+        "data/minute_full/WBTC_WETH_500/2026-03-11_minute_state.parquet": {
+          "size": 1871772,
+          "mtime_ns": 1796359357000000000
+        },
+        "data/minute_full/WBTC_WETH_500/2026-03-18_minute_state.parquet": {
+          "size": 1853527,
+          "mtime_ns": 1796359372000000000
+        },
+        "data/minute_full/WBTC_WETH_500/2026-03-25_minute_state.parquet": {
+          "size": 1699586,
+          "mtime_ns": 1796359386000000000
+        },
+        "data/minute_full/WBTC_WETH_500/2026-04-01_minute_state.parquet": {
+          "size": 1916726,
+          "mtime_ns": 1796359402000000000
+        },
+        "data/minute_full/WBTC_WETH_500/2026-04-08_minute_state.parquet": {
+          "size": 1628140,
+          "mtime_ns": 1796359416000000000
+        },
+        "data/minute_full/WBTC_WETH_500/2026-04-15_minute_state.parquet": {
+          "size": 1728328,
+          "mtime_ns": 1796359430000000000
+        },
+        "data/minute_full/WBTC_WETH_500/2026-04-22_minute_state.parquet": {
+          "size": 1295436,
+          "mtime_ns": 1796359442000000000
+        },
+        "data/minute_full/WBTC_WETH_500/2026-04-29_minute_state.parquet": {
+          "size": 1413077,
+          "mtime_ns": 1796359454000000000
+        },
+        "data/minute_full/WBTC_WETH_500/2026-05-06_minute_state.parquet": {
+          "size": 1654295,
+          "mtime_ns": 1796359468000000000
+        },
+        "data/minute_full/WBTC_WETH_500/2026-05-13_minute_state.parquet": {
+          "size": 1677310,
+          "mtime_ns": 1796359482000000000
+        },
+        "data/minute_full/WBTC_WETH_500/2026-05-20_minute_state.parquet": {
+          "size": 1597971,
+          "mtime_ns": 1796359495000000000
+        },
+        "data/minute_full/WBTC_WETH_500/2026-05-27_minute_state.parquet": {
+          "size": 1551565,
+          "mtime_ns": 1796359508000000000
+        },
+        "data/minute_full/WBTC_WETH_500/2026-06-03_minute_state.parquet": {
+          "size": 2342945,
+          "mtime_ns": 1796359527000000000
+        },
+        "data/minute_full/WBTC_WETH_500/2026-06-10_minute_state.parquet": {
+          "size": 1668973,
+          "mtime_ns": 1796359541000000000
+        },
+        "data/minute_full/WBTC_WETH_500/2026-06-17_minute_state.parquet": {
+          "size": 1555413,
+          "mtime_ns": 1796359554000000000
+        },
+        "data/minute_full/WBTC_WETH_500/2026-06-24_minute_state.parquet": {
+          "size": 1791445,
+          "mtime_ns": 1796359568000000000
+        },
+        "data/minute_full/WBTC_WETH_500/2026-07-01_minute_state.parquet": {
+          "size": 1783746,
+          "mtime_ns": 1796359584000000000
+        },
+        "data/minute_full/WBTC_WETH_500/2026-07-08_minute_state.parquet": {
+          "size": 1629734,
+          "mtime_ns": 1796359598000000000
+        },
+        "data/minute_full/WBTC_WETH_500/2026-07-15_minute_state.parquet": {
+          "size": 1597706,
+          "mtime_ns": 1796359611000000000
+        },
+        "data/minute_full/WBTC_WETH_500/2026-07-22_minute_state.parquet": {
+          "size": 1515377,
+          "mtime_ns": 1796359624000000000
+        },
+        "data/minute_full/WBTC_WETH_500/2026-07-29_minute_state.parquet": {
+          "size": 1483503,
+          "mtime_ns": 1796359637000000000
+        },
+        "data/minute_full/WBTC_WETH_500/2026-08-05_minute_state.parquet": {
+          "size": 1198328,
+          "mtime_ns": 1796359648000000000
+        },
+        "data/minute_full/WBTC_WETH_500/2026-08-12_minute_state.parquet": {
+          "size": 1086951,
+          "mtime_ns": 1796359658000000000
+        },
+        "data/minute_full/WBTC_WETH_500/2026-08-19_minute_state.parquet": {
+          "size": 2149734,
+          "mtime_ns": 1796359676000000000
+        },
+        "data/minute_full/WBTC_WETH_500/2026-08-26_minute_state.parquet": {
+          "size": 1576283,
+          "mtime_ns": 1796359689000000000
+        },
+        "data/minute_full/WBTC_WETH_500/2026-09-02_minute_state.parquet": {
+          "size": 1514603,
+          "mtime_ns": 1796359703000000000
+        },
+        "data/minute_full/WBTC_WETH_500/2026-09-09_minute_state.parquet": {
+          "size": 1414827,
+          "mtime_ns": 1796359715000000000
+        },
+        "data/minute_full/WBTC_WETH_500/2026-09-16_minute_state.parquet": {
+          "size": 1758641,
+          "mtime_ns": 1796359730000000000
+        },
+        "data/minute_full/WBTC_WETH_500/2026-09-23_minute_state.parquet": {
+          "size": 1222813,
+          "mtime_ns": 1796359741000000000
+        },
+        "data/minute_full/WBTC_WETH_500/2026-09-30_minute_state.parquet": {
+          "size": 199640,
+          "mtime_ns": 1796359745000000000
+        }
+      },
+      "sample_audit": {
+        "raw_minutes": 525600,
+        "candidate_statistical_origins": 26485,
+        "statistical_origins": 26484,
+        "excluded_statistical_origins": 1,
+        "candidate_execution_origins": 368,
+        "execution_origins": 368,
+        "excluded_execution_origins": 0,
+        "execution_origins_not_in_statistical_sample": 0,
+        "volatility_repair_counts": {
+          "realized_volatility_5m": 192,
+          "realized_volatility_15m": 12,
+          "realized_volatility_60m": 0,
+          "slow_volatility_6h": 0,
+          "slow_volatility_24h": 0,
+          "slow_volatility_168h": 0
+        }
+      },
+      "development_replication_max_errors": {
+        "targets": 0.0,
+        "EWMA": 0.0,
+        "Neural-Fast": 5.960464477539063e-08,
+        "Neural-Cross": 7.450580596923828e-08,
+        "Quantile-LightGBM": 8.881784197001252e-16
+      },
+      "lightgbm_raw_crossing_fraction": 0.1740296027790364,
+      "depth_summary": [
+        {
+          "model": "EWMA",
+          "crps_skill": -0.011751942625252115,
+          "coverage_90": 0.9065567890046821,
+          "interval_width_90_z": 1.865397868861006,
+          "qlike": 12.133778688409862,
+          "depth_drop_brier": 0.011620317741074113
+        },
+        {
+          "model": "Historical",
+          "crps_skill": 0.0,
+          "coverage_90": 0.9254738710164627,
+          "interval_width_90_z": 1.1310964633758878,
+          "qlike": 2.6516001787228576,
+          "depth_drop_brier": 0.011690011630206054
+        },
+        {
+          "model": "Neural-Cross",
+          "crps_skill": 0.01853262454607142,
+          "coverage_90": 0.8775959069626945,
+          "interval_width_90_z": 0.7340550959618511,
+          "qlike": 12.35933197214292,
+          "depth_drop_brier": 0.011451628883757808
+        },
+        {
+          "model": "Neural-Fast",
+          "crps_skill": 0.021689662104947702,
+          "coverage_90": 0.8905518426219604,
+          "interval_width_90_z": 0.826076829430626,
+          "qlike": 13.91482641681063,
+          "depth_drop_brier": 0.011394600162849149
+        },
+        {
+          "model": "Quantile-LightGBM",
+          "crps_skill": 0.06241105369399655,
+          "coverage_90": 0.9230053994864824,
+          "interval_width_90_z": 1.0413281658862357,
+          "qlike": null,
+          "depth_drop_brier": null
+        },
+        {
+          "model": "Recent-Historical",
+          "crps_skill": -0.0002828862154357903,
+          "coverage_90": 0.8576640613200422,
+          "interval_width_90_z": 0.5548375640328048,
+          "qlike": 19.623503153348043,
+          "depth_drop_brier": 0.01179141843537658
+        }
+      ],
+      "joint_summary": [
+        {
+          "pool": "WBTC_WETH_500",
+          "model": "Historical",
+          "energy_score": 1.5205719631470045,
+          "energy_skill": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "innovation_vectors": 50058
+        },
+        {
+          "pool": "WBTC_WETH_500",
+          "model": "Recent-Historical",
+          "energy_score": 1.511398740425481,
+          "energy_skill": 0.0060327448774857295,
+          "ci_low": -0.000829710195827138,
+          "ci_high": 0.016243689151832042,
+          "innovation_vectors": 8917
+        },
+        {
+          "pool": "WBTC_WETH_500",
+          "model": "EWMA",
+          "energy_score": 1.4898948072849214,
+          "energy_skill": 0.020174747795950077,
+          "ci_low": 0.006278636336800036,
+          "ci_high": 0.034694715047435515,
+          "innovation_vectors": 8917
+        },
+        {
+          "pool": "WBTC_WETH_500",
+          "model": "Neural-Fast",
+          "energy_score": 1.4675789861625024,
+          "energy_skill": 0.034850686629015026,
+          "ci_low": 0.025150615302870574,
+          "ci_high": 0.04686533163308425,
+          "innovation_vectors": 8917
+        },
+        {
+          "pool": "WBTC_WETH_500",
+          "model": "Neural-Cross",
+          "energy_score": 1.4698618964602819,
+          "energy_skill": 0.033349336904629046,
+          "ci_low": 0.022761222429338562,
+          "ci_high": 0.04709105601440074,
+          "innovation_vectors": 8917
+        }
+      ],
+      "output_files": {
+        "test_scales.parquet": "73a4b0ae3f727242c089dc9c55a9d59b9c99c5307cd87399195d399057193310",
+        "execution_scales.parquet": "04518489108e7625a7bcb5a65cab34e6151360f46c81925ddecb38e7c2d5e84b",
+        "test_actual.parquet": "d0d28f9483e1d95a245b4c0e885ad4fc56f5d75fb9c36214c09218fe8b90a2ed",
+        "test_quantiles.parquet": "47383eddc765e8f657229fcc654450c787aaf425258c62ab70401d5e2fecb77b",
+        "marginal_metrics.parquet": "f52fc12fba2c57b06110778a05dcf2e0e515c9abd7829b0a514fc7d33064a287",
+        "joint_metrics.parquet": "e4937ab57b28c2b05730852c39bb4bef09d178c3de87d9d564c492fc84cdc99c",
+        "weekly_scores.parquet": "6b10a5d35fe0abcd2895e4fc4bb6fdf207176bab353d0226692d34b352c854de"
+      },
+      "runtime_seconds": 25.50375069800066,
+      "reused_checkpoint": false
+    },
+    "WBTC_WETH_3000": {
+      "status": "PASS",
+      "pool": "WBTC_WETH_3000",
+      "input_manifest": {
+        "data/forecasting/WBTC_WETH_3000/feature_metadata.json": {
+          "size": 7137,
+          "mtime_ns": 1796362613000000000
+        },
+        "data/forecasting/WBTC_WETH_3000/fast_minute_features.parquet": {
+          "size": 30069059,
+          "mtime_ns": 1796362613000000000
+        },
+        "data/forecasting/WBTC_WETH_3000/slow_hourly_features.parquet": {
+          "size": 1817586,
+          "mtime_ns": 1796362613000000000
+        },
+        "data/probabilistic_dynamics/WBTC_WETH_3000/distribution_metadata.json": {
+          "size": 2781,
+          "mtime_ns": 1796367878000000000
+        },
+        "data/probabilistic_dynamics/WBTC_WETH_3000/validation_scales.parquet": {
+          "size": 6157104,
+          "mtime_ns": 1796367878000000000
+        },
+        "data/probabilistic_dynamics/WBTC_WETH_3000/validation_actual.parquet": {
+          "size": 779167,
+          "mtime_ns": 1796367878000000000
+        },
+        "data/probabilistic_dynamics/WBTC_WETH_3000/lightgbm_quantiles.parquet": {
+          "size": 10733431,
+          "mtime_ns": 1796367878000000000
+        },
+        "models/probabilistic_dynamics/WBTC_WETH_3000/Quantile-LightGBM.joblib": {
+          "size": 6028510,
+          "mtime_ns": 1796367859000000000
+        },
+        "data/probabilistic_dynamics/WBTC_WETH_3000/bank_Historical.parquet": {
+          "size": 3349433,
+          "mtime_ns": 1796367877000000000
+        },
+        "data/probabilistic_dynamics/WBTC_WETH_3000/bank_Recent-Historical.parquet": {
+          "size": 490136,
+          "mtime_ns": 1796367877000000000
+        },
+        "data/probabilistic_dynamics/WBTC_WETH_3000/bank_EWMA.parquet": {
+          "size": 662063,
+          "mtime_ns": 1796367877000000000
+        },
+        "data/probabilistic_dynamics/WBTC_WETH_3000/bank_Neural-Fast.parquet": {
+          "size": 688716,
+          "mtime_ns": 1796367877000000000
+        },
+        "data/probabilistic_dynamics/WBTC_WETH_3000/bank_Neural-Cross.parquet": {
+          "size": 688993,
+          "mtime_ns": 1796367878000000000
+        },
+        "models/probabilistic_dynamics/WBTC_WETH_3000/Neural-Fast.pt": {
+          "size": 272343,
+          "mtime_ns": 1796367864000000000,
+          "sha256": "5bd06bde2c3c2be28d22dfd1c44ee43b64fbec8b108a0fdaf3594e976e9e3210"
+        },
+        "models/probabilistic_dynamics/WBTC_WETH_3000/Neural-Cross.pt": {
+          "size": 514471,
+          "mtime_ns": 1796367874000000000,
+          "sha256": "bc6f9d06640af20150cf77c4e6fecf9e2886cb316a5b4828d9935b8ecadeecbf"
+        },
+        "data/minute_full/WBTC_WETH_3000/2025-10-01_minute_state.parquet": {
+          "size": 549811,
+          "mtime_ns": 1796359003000000000
+        },
+        "data/minute_full/WBTC_WETH_3000/2025-10-08_minute_state.parquet": {
+          "size": 706901,
+          "mtime_ns": 1796359011000000000
+        },
+        "data/minute_full/WBTC_WETH_3000/2025-10-15_minute_state.parquet": {
+          "size": 613063,
+          "mtime_ns": 1796359018000000000
+        },
+        "data/minute_full/WBTC_WETH_3000/2025-10-22_minute_state.parquet": {
+          "size": 444030,
+          "mtime_ns": 1796359024000000000
+        },
+        "data/minute_full/WBTC_WETH_3000/2025-10-29_minute_state.parquet": {
+          "size": 513136,
+          "mtime_ns": 1796359031000000000
+        },
+        "data/minute_full/WBTC_WETH_3000/2025-11-05_minute_state.parquet": {
+          "size": 560947,
+          "mtime_ns": 1796359038000000000
+        },
+        "data/minute_full/WBTC_WETH_3000/2025-11-12_minute_state.parquet": {
+          "size": 715440,
+          "mtime_ns": 1796359045000000000
+        },
+        "data/minute_full/WBTC_WETH_3000/2025-11-19_minute_state.parquet": {
+          "size": 730896,
+          "mtime_ns": 1796359054000000000
+        },
+        "data/minute_full/WBTC_WETH_3000/2025-11-26_minute_state.parquet": {
+          "size": 550174,
+          "mtime_ns": 1796359061000000000
+        },
+        "data/minute_full/WBTC_WETH_3000/2025-12-03_minute_state.parquet": {
+          "size": 541009,
+          "mtime_ns": 1796359068000000000
+        },
+        "data/minute_full/WBTC_WETH_3000/2025-12-10_minute_state.parquet": {
+          "size": 547539,
+          "mtime_ns": 1796359075000000000
+        },
+        "data/minute_full/WBTC_WETH_3000/2025-12-17_minute_state.parquet": {
+          "size": 568164,
+          "mtime_ns": 1796359082000000000
+        },
+        "data/minute_full/WBTC_WETH_3000/2025-12-24_minute_state.parquet": {
+          "size": 436258,
+          "mtime_ns": 1796359088000000000
+        },
+        "data/minute_full/WBTC_WETH_3000/2025-12-31_minute_state.parquet": {
+          "size": 423280,
+          "mtime_ns": 1796359094000000000
+        },
+        "data/minute_full/WBTC_WETH_3000/2026-01-07_minute_state.parquet": {
+          "size": 396132,
+          "mtime_ns": 1796359101000000000
+        },
+        "data/minute_full/WBTC_WETH_3000/2026-01-14_minute_state.parquet": {
+          "size": 496680,
+          "mtime_ns": 1796359107000000000
+        },
+        "data/minute_full/WBTC_WETH_3000/2026-01-21_minute_state.parquet": {
+          "size": 534691,
+          "mtime_ns": 1796359113000000000
+        },
+        "data/minute_full/WBTC_WETH_3000/2026-01-28_minute_state.parquet": {
+          "size": 752596,
+          "mtime_ns": 1796359122000000000
+        },
+        "data/minute_full/WBTC_WETH_3000/2026-02-04_minute_state.parquet": {
+          "size": 763793,
+          "mtime_ns": 1796359130000000000
+        },
+        "data/minute_full/WBTC_WETH_3000/2026-02-11_minute_state.parquet": {
+          "size": 508802,
+          "mtime_ns": 1796359137000000000
+        },
+        "data/minute_full/WBTC_WETH_3000/2026-02-18_minute_state.parquet": {
+          "size": 520202,
+          "mtime_ns": 1796359143000000000
+        },
+        "data/minute_full/WBTC_WETH_3000/2026-02-25_minute_state.parquet": {
+          "size": 565974,
+          "mtime_ns": 1796359151000000000
+        },
+        "data/minute_full/WBTC_WETH_3000/2026-03-04_minute_state.parquet": {
+          "size": 465238,
+          "mtime_ns": 1796359157000000000
+        },
+        "data/minute_full/WBTC_WETH_3000/2026-03-11_minute_state.parquet": {
+          "size": 431594,
+          "mtime_ns": 1796359164000000000
+        },
+        "data/minute_full/WBTC_WETH_3000/2026-03-18_minute_state.parquet": {
+          "size": 393181,
+          "mtime_ns": 1796359170000000000
+        },
+        "data/minute_full/WBTC_WETH_3000/2026-03-25_minute_state.parquet": {
+          "size": 324281,
+          "mtime_ns": 1796359175000000000
+        },
+        "data/minute_full/WBTC_WETH_3000/2026-04-01_minute_state.parquet": {
+          "size": 292307,
+          "mtime_ns": 1796359181000000000
+        },
+        "data/minute_full/WBTC_WETH_3000/2026-04-08_minute_state.parquet": {
+          "size": 283587,
+          "mtime_ns": 1796359187000000000
+        },
+        "data/minute_full/WBTC_WETH_3000/2026-04-15_minute_state.parquet": {
+          "size": 253393,
+          "mtime_ns": 1796359192000000000
+        },
+        "data/minute_full/WBTC_WETH_3000/2026-04-22_minute_state.parquet": {
+          "size": 220691,
+          "mtime_ns": 1796359197000000000
+        },
+        "data/minute_full/WBTC_WETH_3000/2026-04-29_minute_state.parquet": {
+          "size": 198278,
+          "mtime_ns": 1796359202000000000
+        },
+        "data/minute_full/WBTC_WETH_3000/2026-05-06_minute_state.parquet": {
+          "size": 224668,
+          "mtime_ns": 1796359208000000000
+        },
+        "data/minute_full/WBTC_WETH_3000/2026-05-13_minute_state.parquet": {
+          "size": 253877,
+          "mtime_ns": 1796359213000000000
+        },
+        "data/minute_full/WBTC_WETH_3000/2026-05-20_minute_state.parquet": {
+          "size": 264895,
+          "mtime_ns": 1796359218000000000
+        },
+        "data/minute_full/WBTC_WETH_3000/2026-05-27_minute_state.parquet": {
+          "size": 301089,
+          "mtime_ns": 1796359224000000000
+        },
+        "data/minute_full/WBTC_WETH_3000/2026-06-03_minute_state.parquet": {
+          "size": 529215,
+          "mtime_ns": 1796359230000000000
+        },
+        "data/minute_full/WBTC_WETH_3000/2026-06-10_minute_state.parquet": {
+          "size": 299792,
+          "mtime_ns": 1796359236000000000
+        },
+        "data/minute_full/WBTC_WETH_3000/2026-06-17_minute_state.parquet": {
+          "size": 265114,
+          "mtime_ns": 1796359241000000000
+        },
+        "data/minute_full/WBTC_WETH_3000/2026-06-24_minute_state.parquet": {
+          "size": 324133,
+          "mtime_ns": 1796359247000000000
+        },
+        "data/minute_full/WBTC_WETH_3000/2026-07-01_minute_state.parquet": {
+          "size": 377453,
+          "mtime_ns": 1796359253000000000
+        },
+        "data/minute_full/WBTC_WETH_3000/2026-07-08_minute_state.parquet": {
+          "size": 269001,
+          "mtime_ns": 1796359258000000000
+        },
+        "data/minute_full/WBTC_WETH_3000/2026-07-15_minute_state.parquet": {
+          "size": 270342,
+          "mtime_ns": 1796359264000000000
+        },
+        "data/minute_full/WBTC_WETH_3000/2026-07-22_minute_state.parquet": {
+          "size": 254151,
+          "mtime_ns": 1796359272000000000
+        },
+        "data/minute_full/WBTC_WETH_3000/2026-07-29_minute_state.parquet": {
+          "size": 223990,
+          "mtime_ns": 1796359277000000000
+        },
+        "data/minute_full/WBTC_WETH_3000/2026-08-05_minute_state.parquet": {
+          "size": 195050,
+          "mtime_ns": 1796359282000000000
+        },
+        "data/minute_full/WBTC_WETH_3000/2026-08-12_minute_state.parquet": {
+          "size": 183624,
+          "mtime_ns": 1796359287000000000
+        },
+        "data/minute_full/WBTC_WETH_3000/2026-08-19_minute_state.parquet": {
+          "size": 423714,
+          "mtime_ns": 1796359293000000000
+        },
+        "data/minute_full/WBTC_WETH_3000/2026-08-26_minute_state.parquet": {
+          "size": 280043,
+          "mtime_ns": 1796359298000000000
+        },
+        "data/minute_full/WBTC_WETH_3000/2026-09-02_minute_state.parquet": {
+          "size": 223647,
+          "mtime_ns": 1796359303000000000
+        },
+        "data/minute_full/WBTC_WETH_3000/2026-09-09_minute_state.parquet": {
+          "size": 300212,
+          "mtime_ns": 1796359309000000000
+        },
+        "data/minute_full/WBTC_WETH_3000/2026-09-16_minute_state.parquet": {
+          "size": 288016,
+          "mtime_ns": 1796359314000000000
+        },
+        "data/minute_full/WBTC_WETH_3000/2026-09-23_minute_state.parquet": {
+          "size": 234851,
+          "mtime_ns": 1796359320000000000
+        },
+        "data/minute_full/WBTC_WETH_3000/2026-09-30_minute_state.parquet": {
+          "size": 67027,
+          "mtime_ns": 1796359323000000000
+        }
+      },
+      "sample_audit": {
+        "raw_minutes": 525600,
+        "candidate_statistical_origins": 26485,
+        "statistical_origins": 26468,
+        "excluded_statistical_origins": 17,
+        "candidate_execution_origins": 368,
+        "execution_origins": 368,
+        "excluded_execution_origins": 0,
+        "execution_origins_not_in_statistical_sample": 0,
+        "volatility_repair_counts": {
+          "realized_volatility_5m": 381,
+          "realized_volatility_15m": 152,
+          "realized_volatility_60m": 45,
+          "slow_volatility_6h": 0,
+          "slow_volatility_24h": 0,
+          "slow_volatility_168h": 0
+        }
+      },
+      "development_replication_max_errors": {
+        "targets": 0.0,
+        "EWMA": 0.0,
+        "Neural-Fast": 4.76837158203125e-07,
+        "Neural-Cross": 1.1920928955078125e-07,
+        "Quantile-LightGBM": 8.881784197001252e-16
+      },
+      "lightgbm_raw_crossing_fraction": 0.17994370560677045,
+      "depth_summary": [
+        {
+          "model": "EWMA",
+          "crps_skill": 0.03789913428101288,
+          "coverage_90": 0.9163896025389149,
+          "interval_width_90_z": 0.30241328734675055,
+          "qlike": -1.0666476507757072,
+          "depth_drop_brier": 0.0004510951801047383
+        },
+        {
+          "model": "Historical",
+          "crps_skill": 0.0,
+          "coverage_90": 0.968239950128457,
+          "interval_width_90_z": 0.7018804668882492,
+          "qlike": 0.390053718177248,
+          "depth_drop_brier": 0.0004967472291733358
+        },
+        {
+          "model": "Neural-Cross",
+          "crps_skill": 0.05197854652204276,
+          "coverage_90": 0.9059666389602539,
+          "interval_width_90_z": 0.15765938323421302,
+          "qlike": 15.39092151601814,
+          "depth_drop_brier": 0.0004033627258134479
+        },
+        {
+          "model": "Neural-Fast",
+          "crps_skill": 0.05154954339687337,
+          "coverage_90": 0.9342507934109113,
+          "interval_width_90_z": 0.27929449567259124,
+          "qlike": 3.143878772965974,
+          "depth_drop_brier": 0.00040610528346137983
+        },
+        {
+          "model": "Quantile-LightGBM",
+          "crps_skill": -0.014139061583969506,
+          "coverage_90": 0.9752720265981563,
+          "interval_width_90_z": 0.8053675971449977,
+          "qlike": null,
+          "depth_drop_brier": null
+        },
+        {
+          "model": "Recent-Historical",
+          "crps_skill": 0.04694754852647305,
+          "coverage_90": 0.9073220492670394,
+          "interval_width_90_z": 0.17042733420580394,
+          "qlike": 5.124641598354753,
+          "depth_drop_brier": 0.00040589309866547103
+        }
+      ],
+      "joint_summary": [
+        {
+          "pool": "WBTC_WETH_3000",
+          "model": "Historical",
+          "energy_score": 0.5434163001761085,
+          "energy_skill": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "innovation_vectors": 50030
+        },
+        {
+          "pool": "WBTC_WETH_3000",
+          "model": "Recent-Historical",
+          "energy_score": 0.5064961213223752,
+          "energy_skill": 0.06794087487211586,
+          "ci_low": 0.036389670152356,
+          "ci_high": 0.11451379861882076,
+          "innovation_vectors": 8897
+        },
+        {
+          "pool": "WBTC_WETH_3000",
+          "model": "EWMA",
+          "energy_score": 0.5016405364393229,
+          "energy_skill": 0.07687616974913525,
+          "ci_low": 0.028402624907048205,
+          "ci_high": 0.14022266136545933,
+          "innovation_vectors": 8897
+        },
+        {
+          "pool": "WBTC_WETH_3000",
+          "model": "Neural-Fast",
+          "energy_score": 0.5026192932021436,
+          "energy_skill": 0.07507505196429265,
+          "ci_low": 0.047669962412686326,
+          "ci_high": 0.11482328011867286,
+          "innovation_vectors": 8897
+        },
+        {
+          "pool": "WBTC_WETH_3000",
+          "model": "Neural-Cross",
+          "energy_score": 0.49756541268219073,
+          "energy_skill": 0.08437525241524535,
+          "ci_low": 0.05115923703526642,
+          "ci_high": 0.13637983587512326,
+          "innovation_vectors": 8897
+        }
+      ],
+      "output_files": {
+        "test_scales.parquet": "e8359aa30302cfe9208695def5fc8750d827ce550e8a0e0111e1910c13e787b2",
+        "execution_scales.parquet": "37283c5ac97f09316399ce5e6a7b28c9b80ea6588cbc6fddba2042da6560f1df",
+        "test_actual.parquet": "c41575c33ad1aae666cff8037cab64432d6b63ce53729e20564ba9cd07fe1413",
+        "test_quantiles.parquet": "53e39ba21e43e7652462f7f410d5af11089a3688b87f56bd99f8ff7b08b2faa1",
+        "marginal_metrics.parquet": "07dd8222bfa01201a34542062591c3459a553558ef2239a30f2652824f4da7a5",
+        "joint_metrics.parquet": "e4ebb810a1831f9381d2cd1c4a057d60e847d7c26579a56fb0195cd8a9a70ce4",
+        "weekly_scores.parquet": "5d6f44788303d00cd7c79e82d659ea7fcde62adcda4e43328ed1add582efea15"
+      },
+      "runtime_seconds": 22.896599085999696,
+      "reused_checkpoint": false
+    }
+  },
+  "summary": {
+    "pools_completed": 6,
+    "statistical_origins": 158871,
+    "marginal_evaluation_rows": 432,
+    "joint_evaluation_rows": 30,
+    "task_summary": [
+      {
+        "task": "depth",
+        "model": "EWMA",
+        "approx_crps": 0.13209996933465237,
+        "crps_skill": 0.016845676601077397,
+        "mean_pinball": 0.06637891377392958,
+        "coverage_90": 0.9122079896813556,
+        "interval_width_90_z": 0.8756534585912159,
+        "qlike": 2.0161432613980117,
+        "depth_drop_brier": 0.0067883874978791605
+      },
+      {
+        "task": "depth",
+        "model": "Historical",
+        "approx_crps": 0.13386325184559575,
+        "crps_skill": 0.0,
+        "mean_pinball": 0.06880150522165047,
+        "coverage_90": 0.9464259555298331,
+        "interval_width_90_z": 0.9286840192067904,
+        "qlike": 0.805174799520972,
+        "depth_drop_brier": 0.006921188750591125
+      },
+      {
+        "task": "depth",
+        "model": "Neural-Cross",
+        "approx_crps": 0.1330790436078634,
+        "crps_skill": 0.008780945529795905,
+        "mean_pinball": 0.06757366250387388,
+        "coverage_90": 0.9205332476575628,
+        "interval_width_90_z": 0.9162401455961394,
+        "qlike": 5.115651819058459,
+        "depth_drop_brier": 0.006863541516514871
+      },
+      {
+        "task": "depth",
+        "model": "Neural-Fast",
+        "approx_crps": 0.13011109596290318,
+        "crps_skill": 0.027640768231212542,
+        "mean_pinball": 0.06487709728420914,
+        "coverage_90": 0.9311067306095852,
+        "interval_width_90_z": 0.807929296402646,
+        "qlike": 2.6299731318157202,
+        "depth_drop_brier": 0.006663335706971447
+      },
+      {
+        "task": "depth",
+        "model": "Quantile-LightGBM",
+        "approx_crps": 0.12783061969041593,
+        "crps_skill": 0.037888590746119576,
+        "mean_pinball": 0.06312432621578214,
+        "coverage_90": 0.9506406862021314,
+        "interval_width_90_z": 1.0776997282794005,
+        "qlike": null,
+        "depth_drop_brier": null
+      },
+      {
+        "task": "depth",
+        "model": "Recent-Historical",
+        "approx_crps": 0.13321154811097416,
+        "crps_skill": 0.0102028468289333,
+        "mean_pinball": 0.06815817535254817,
+        "coverage_90": 0.90629253504886,
+        "interval_width_90_z": 0.5573681555360381,
+        "qlike": 4.427596001515199,
+        "depth_drop_brier": 0.006920571742472022
+      },
+      {
+        "task": "price",
+        "model": "EWMA",
+        "approx_crps": 0.19754495738933012,
+        "crps_skill": 0.03644665349435533,
+        "mean_pinball": 0.09202914935246725,
+        "coverage_90": 0.8967460242872618,
+        "interval_width_90_z": 1.224967431908364,
+        "qlike": 0.03947094474301571,
+        "depth_drop_brier": null
+      },
+      {
+        "task": "price",
+        "model": "Historical",
+        "approx_crps": 0.20641781221670127,
+        "crps_skill": 0.0,
+        "mean_pinball": 0.09846635882293758,
+        "coverage_90": 0.95142707387381,
+        "interval_width_90_z": 2.026110163417806,
+        "qlike": 0.3130019905057924,
+        "depth_drop_brier": null
+      },
+      {
+        "task": "price",
+        "model": "Neural-Cross",
+        "approx_crps": 0.20013863336522228,
+        "crps_skill": 0.02455690801933517,
+        "mean_pinball": 0.09375358199360449,
+        "coverage_90": 0.934104566742973,
+        "interval_width_90_z": 1.6678319729693571,
+        "qlike": 0.1134964386423653,
+        "depth_drop_brier": null
+      },
+      {
+        "task": "price",
+        "model": "Neural-Fast",
+        "approx_crps": 0.19846128029359286,
+        "crps_skill": 0.033418788906432434,
+        "mean_pinball": 0.09237499493629035,
+        "coverage_90": 0.9324916240338833,
+        "interval_width_90_z": 1.5544509416403616,
+        "qlike": -0.0613006769352816,
+        "depth_drop_brier": null
+      },
+      {
+        "task": "price",
+        "model": "Quantile-LightGBM",
+        "approx_crps": 0.19527496968317623,
+        "crps_skill": 0.04590119149672223,
+        "mean_pinball": 0.09074646165288763,
+        "coverage_90": 0.9356705700153211,
+        "interval_width_90_z": 1.6551788917877603,
+        "qlike": null,
+        "depth_drop_brier": null
+      },
+      {
+        "task": "price",
+        "model": "Recent-Historical",
+        "approx_crps": 0.2044440453552613,
+        "crps_skill": 0.008404607414400822,
+        "mean_pinball": 0.09680191142205131,
+        "coverage_90": 0.9244290720983913,
+        "interval_width_90_z": 1.626133132327869,
+        "qlike": 0.0870546588097265,
+        "depth_drop_brier": null
+      }
+    ],
+    "joint_summary": [
+      {
+        "model": "EWMA",
+        "energy_score": 0.8608818541022712,
+        "energy_skill": 0.03598090534345216
+      },
+      {
+        "model": "Historical",
+        "energy_score": 0.892046951610498,
+        "energy_skill": 0.0
+      },
+      {
+        "model": "Neural-Cross",
+        "energy_score": 0.8750285785242148,
+        "energy_skill": 0.01481506011306218
+      },
+      {
+        "model": "Neural-Fast",
+        "energy_score": 0.8571118571547718,
+        "energy_skill": 0.03777828195224483
+      },
+      {
+        "model": "Recent-Historical",
+        "energy_score": 0.8807049590254,
+        "energy_skill": 0.016344659572027076
+      }
+    ],
+    "neural_vs_ewma": [
+      {
+        "score_type": "CRPS",
+        "group_type": "overall",
+        "group": "all",
+        "model": "Neural-Fast",
+        "baseline": "EWMA",
+        "skill": 0.006630364565502034,
+        "skill_ci_low": -0.00992503171390049,
+        "skill_ci_high": 0.018433684003567055,
+        "mean_loss_reduction": 0.0010205588120401768,
+        "loss_reduction_ci_low": -0.0014185395968318033,
+        "loss_reduction_ci_high": 0.003060732911432776,
+        "weekly_blocks": 14,
+        "matched_score_count": 1906452
+      },
+      {
+        "score_type": "CRPS",
+        "group_type": "pool",
+        "group": "USDC_USDT_100",
+        "model": "Neural-Fast",
+        "baseline": "EWMA",
+        "skill": 0.009132538931402312,
+        "skill_ci_low": 0.0015828314827961878,
+        "skill_ci_high": 0.01678812922031811,
+        "mean_loss_reduction": 0.0015509814339818597,
+        "loss_reduction_ci_low": 0.00025344831520716964,
+        "loss_reduction_ci_high": 0.003035187998523149,
+        "weekly_blocks": 14,
+        "matched_score_count": 317820
+      },
+      {
+        "score_type": "CRPS",
+        "group_type": "pool",
+        "group": "USDC_USDT_500",
+        "model": "Neural-Fast",
+        "baseline": "EWMA",
+        "skill": -0.0032106153976303453,
+        "skill_ci_low": -0.015838940522576898,
+        "skill_ci_high": 0.006124088217821296,
+        "mean_loss_reduction": -0.00031544978593696886,
+        "loss_reduction_ci_low": -0.001352941481891928,
+        "loss_reduction_ci_high": 0.0006811183123828651,
+        "weekly_blocks": 14,
+        "matched_score_count": 317808
+      },
+      {
+        "score_type": "CRPS",
+        "group_type": "pool",
+        "group": "USDC_WETH_3000",
+        "model": "Neural-Fast",
+        "baseline": "EWMA",
+        "skill": 0.0067117449236657745,
+        "skill_ci_low": -0.02719501899491748,
+        "skill_ci_high": 0.022284085207804286,
+        "mean_loss_reduction": 0.0010477980182874666,
+        "loss_reduction_ci_low": -0.0029226813309586683,
+        "loss_reduction_ci_high": 0.004366851936130486,
+        "weekly_blocks": 14,
+        "matched_score_count": 317580
+      },
+      {
+        "score_type": "CRPS",
+        "group_type": "pool",
+        "group": "USDC_WETH_500",
+        "model": "Neural-Fast",
+        "baseline": "EWMA",
+        "skill": -0.008748000934226452,
+        "skill_ci_low": -0.02966610601499458,
+        "skill_ci_high": 0.008908937178873906,
+        "mean_loss_reduction": -0.0013826409563363323,
+        "loss_reduction_ci_low": -0.004596829056978539,
+        "loss_reduction_ci_high": 0.001414123008183897,
+        "weekly_blocks": 14,
+        "matched_score_count": 317820
+      },
+      {
+        "score_type": "CRPS",
+        "group_type": "pool",
+        "group": "WBTC_WETH_3000",
+        "model": "Neural-Fast",
+        "baseline": "EWMA",
+        "skill": 0.00042123697785334535,
+        "skill_ci_low": -0.026088487858006472,
+        "skill_ci_high": 0.020455983463424903,
+        "mean_loss_reduction": 3.4941695576407456e-05,
+        "loss_reduction_ci_low": -0.0015853779092450185,
+        "loss_reduction_ci_high": 0.002122305281244315,
+        "weekly_blocks": 14,
+        "matched_score_count": 317616
+      },
+      {
+        "score_type": "CRPS",
+        "group_type": "pool",
+        "group": "WBTC_WETH_500",
+        "model": "Neural-Fast",
+        "baseline": "EWMA",
+        "skill": 0.020082850924374118,
+        "skill_ci_low": -0.007206414686124224,
+        "skill_ci_high": 0.04097459353519529,
+        "mean_loss_reduction": 0.005187217272898851,
+        "loss_reduction_ci_low": -0.0017324363261835888,
+        "loss_reduction_ci_high": 0.011478460463278141,
+        "weekly_blocks": 14,
+        "matched_score_count": 317808
+      },
+      {
+        "score_type": "CRPS",
+        "group_type": "task",
+        "group": "depth",
+        "model": "Neural-Fast",
+        "baseline": "EWMA",
+        "skill": 0.015054700785484987,
+        "skill_ci_low": -0.0026999975079211366,
+        "skill_ci_high": 0.028810197462952273,
+        "mean_loss_reduction": 0.0019888530127044057,
+        "loss_reduction_ci_low": -0.00035234932440201736,
+        "loss_reduction_ci_high": 0.00399291938567089,
+        "weekly_blocks": 14,
+        "matched_score_count": 1270968
+      },
+      {
+        "score_type": "CRPS",
+        "group_type": "task",
+        "group": "price",
+        "model": "Neural-Fast",
+        "baseline": "EWMA",
+        "skill": -0.004636972903005354,
+        "skill_ci_low": -0.022602172154293002,
+        "skill_ci_high": 0.007064237197510205,
+        "mean_loss_reduction": -0.0009160295892883,
+        "loss_reduction_ci_low": -0.003978514932789064,
+        "loss_reduction_ci_high": 0.0016005106600492512,
+        "weekly_blocks": 14,
+        "matched_score_count": 635484
+      },
+      {
+        "score_type": "CRPS",
+        "group_type": "horizon",
+        "group": "5",
+        "model": "Neural-Fast",
+        "baseline": "EWMA",
+        "skill": 0.010069708547647327,
+        "skill_ci_low": -0.000805133149999376,
+        "skill_ci_high": 0.017974616894718666,
+        "mean_loss_reduction": 0.001031891637044441,
+        "loss_reduction_ci_low": -7.627625366240511e-05,
+        "loss_reduction_ci_high": 0.001956947290655472,
+        "weekly_blocks": 14,
+        "matched_score_count": 476613
+      },
+      {
+        "score_type": "CRPS",
+        "group_type": "horizon",
+        "group": "15",
+        "model": "Neural-Fast",
+        "baseline": "EWMA",
+        "skill": 0.009237650987799273,
+        "skill_ci_low": -0.005427422498039319,
+        "skill_ci_high": 0.019543682677598272,
+        "mean_loss_reduction": 0.0013167511587754365,
+        "loss_reduction_ci_low": -0.0006951824180931141,
+        "loss_reduction_ci_high": 0.003002747418455117,
+        "weekly_blocks": 14,
+        "matched_score_count": 476613
+      },
+      {
+        "score_type": "CRPS",
+        "group_type": "horizon",
+        "group": "30",
+        "model": "Neural-Fast",
+        "baseline": "EWMA",
+        "skill": 0.0069098813436326845,
+        "skill_ci_low": -0.010496310167133349,
+        "skill_ci_high": 0.019320753846070154,
+        "mean_loss_reduction": 0.001175179355554048,
+        "loss_reduction_ci_low": -0.0016894148205424874,
+        "loss_reduction_ci_high": 0.003550809606075626,
+        "weekly_blocks": 14,
+        "matched_score_count": 476613
+      },
+      {
+        "score_type": "CRPS",
+        "group_type": "horizon",
+        "group": "60",
+        "model": "Neural-Fast",
+        "baseline": "EWMA",
+        "skill": 0.002783728083521564,
+        "skill_ci_low": -0.01760778519566696,
+        "skill_ci_high": 0.017652749140285792,
+        "mean_loss_reduction": 0.0005584130967867729,
+        "loss_reduction_ci_low": -0.003289521376546079,
+        "loss_reduction_ci_high": 0.0038820199454398935,
+        "weekly_blocks": 14,
+        "matched_score_count": 476613
+      },
+      {
+        "score_type": "CRPS",
+        "group_type": "task_horizon",
+        "group": "depth_5m",
+        "model": "Neural-Fast",
+        "baseline": "EWMA",
+        "skill": 0.015844763331443246,
+        "skill_ci_low": 0.004125835294190214,
+        "skill_ci_high": 0.025583663903927682,
+        "mean_loss_reduction": 0.0012881589910319162,
+        "loss_reduction_ci_low": 0.00031001441231080643,
+        "loss_reduction_ci_high": 0.002145791916852596,
+        "weekly_blocks": 14,
+        "matched_score_count": 317742
+      },
+      {
+        "score_type": "CRPS",
+        "group_type": "task_horizon",
+        "group": "depth_15m",
+        "model": "Neural-Fast",
+        "baseline": "EWMA",
+        "skill": 0.017654946570331065,
+        "skill_ci_low": 0.0018019490710097068,
+        "skill_ci_high": 0.02975637758640951,
+        "mean_loss_reduction": 0.0021337291260490917,
+        "loss_reduction_ci_low": 0.00020020584272577887,
+        "loss_reduction_ci_high": 0.003830799211200246,
+        "weekly_blocks": 14,
+        "matched_score_count": 317742
+      },
+      {
+        "score_type": "CRPS",
+        "group_type": "task_horizon",
+        "group": "depth_30m",
+        "model": "Neural-Fast",
+        "baseline": "EWMA",
+        "skill": 0.01632555878536035,
+        "skill_ci_low": -0.002372148261155027,
+        "skill_ci_high": 0.03064893099733949,
+        "mean_loss_reduction": 0.002423045032592887,
+        "loss_reduction_ci_low": -0.0003085702377433198,
+        "loss_reduction_ci_high": 0.004786080349953312,
+        "weekly_blocks": 14,
+        "matched_score_count": 317742
+      },
+      {
+        "score_type": "CRPS",
+        "group_type": "task_horizon",
+        "group": "depth_60m",
+        "model": "Neural-Fast",
+        "baseline": "EWMA",
+        "skill": 0.011866129746308185,
+        "skill_ci_low": -0.010254791685412268,
+        "skill_ci_high": 0.028297179771302063,
+        "mean_loss_reduction": 0.0021104789011437424,
+        "loss_reduction_ci_low": -0.0017149576325598739,
+        "loss_reduction_ci_high": 0.0054029503552812325,
+        "weekly_blocks": 14,
+        "matched_score_count": 317742
+      },
+      {
+        "score_type": "CRPS",
+        "group_type": "task_horizon",
+        "group": "price_5m",
+        "model": "Neural-Fast",
+        "baseline": "EWMA",
+        "skill": 0.003586049512560585,
+        "skill_ci_low": -0.007852959692289474,
+        "skill_ci_high": 0.01118829767445076,
+        "mean_loss_reduction": 0.0005193569290694926,
+        "loss_reduction_ci_low": -0.0010196161140910666,
+        "loss_reduction_ci_high": 0.001752844130342069,
+        "weekly_blocks": 14,
+        "matched_score_count": 158871
+      },
+      {
+        "score_type": "CRPS",
+        "group_type": "task_horizon",
+        "group": "price_15m",
+        "model": "Neural-Fast",
+        "baseline": "EWMA",
+        "skill": -0.0017062209398570616,
+        "skill_ci_low": -0.017153706348233388,
+        "skill_ci_high": 0.007939607556828423,
+        "mean_loss_reduction": -0.00031720477577187504,
+        "loss_reduction_ci_low": -0.002836604736715062,
+        "loss_reduction_ci_high": 0.0016676595601373774,
+        "weekly_blocks": 14,
+        "matched_score_count": 158871
+      },
+      {
+        "score_type": "CRPS",
+        "group_type": "task_horizon",
+        "group": "price_30m",
+        "model": "Neural-Fast",
+        "baseline": "EWMA",
+        "skill": -0.006188844230458068,
+        "skill_ci_low": -0.025507725515478606,
+        "skill_ci_high": 0.00604948130035679,
+        "mean_loss_reduction": -0.0013205519985236324,
+        "loss_reduction_ci_low": -0.0048304386516141535,
+        "loss_reduction_ci_high": 0.0014721688870267655,
+        "weekly_blocks": 14,
+        "matched_score_count": 158871
+      },
+      {
+        "score_type": "CRPS",
+        "group_type": "task_horizon",
+        "group": "price_60m",
+        "model": "Neural-Fast",
+        "baseline": "EWMA",
+        "skill": -0.010344990680315691,
+        "skill_ci_low": -0.033220254593667724,
+        "skill_ci_high": 0.0052527088963507575,
+        "mean_loss_reduction": -0.0025457185119271775,
+        "loss_reduction_ci_low": -0.0072025479366161545,
+        "loss_reduction_ci_high": 0.001507895159512178,
+        "weekly_blocks": 14,
+        "matched_score_count": 158871
+      },
+      {
+        "score_type": "Energy",
+        "group_type": "overall",
+        "group": "all",
+        "model": "Neural-Fast",
+        "baseline": "EWMA",
+        "skill": 0.004378737153257872,
+        "skill_ci_low": -0.01064103698592946,
+        "skill_ci_high": 0.01520017418472193,
+        "mean_loss_reduction": 0.0037696829378501386,
+        "loss_reduction_ci_low": -0.008327749910113463,
+        "loss_reduction_ci_high": 0.013956812633327036,
+        "weekly_blocks": 14,
+        "matched_score_count": 158871
+      },
+      {
+        "score_type": "Energy",
+        "group_type": "pool",
+        "group": "USDC_USDT_100",
+        "model": "Neural-Fast",
+        "baseline": "EWMA",
+        "skill": 0.00340498941435996,
+        "skill_ci_low": -0.008402299825531784,
+        "skill_ci_high": 0.014399629450551335,
+        "mean_loss_reduction": 0.0028351992676423107,
+        "loss_reduction_ci_low": -0.0068757020102465675,
+        "loss_reduction_ci_high": 0.012337875841734543,
+        "weekly_blocks": 14,
+        "matched_score_count": 26485
+      },
+      {
+        "score_type": "Energy",
+        "group_type": "pool",
+        "group": "USDC_USDT_500",
+        "model": "Neural-Fast",
+        "baseline": "EWMA",
+        "skill": -0.006113635174766818,
+        "skill_ci_low": -0.024915239976864227,
+        "skill_ci_high": 0.008481910760133547,
+        "mean_loss_reduction": -0.0029900381800153494,
+        "loss_reduction_ci_low": -0.010500225536491778,
+        "loss_reduction_ci_high": 0.004832636256401135,
+        "weekly_blocks": 14,
+        "matched_score_count": 26484
+      },
+      {
+        "score_type": "Energy",
+        "group_type": "pool",
+        "group": "USDC_WETH_3000",
+        "model": "Neural-Fast",
+        "baseline": "EWMA",
+        "skill": 0.010134979858158921,
+        "skill_ci_low": -0.026345501369082685,
+        "skill_ci_high": 0.027956265282473358,
+        "mean_loss_reduction": 0.009711499499363327,
+        "loss_reduction_ci_low": -0.017326645568193768,
+        "loss_reduction_ci_high": 0.03158377939934899,
+        "weekly_blocks": 14,
+        "matched_score_count": 26465
+      },
+      {
+        "score_type": "Energy",
+        "group_type": "pool",
+        "group": "USDC_WETH_500",
+        "model": "Neural-Fast",
+        "baseline": "EWMA",
+        "skill": -0.009256790174524188,
+        "skill_ci_low": -0.03078914885642071,
+        "skill_ci_high": 0.007927195791687654,
+        "mean_loss_reduction": -0.008273743261591204,
+        "loss_reduction_ci_low": -0.025968720461299537,
+        "loss_reduction_ci_high": 0.007267271358314603,
+        "weekly_blocks": 14,
+        "matched_score_count": 26485
+      },
+      {
+        "score_type": "Energy",
+        "group_type": "pool",
+        "group": "WBTC_WETH_3000",
+        "model": "Neural-Fast",
+        "baseline": "EWMA",
+        "skill": -0.0019511117856778615,
+        "skill_ci_low": -0.03500826388255117,
+        "skill_ci_high": 0.021783040356009174,
+        "mean_loss_reduction": -0.00097875676282064,
+        "loss_reduction_ci_low": -0.013202141826386425,
+        "loss_reduction_ci_high": 0.014052992716255163,
+        "weekly_blocks": 14,
+        "matched_score_count": 26468
+      },
+      {
+        "score_type": "Energy",
+        "group_type": "pool",
+        "group": "WBTC_WETH_500",
+        "model": "Neural-Fast",
+        "baseline": "EWMA",
+        "skill": 0.014978118598242385,
+        "skill_ci_low": -0.0016155997107010988,
+        "skill_ci_high": 0.029433652537309857,
+        "mean_loss_reduction": 0.022315821122418988,
+        "loss_reduction_ci_low": -0.002236871414169818,
+        "loss_reduction_ci_high": 0.044472288534069454,
+        "weekly_blocks": 14,
+        "matched_score_count": 26484
+      }
+    ],
+    "execution_coverage": [
+      {
+        "pair": "USDC_WETH",
+        "expected_origins": 368,
+        "matched_origins": 368,
+        "excluded_origins": 0,
+        "matched_parent_orders": 2208
+      },
+      {
+        "pair": "USDC_USDT",
+        "expected_origins": 368,
+        "matched_origins": 368,
+        "excluded_origins": 0,
+        "matched_parent_orders": 2208
+      },
+      {
+        "pair": "WBTC_WETH",
+        "expected_origins": 368,
+        "matched_origins": 368,
+        "excluded_origins": 0,
+        "matched_parent_orders": 2208
+      }
+    ],
+    "matched_parent_orders": 6624,
+    "aggregation_note": "Descriptive task summaries use equal pool-target weights; pooled paired bootstrap skill uses matched observation-weighted loss sums.",
+    "bootstrap_note": "Calendar-week blocks are synchronized across pools. Confidence intervals are pointwise, not multiplicity-adjusted."
+  },
+  "finished_at": "2026-12-04T10:30:11.169819+00:00",
+  "runtime_seconds": 163.90203261100032
+}

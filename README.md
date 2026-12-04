@@ -1,186 +1,143 @@
 # DEX Trading & Liquidity Intelligence
 
-*AI for Market Microstructure, Liquidity Dynamics & Quantitative Trading*
-
-## Research update — December 3, 2026
-
-**Phase I — Market State & Execution Engine: core development completed; empirical validation reviewed with documented limitations.**
-
-This project studies the market microstructure of six Ethereum Uniswap V3 pools over a full year (October 1, 2025–October 1, 2026, end exclusive, UTC). Phase I reconstructs historical market states and translates AMM mechanics into executable liquidity and transaction-cost measures. Predictive modeling and strategy optimization are reserved for subsequent phases.
-
-| Research scope | Result |
-|---|---:|
-| Indexed Swap, Mint and Burn events | 3,738,906 |
-| Trusted historical checkpoints | 324 |
-| Weekly state reconciliations | 318/318 |
-| Hourly market states | 52,560 |
-| Sparse liquidity interval records | 29,476,713 |
-| Integer market-depth quotes | 840,960 |
-| Historical swap validation sample | 23,560 |
-| Blind exact matches | 23,207 (98.50%) |
-| Population-weighted random-sample blind match estimate | 97.75% |
-| Additional conditional matches | 353 (1.50%) |
-| Unresolved sample cases | 0 |
-
-**Research findings**
-
-- Event-ordered decomposition separates price-crossing effects from LP liquidity changes. LP events account for most gross active-liquidity variation in each of the six pools.
-- Of 10,045 detected high-active-liquidity episodes, 9,731 have zero elapsed timestamp duration. This illustrates the limitations of hourly sampling; same-block Mint/Burn signatures are not proof of JIT strategies.
-- The lower-fee USDC/WETH pool has deeper +50 bps buy-side liquidity in 64.53% of paired hourly observations, leaving substantial scope for execution venue comparison.
-- USDC/USDT 0.01% liquidity is highly concentrated: the median hourly ratio of +10 bps depth to +100 bps depth is 87.95%.
-- A deterministic multi-tick simulator supports exact-input and exact-output orders, price limits, partial fills and fee/impact cost decomposition.
-
-[Phase I research report](reports/phase1/README.md) · [Research notebook](notebooks/01_Market_State_Engine.ipynb) · [Empirical validation](reports/phase1/14_empirical_execution_validation.txt)
-
-![Full-year Uniswap V3 liquidity surfaces](reports/figures/phase1/05_full_year_liquidity_surfaces_3d.png)
-
-![Historical market depth profiles](reports/figures/phase1/12_annual_depth_profiles.png)
-
-![Execution cost curves](reports/figures/phase1/14_execution_cost_curves.png)
-
-The empirical validation pipeline passed; its strict blind-match status remains `REVIEW_REQUIRED`. Conditional matches use the observed terminal price, so cumulative 100% arithmetic consistency must not be interpreted as 100% independent replay accuracy. The original transaction mode and price limit are unavailable in the indexed data. No trading profitability, live execution reliability or forecasting performance is claimed.
-
-The original Q3 research and dashboard are retained below.
-
----
-
-*Trading, liquidity, and fee-tier competition in Uniswap V3*
-
 Hi, welcome! 👋
 
-I use on-chain data from Uniswap V3 to study trading activity in two USDC/WETH pools on Ethereum. I compare the 0.05% and 0.30% fee tiers, examine execution costs and liquidity, and track how their trading activity changed from July to September 2026. I also built an interactive dashboard to explore the results.
+I study the market microstructure of concentrated-liquidity decentralized exchanges, from the reconstruction of historical market states to probabilistic liquidity forecasting and intelligent order execution. The project covers six Uniswap V3 pools on Ethereum over one year.
 
-The main question is simple: **How do trading activity, liquidity, and execution costs differ between the two pools?**
+The study explores three questions:
 
-**[Read the full report](reports/q3_research_report.md)** · **[Explore the dashboard code](dashboard/app.py)**
+1. **Market Microstructure:** How is executable liquidity distributed across prices, fee tiers and time scales?
+2. **Liquidity Dynamics & AI:** Can statistical and neural models learn the conditional distribution of future market states?
+3. **Intelligent Execution:** How can predictive information reduce trading costs and execution risk, and when is that information economically valuable?
+
+**[Read the full research report](reports/DEX_Trading_and_Liquidity_Intelligence.pdf)** · [LaTeX source and figures](reports/DEX_Trading_and_Liquidity_Intelligence_LaTeX.zip)
 
 ## At a glance
 
-| | Scope |
+| | Research scope |
 |---|---|
-| **Market** | Uniswap V3 USDC/WETH, Ethereum Mainnet, 0.05% and 0.30% fee tiers |
-| **Sample** | July 1 to September 30, 2026 (92 days) |
-| **Trading data** | 581,454 Swap events and $7.47B in combined trading volume |
-| **Data validation** | 184 daily pool partitions, no duplicate event IDs, daily volume reconciliation |
-| **Execution analysis** | 374,935 swaps worth at least $100; observed costs and price impact |
-| **Liquidity and fees** | Pool TVL, active liquidity, LP Mint/Burn activity, and estimated gross fees |
-| **Additional analysis** | Transaction origin activity, volatility regimes, and daily regressions |
-| **Dashboard** | Streamlit and Plotly, with date and fee-tier filters |
+| **Market** | Six Ethereum Uniswap V3 pools: USDC/WETH, USDC/USDT and WBTC/WETH, two fee tiers per pair |
+| **Period** | October 2025 to September 2026 (UTC) |
+| **On-chain data** | 3.74 million Swap, Mint and Burn events; 324 historical checkpoints |
+| **Market reconstruction** | 29.48 million sparse liquidity intervals; 3.15 million minute states; 50.46 million market-depth quotes |
+| **AI models** | Patch-based Transformer, multi-scale cross-attention, Quantile-LightGBM, EWMA and historical distributions |
+| **Final prediction evaluation** | 158,871 forecast origins; four horizons (5, 15, 30 and 60 minutes) |
+| **Final execution evaluation** | 6,624 hypothetical parent orders, 11 strategies, 72,864 strategy-order records |
+| **Risk analysis** | CVaR optimization, counterfactual information value, decision stability and 139,104 capacity-sweep records |
 
 ## Key findings
 
-- **Trading activity:** The 0.30% pool's share of the two pools' trading volume increased from **2.73% in July to 9.70% in September**. Its average Swap size also increased.
-- **Execution costs:** The 0.30% pool's median fee-adjusted penalty for $10K–$100K WETH purchases fell from **3.12 bps to 1.55 bps** between July and September. Its total observed execution cost remained higher than the 0.05% pool's.
-- **Liquidity:** The 0.30% pool experienced large changes in active liquidity during August. Its median active liquidity index increased from **43.24 to 194.03** when comparing August 10–16 with August 24–30.
-- **Fee generation:** The 0.30% pool's share of estimated gross fees rose from **14.4% to 39.2%** across the quarter.
-- **Volatility:** The 0.30% pool had a higher volume share on more volatile days. The relationship was positive in the daily regressions, although the main specifications did not reach the 5% significance level.
+- **Intelligent execution reduces simulated trading costs.** Neural-SAA lowers average execution cost by **28.93%** versus immediate greedy execution with retries and **62.94%** versus one-shot smart order routing. Full-order completion rises from 92.09% to 98.14% against the latter.
+- **Machine learning captures short-horizon liquidity dynamics.** Quantile-LightGBM improves average liquidity CRPS by **3.79%** versus the historical distribution, reaching **12.97%** in the USDC/WETH 0.05% pool. Neural-Fast achieves the strongest average joint Energy Score among five joint models.
+- **Probabilistic execution improves risk control.** Neural-SAA reduces CVaR90 by **8.26%** versus a current-state persistence schedule. EWMA-SAA achieves the best aggregate risk-adjusted objective, with Neural-SAA close behind.
+- **Not all predictive information is economically valuable.** In the counterfactual execution analysis, perfect future price information offers **4.077 bps** of mean hindsight cost improvement, compared with **0.027 bps** for future liquidity alone — a roughly **151-fold** difference.
+- **Decision stability explains the gap between prediction and execution.** Future liquidity changes the hindsight-optimal action for 24.46% of orders, but only 2.43% gain more than 0.1 bps. Capacity stress experiments identify conditions in which additional liquidity information can matter more.
 
-## 1. Trading activity and market structure
+## 1. Reconstructing decentralized market microstructure
 
-I collected Swap events from both pools and aggregated the data into daily and monthly summaries. The 0.05% pool remained much larger throughout the quarter, but the 0.30% pool gained trading volume share.
+I reconstruct the piecewise tick-liquidity function and historical pool prices from ordered blockchain events. The market-state engine supports multi-tick execution, exact-input and exact-output quotes, price limits, fee calculation and partial fills.
 
-| Month | 0.05% volume | 0.30% volume | 0.30% volume share |
+![Full-year reconstructed Uniswap V3 liquidity surfaces](reports/figures/phase1/05_full_year_liquidity_surfaces_3d.png)
+
+The resulting liquidity surfaces reveal substantial heterogeneity across markets. The USDC/USDT 0.01% pool concentrates a median **87.95%** of its buy-side depth within 10 bps relative to depth within 100 bps, compared with approximately 10% for the volatile-asset pools.
+
+The lower-fee venue has greater buy-side depth at a 50 bps impact limit in 64.53%, 100% and 75.76% of paired hourly observations for USDC/WETH, USDC/USDT and WBTC/WETH, respectively. This motivates execution that considers both fee and executable depth.
+
+![Annual market depth profiles](reports/figures/phase1/12_annual_depth_profiles.png)
+
+The integer AMM simulator independently reproduces 23,207 of 23,560 sampled swaps exactly (98.50%); the remaining 353 match when supplied with the observed terminal price. All 318 weekly state reconciliations pass.
+
+## 2. Learning liquidity dynamics with probabilistic AI
+
+Liquidity evolves through price movements across existing ticks and through changes in the liquidity distribution caused by LPs. Event-level decomposition shows that LP activity accounts for the majority of gross active-liquidity variation in every studied pool. Of 10,045 high-active-liquidity episodes, 9,731 have zero elapsed block-timestamp duration, exposing the limitations of fixed-interval sampling.
+
+I construct minute-level and hourly market features and develop attention-based conditional-scale models. Neural-Fast encodes the recent minute sequence; Neural-Cross adds a slow hourly branch and multi-head cross-attention. Both estimate conditional scales for price and two-sided depth across four horizons. Historical standardized innovation vectors generate coherent empirical scenarios, preserving cross-target, cross-horizon and cross-pool dependence through matched timestamps.
+
+![Final-test liquidity forecast performance](reports/figures/phase2/forecast_skill.svg)
+
+| Model | Liquidity CRPS skill | Price CRPS skill | Joint Energy Score skill |
 |---|---:|---:|---:|
-| July | $2.60B | $73.0M | 2.73% |
-| August | $2.42B | $131.6M | 5.15% |
-| September | $2.03B | $217.7M | 9.70% |
+| Historical | 0.00% | 0.00% | 0.00% |
+| Recent-Historical | 1.02% | 0.84% | 1.63% |
+| EWMA | 1.68% | 3.64% | 3.60% |
+| Neural-Cross | 0.88% | 2.46% | 1.48% |
+| Neural-Fast | 2.76% | 3.34% | **3.78%** |
+| Quantile-LightGBM | **3.79%** | **4.59%** | — |
 
-![Daily trading volume](reports/figures/08_q3_daily_trading_volume.png)
+All skills are final-test improvements relative to Historical, averaged with equal pool-target weights. LightGBM produces marginal quantiles rather than joint scenarios. Neural-Fast's pooled liquidity improvement over EWMA is 1.51%; its incremental advantage is most evident at short horizons, but is not robust across all pools and horizons.
 
-The 0.30% pool's share of Swap events decreased from 9.15% to 7.67% over the same period. Its average Swap size rose from about $4,943 to $11,510. This points to larger trades as an important part of its volume growth.
+## 3. Intelligent order execution
 
-![Trade size distribution](reports/figures/09_q3_trade_size_distribution.png)
+I develop a scenario-based execution engine that allocates a parent order across three execution times and two fee-tier pools. It combines Smart Order Routing, order splitting, modeled transaction costs, fill constraints and Sample Average Approximation (SAA).
 
-## 2. Execution costs and price impact
+The risk-sensitive policy minimizes 0.75 times expected total cost plus 0.25 times CVaR90 over 64 joint market scenarios. The final evaluation compares 11 strategies using the same 6,624 orders and a common 17-action execution space for the schedule policies.
 
-I estimate execution costs using each Swap's execution price and a price reference from the previous recorded Swap. I examine 374,935 events with trade sizes of at least $100.
+![Final out-of-sample execution costs](reports/figures/phase2/final_execution_cost.png)
 
-For WETH purchases between $10K and $100K, the median observed execution costs were **6.03 bps** in the 0.05% pool and **32.18 bps** in the 0.30% pool over Q3. Most of this difference comes from the nominal fee rates of 5 bps and 30 bps.
+| Strategy | Mean cost (bps) | CVaR90 (bps) | Full completion |
+|---|---:|---:|---:|
+| Immediate SOR | 36.308 | 237.042 | 92.09% |
+| Immediate greedy retry | 18.933 | 79.783 | 98.19% |
+| Historical-SAA | 13.976 | 69.103 | 98.14% |
+| EWMA-SAA | 13.445 | 69.448 | 98.14% |
+| Neural-SAA | 13.455 | 69.463 | 98.14% |
+| Persistence-Schedule | 12.804 | 75.720 | 98.14% |
+| Neural risk-neutral | **12.767** | 76.466 | 98.14% |
 
-![Observed execution costs](reports/figures/10_q3_observed_execution_cost.png)
+The neural risk-neutral policy achieves the lowest mean cost among executable simulated policies; EWMA-SAA achieves the lowest combined risk objective. Relative to greedy retry, Neural-SAA saves 5.478 bps on average, largely through lower trading cost. Relative to persistence, it accepts a 0.652 bps increase in mean cost in exchange for a 6.257 bps reduction in tail cost.
 
-After removing nominal fees, the 0.30% pool showed lower median execution penalties in September than in July for these trades. The two pools handled different trades at different times, so this is an observational comparison. Gas costs, routing, and MEV are not included.
+![Mean execution cost and tail risk](reports/figures/phase2/cost_risk_tradeoff.png)
 
-I also built a small historical quote simulation during the initial three-day pilot. It compares hypothetical orders across both pools at the same block. The simulation covers only orders that remain within one tick-spacing interval. [See the pilot analysis](reports/execution_intelligence_pilot.md).
+The practical result is an execution framework that can be configured for different trading mandates, rather than a single model optimized only for prediction accuracy.
 
-## 3. Liquidity and LP activity
+## 4. The economic information bottleneck
 
-I compare daily total value locked (TVL) with active liquidity. In Uniswap V3, active liquidity changes as prices move across liquidity ranges. Its raw value is not measured in USD, so I use an index based on each pool's July median.
+Which information is actually worth predicting? I isolate future price and future liquidity changes using counterfactual market paths, then compare the arrival-state optimal action with the best action selected using hindsight.
 
-The 0.30% pool showed a sharp change in August. Between August 10–16 and August 24–30, its median active liquidity index rose from **43.24 to 194.03**. Median TVL increased from **$254.90M to $304.93M**.
+![Price and liquidity information headroom](reports/figures/phase2/information_value.png)
 
-![Active liquidity and LP activity](reports/figures/14_q3_active_liquidity_lp_activity.png)
+| Market | Price-only headroom (bps) | Liquidity-only headroom (bps) |
+|---|---:|---:|
+| USDC/WETH | 9.402 | 0.014 |
+| WBTC/WETH | 2.808 | 0.046 |
+| USDC/USDT | 0.021 | 0.021 |
+| All pairs | **4.077** | **0.027** |
 
-I also examined Mint and Burn activity, price ticks, and hourly pool states. The results are consistent with concentrated liquidity moving in and out of the active price range. They do not establish how much of the change came from price movements versus LP decisions.
+In the volatile-asset pairs, future price information has much greater potential execution value than future liquidity. In the stablecoin pair, the two are comparable. Adapting to the current liquidity state also provides 1.307 bps of mean improvement over a static policy in the liquidity-only experiment, compared with 0.027 bps of remaining hindsight headroom. The aggregate current-state gain is largely driven by USDC/USDT.
 
-[See the hourly liquidity diagnostics](reports/figures/16_hourly_liquidity_validation.png).
+I develop a decision-stability framework that decomposes hindsight improvement into a current decision margin and the relative cost shock produced by future market changes. This explains why a statistically predictable variable may have little impact on economic decisions.
 
-## 4. Trading fees and capital efficiency
+![Economically meaningful decision transitions](reports/figures/phase2/decision_transitions.png)
 
-I estimate gross trading fees by multiplying Swap volume by each pool's nominal fee rate. Over the full quarter, the 0.05% pool generated an estimated **$3.52M**, compared with **$1.27M** in the 0.30% pool.
+Only **2.43%** of orders benefit by more than 0.1 bps from perfect future liquidity information in the primary action grid. Expanding the candidate set from 17 to 47 actions yields a similar result.
 
-The 0.30% pool's share of combined estimated gross fees increased from 14.4% in July to 39.2% in September. Its fee generation relative to TVL also improved.
+## 5. Capacity, liquidity and execution risk
 
-![Gross fee estimates](reports/figures/13_q3_fee_economics.png)
+I investigate whether information becomes more valuable near the market's capacity boundary. The stress experiment varies order quantity relative to initial executable depth, execution opportunities, maximum price impact and the penalty for noncompletion.
 
-These values are gross fee estimates. They are not realized LP profits or protocol revenue.
+![Capacity scaling and information value](reports/figures/phase2/capacity_scaling.png)
 
-## 5. Product activity and volatility
+Under a representative tight-capacity configuration, liquidity hindsight headroom reaches 0.903 bps at 80% utilization with a 1,200 bps noncompletion penalty. At sufficiently high utilization, even the hindsight policy struggles to complete the order. The effects vary by configuration: information is useful when it can change a feasible economic decision, not when capacity itself prevents execution.
 
-I use transaction origin addresses to study participation and volume concentration. The 0.30% pool had **1,519 distinct origins in July and 3,253 in September**. In September, the top 1% of its origin addresses accounted for **86.24%** of attributed volume.
+## Code and research outputs
 
-![Origin activity and volume concentration](reports/figures/17_q3_product_business_analytics.png)
-
-I also calculate daily realized volatility from hourly prices and divide the quarter into three volatility groups. The 0.30% pool's median daily volume share was **2.42% on low-volatility days** and **7.60% on high-volatility days**.
-
-![Volatility regimes](reports/figures/18_q3_volatility_regimes.png)
-
-Daily regressions show a positive association between volatility and the 0.30% pool's volume share. In the main models, the p-values range from **0.061 to 0.073**. The results do not establish a causal effect.
-
-[See the regression results](reports/figures/19_q3_regression_robustness.png).
-
-## Interactive dashboard
-
-I built a Streamlit dashboard with four pages: Market Overview, Execution Intelligence, Liquidity & Economics, and Product & Research. It uses the saved analytical outputs and allows filtering by date and pool fee tier. The execution page also supports trade-direction and size filters.
-
-To launch the dashboard after installing the project dependencies and preparing the local data:
-
-```bash
-python -m streamlit run dashboard/app.py
-```
-
-The dashboard reads files from `data/analytics/` and `data/processed/`. These datasets are kept locally and are not included in Git.
-
-## Workflow and tools
-
-| Stage | What I did |
+| Resource | Description |
 |---|---|
-| **Data extraction** | Retrieved Uniswap V3 Swap and pool-state data through The Graph; stored daily Parquet partitions |
-| **Data validation** | Checked event IDs, date coverage, pool assignments, and daily volume totals |
-| **Trading analysis** | Studied daily volume, trade sizes, market shares, and execution prices |
-| **Liquidity analysis** | Compared TVL, active liquidity, price ticks, and LP Mint/Burn events |
-| **Fee and product analysis** | Estimated nominal gross fees and measured origin-address activity |
-| **Statistical analysis** | Built volatility regimes and daily regressions with HAC standard errors |
-| **Presentation** | Produced research figures, a written report, and an interactive dashboard |
+| [Research report (PDF)](reports/DEX_Trading_and_Liquidity_Intelligence.pdf) | Complete methods, mathematics, figures and results |
+| [LaTeX source](reports/DEX_Trading_and_Liquidity_Intelligence_LaTeX.zip) | Editable paper, figures and report data |
+| [Data engineering](notebooks/00_Data_Engineering.ipynb) | Acquisition, checkpoints and audits |
+| [Phase I notebook](notebooks/01_Market_State_Engine.ipynb) | Tick replay, liquidity surfaces, depth and exact execution |
+| [Phase II notebook](notebooks/02_Liquidity_Dynamics_and_Optimal_Execution.ipynb) | Multi-scale dynamics, AI forecasting, scenario generation, execution and final validation |
+| [Execution cost engine](outputs/phase2/modules/execution_cost_engine.py) | Vectorized quote and depth reconstruction functions |
+| [Phase I reports](reports/phase1/) | Market reconstruction and validation |
+| [Phase II reports](reports/phase2/) | Frozen protocol, forecasts, execution and information-value results |
+| [Final experimental results](reports/phase2/105_frozen_model_validation.json) | Frozen predictive and execution metrics |
+| [Earlier Q3 research](reports/q3_research_report.md) | Original fee-tier competition, trading activity and liquidity economics study |
 
-**Tools:** Python, pandas, NumPy, Parquet, The Graph (GraphQL), Matplotlib, Plotly, Streamlit, and statsmodels.
+**Tools:** Python, NumPy, pandas, PyArrow, PyTorch, LightGBM, SciPy, Matplotlib, The Graph, GraphQL and Google Colab.
 
-## Where to find things
+The notebooks use a Google Drive project directory containing historical data, checkpoints and intermediate artifacts. The public notebooks preserve source code but omit runtime outputs and transient metadata. Large raw datasets, model checkpoints and API credentials are not bundled; the report and frozen JSON results allow readers to inspect the main findings without regenerating the entire dataset. See the [Phase II reproduction notes](reports/phase2/README.md) for details.
 
-- [`scripts/`](scripts/) — Data extraction, validation, trading analysis, liquidity analysis, and research scripts.
-- [`dashboard/app.py`](dashboard/app.py) — Interactive Streamlit dashboard.
-- [`reports/figures/`](reports/figures/) — Research figures and diagnostics.
-- [`reports/q3_research_report.md`](reports/q3_research_report.md) — Full Q3 research report with results and limitations.
-- [`reports/execution_intelligence_pilot.md`](reports/execution_intelligence_pilot.md) — Initial historical execution simulation.
+The execution results are historical simulations, including modeled gas and noncompletion penalties, rather than live trading returns. The reported savings against immediate execution reflect the combined scheduling, routing and optimization framework, not the isolated effect of deep learning. Hindsight information headroom is a finite-action diagnostic, not a tradable return. The frozen neural models were not retrained on the final test; earlier deterministic test results were visible before the final neural extension.
 
-## Data source and reproducibility
-
-I use the Uniswap V3 Subgraph on [The Graph](https://thegraph.com/) for the two Ethereum Mainnet USDC/WETH pools. The main study covers July 1 to September 30, 2026 (UTC). The extraction script saves data by pool and day, and its manifest records extraction progress.
-
-To rebuild the Q3 dataset, set `GRAPH_API_KEY` in a local `.env` file and run `scripts/12_swap_90day_extraction.py`. Scripts `13` through `22` generate the analytical tables and figures used in the report and dashboard.
-
-Large Parquet datasets and API credentials are excluded from the repository. The study uses pool-level Swap events, so it does not count unique people or reconstruct every router-level trade. Execution comparisons are observational, and the historical quote simulation is limited in scope.
-
----
-
-Thanks for stopping by! If you'd like to explore the methods and results in more detail, take a look at the [full report](reports/q3_research_report.md).
+Thanks for stopping by! If you would like to explore the research in more detail, take a look at the [full report](reports/DEX_Trading_and_Liquidity_Intelligence.pdf).

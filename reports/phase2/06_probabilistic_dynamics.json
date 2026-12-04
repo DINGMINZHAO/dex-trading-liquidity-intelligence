@@ -1,0 +1,1745 @@
+{
+  "step": "Probabilistic Liquidity Dynamics",
+  "status": "PASS",
+  "configuration": {
+    "version": "1.0.0",
+    "seed": 42,
+    "horizons": [
+      5,
+      15,
+      30,
+      60
+    ],
+    "quantiles": [
+      0.05,
+      0.1,
+      0.25,
+      0.5,
+      0.75,
+      0.9,
+      0.95
+    ],
+    "fast_length": 60,
+    "slow_length": 24,
+    "patch_size": 5,
+    "d_model": 64,
+    "heads": 4,
+    "ff_dim": 128,
+    "dropout": 0.1,
+    "batch_size": 256,
+    "epochs": 5,
+    "learning_rate": 0.0003,
+    "ewma_halflife_minutes": 360,
+    "scale_min": 0.05,
+    "scale_max": 20.0,
+    "scenario_draws": 64,
+    "bootstrap_repetitions": 500,
+    "calibration_start": "2026-03-01",
+    "training_end": "2026-04-01",
+    "validation_end": "2026-07-01",
+    "final_test_reserved": true
+  },
+  "device": "Tesla T4",
+  "started_at": "2026-12-04T06:30:35.545753+00:00",
+  "pools": {
+    "USDC_WETH_500": {
+      "status": "PASS",
+      "signature": "7741ba209c4219d4893aab257d2c0e741700e88e769e70ffb48f1506d615d91c",
+      "fit_samples": 41172,
+      "calibration_samples": 8917,
+      "full_training_samples": 50100,
+      "validation_samples": 26197,
+      "volatility_repair_audit": {
+        "negative_raw_variances": 0,
+        "fast": {
+          "realized_volatility_5m": {
+            "recovered_nonfinite_values": 9,
+            "max_absolute_difference": 5.217945076019248e-09
+          },
+          "realized_volatility_15m": {
+            "recovered_nonfinite_values": 0,
+            "max_absolute_difference": 7.4081358270028375e-09
+          },
+          "realized_volatility_60m": {
+            "recovered_nonfinite_values": 0,
+            "max_absolute_difference": 7.343708446905239e-09
+          }
+        },
+        "slow": {
+          "slow_volatility_6h": {
+            "recovered_nonfinite_values": 0
+          },
+          "slow_volatility_24h": {
+            "recovered_nonfinite_values": 0
+          },
+          "slow_volatility_168h": {
+            "recovered_nonfinite_values": 0
+          }
+        }
+      },
+      "quantile_lightgbm": {
+        "trained_models": 84,
+        "raw_quantile_crossing_fraction": 0.17832830731254215
+      },
+      "neural_models": {
+        "Neural-Fast": {
+          "parameter_count": 64460,
+          "training_history": [
+            0.2092530786401906,
+            -0.05610619351755689,
+            -0.18895749014131902,
+            -0.2751104857117143,
+            -0.3593256372347131
+          ],
+          "mean_calibration_scale": [
+            0.7821743605321895,
+            0.784618782475081,
+            0.7867204291117061,
+            0.8360401492583,
+            0.18263852053511045,
+            0.19860392991899173,
+            0.21065573099350146,
+            0.2488998550822666,
+            0.22671557345675208,
+            0.23844707725734418,
+            0.248741668372347,
+            0.2894347130690801
+          ],
+          "mean_validation_scale": [
+            0.681497110182235,
+            0.6945803843618654,
+            0.7170253626459877,
+            0.7592268669159762,
+            0.31554752882234005,
+            0.34314749269185,
+            0.37730313594730935,
+            0.44921027712250056,
+            0.3406847881283128,
+            0.39047733127380296,
+            0.42107389015567054,
+            0.49285459697750517
+          ]
+        },
+        "Neural-Cross": {
+          "parameter_count": 123212,
+          "training_history": [
+            0.11553219401151923,
+            -0.23581376995496472,
+            -0.36481518996974466,
+            -0.4791571349267488,
+            -0.5324505727318671
+          ],
+          "mean_calibration_scale": [
+            0.819610913649153,
+            0.8556364412009348,
+            0.8283898053588228,
+            0.9067146644084807,
+            0.23984880205396314,
+            0.2519542362402677,
+            0.2638166401310928,
+            0.32169704159035123,
+            0.3135148925712802,
+            0.34586239502951877,
+            0.36873570574286463,
+            0.4091514302744544
+          ],
+          "mean_validation_scale": [
+            0.8786201411557797,
+            0.887208844280545,
+            0.9275211974123523,
+            1.0044338007293985,
+            0.471773605176696,
+            0.5032658533980229,
+            0.5203248167416679,
+            0.6140199179298987,
+            0.5610263547762143,
+            0.5980643485478487,
+            0.6496759714719339,
+            0.7209032507176099
+          ]
+        }
+      },
+      "innovation_bank_sizes": {
+        "Historical": 50100,
+        "Recent-Historical": 8917,
+        "EWMA": 8917,
+        "Neural-Fast": 8917,
+        "Neural-Cross": 8917
+      },
+      "depth_summary": [
+        {
+          "model": "EWMA",
+          "crps_skill": 0.039060047400194656,
+          "crps_skill_vs_recent": 0.030613945734458373,
+          "coverage_90": 0.8461894491735695,
+          "interval_width_90_z": 0.4244681710280826,
+          "qlike": -1.3802447770634283,
+          "depth_drop_brier": 0.010248928949342156
+        },
+        {
+          "model": "Historical",
+          "crps_skill": 0.0,
+          "crps_skill_vs_recent": -0.008833633341943425,
+          "coverage_90": 0.9457714623811887,
+          "interval_width_90_z": 0.8818724132671424,
+          "qlike": 0.049964167010267735,
+          "depth_drop_brier": 0.01080362802137166
+        },
+        {
+          "model": "Neural-Cross",
+          "crps_skill": 0.010696451885738062,
+          "crps_skill_vs_recent": 0.0018866406498765226,
+          "coverage_90": 0.8721323052257892,
+          "interval_width_90_z": 0.6349369733759538,
+          "qlike": -1.5537310744597153,
+          "depth_drop_brier": 0.010386276327673872
+        },
+        {
+          "model": "Neural-Fast",
+          "crps_skill": 0.04822138866001929,
+          "crps_skill_vs_recent": 0.03971406325051842,
+          "coverage_90": 0.8799719433522922,
+          "interval_width_90_z": 0.562610056892372,
+          "qlike": -1.8324539515734042,
+          "depth_drop_brier": 0.009900747957509228
+        },
+        {
+          "model": "Quantile-LightGBM",
+          "crps_skill": 0.12643300913579497,
+          "crps_skill_vs_recent": 0.11845284524894384,
+          "coverage_90": 0.9226390426384701,
+          "interval_width_90_z": 0.8358331887036905,
+          "qlike": null,
+          "depth_drop_brier": null
+        },
+        {
+          "model": "Recent-Historical",
+          "crps_skill": 0.008678537487474283,
+          "crps_skill_vs_recent": 0.0,
+          "coverage_90": 0.8508941863572165,
+          "interval_width_90_z": 0.24382884165668378,
+          "qlike": -0.7417999749983423,
+          "depth_drop_brier": 0.010677253030527242
+        }
+      ],
+      "joint_summary": [
+        {
+          "pool": "USDC_WETH_500",
+          "model": "Historical",
+          "energy_score": 0.9831664046584737,
+          "energy_skill": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "innovation_vectors": 50100
+        },
+        {
+          "pool": "USDC_WETH_500",
+          "model": "Recent-Historical",
+          "energy_score": 0.9697467972322188,
+          "energy_skill": 0.013649375489916737,
+          "ci_low": 0.0021749614788130456,
+          "ci_high": 0.02482245336880346,
+          "innovation_vectors": 8917
+        },
+        {
+          "pool": "USDC_WETH_500",
+          "model": "EWMA",
+          "energy_score": 0.9410038440184796,
+          "energy_skill": 0.04288446029097215,
+          "ci_low": 0.026842753529739066,
+          "ci_high": 0.06180038220426032,
+          "innovation_vectors": 8917
+        },
+        {
+          "pool": "USDC_WETH_500",
+          "model": "Neural-Fast",
+          "energy_score": 0.9322840565813029,
+          "energy_skill": 0.05175354633364049,
+          "ci_low": 0.036968947977008546,
+          "ci_high": 0.06682899601840957,
+          "innovation_vectors": 8917
+        },
+        {
+          "pool": "USDC_WETH_500",
+          "model": "Neural-Cross",
+          "energy_score": 0.9730558817292255,
+          "energy_skill": 0.010283633453443741,
+          "ci_low": -0.0198396660926544,
+          "ci_high": 0.03779348081214194,
+          "innovation_vectors": 8917
+        }
+      ],
+      "expected_files": [
+        "validation_scales.parquet",
+        "validation_actual.parquet",
+        "lightgbm_quantiles.parquet",
+        "distribution_metadata.json",
+        "example_joint_scenarios.parquet",
+        "marginal_metrics.parquet",
+        "joint_metrics.parquet",
+        "bank_Historical.parquet",
+        "bank_Recent-Historical.parquet",
+        "bank_EWMA.parquet",
+        "bank_Neural-Fast.parquet",
+        "bank_Neural-Cross.parquet"
+      ],
+      "expected_models": [
+        "Neural-Fast.pt",
+        "Neural-Cross.pt",
+        "Quantile-LightGBM.joblib"
+      ],
+      "runtime_seconds": 375.5572688070001,
+      "reused_checkpoint": false
+    },
+    "USDC_WETH_3000": {
+      "status": "PASS",
+      "signature": "3670da13984baae127ee296a6f8c8dfdf4551924857a8be0bec3dc9e5d184e3b",
+      "fit_samples": 40081,
+      "calibration_samples": 8879,
+      "full_training_samples": 48970,
+      "validation_samples": 26193,
+      "volatility_repair_audit": {
+        "negative_raw_variances": 0,
+        "fast": {
+          "realized_volatility_5m": {
+            "recovered_nonfinite_values": 5536,
+            "max_absolute_difference": 7.327292772529859e-09
+          },
+          "realized_volatility_15m": {
+            "recovered_nonfinite_values": 116,
+            "max_absolute_difference": 7.202040797071874e-09
+          },
+          "realized_volatility_60m": {
+            "recovered_nonfinite_values": 7,
+            "max_absolute_difference": 1.483570932769851e-08
+          }
+        },
+        "slow": {
+          "slow_volatility_6h": {
+            "recovered_nonfinite_values": 0
+          },
+          "slow_volatility_24h": {
+            "recovered_nonfinite_values": 0
+          },
+          "slow_volatility_168h": {
+            "recovered_nonfinite_values": 0
+          }
+        }
+      },
+      "quantile_lightgbm": {
+        "trained_models": 84,
+        "raw_quantile_crossing_fraction": 0.20182236984436044
+      },
+      "neural_models": {
+        "Neural-Fast": {
+          "parameter_count": 64460,
+          "training_history": [
+            0.16904341446708443,
+            -0.1742210179572542,
+            -0.3001684220326268,
+            -0.37322650146269937,
+            -0.4499821960561715
+          ],
+          "mean_calibration_scale": [
+            0.7710427885466242,
+            0.817184736065022,
+            0.8886607498390366,
+            0.9418252863678823,
+            0.3566213657110107,
+            0.3808703222188787,
+            0.4338811871689348,
+            0.605069960514823,
+            0.3860677256861347,
+            0.4497559265247107,
+            0.5232107573877867,
+            0.6382483157629982
+          ],
+          "mean_validation_scale": [
+            0.5637084873114346,
+            0.6287054690040182,
+            0.6930197423397733,
+            0.7508805231160461,
+            0.2088623902396102,
+            0.22607667615560167,
+            0.2609627997031992,
+            0.4060768060742027,
+            0.2256541252457658,
+            0.27215111000892955,
+            0.3181001409494021,
+            0.43336825130138773
+          ]
+        },
+        "Neural-Cross": {
+          "parameter_count": 123212,
+          "training_history": [
+            0.06452828368249611,
+            -0.2998251294394351,
+            -0.4543067049737468,
+            -0.5394709773687173,
+            -0.619186189984916
+          ],
+          "mean_calibration_scale": [
+            0.6628533193980242,
+            0.7157600333372716,
+            0.7378809634918753,
+            0.7765029465270105,
+            0.271142881541105,
+            0.2980081780399002,
+            0.31917237596061265,
+            0.35265363437918773,
+            0.3161486176171205,
+            0.34137427404074805,
+            0.37879252192025276,
+            0.429243691407395
+          ],
+          "mean_validation_scale": [
+            0.5239988037006409,
+            0.5766455909494763,
+            0.6194796977149467,
+            0.6927027397857008,
+            0.22137090761125036,
+            0.24707600844511482,
+            0.26196818056225535,
+            0.3371020199200708,
+            0.2426275435048763,
+            0.2689342577935849,
+            0.28241752428811734,
+            0.35002956183603284
+          ]
+        }
+      },
+      "innovation_bank_sizes": {
+        "Historical": 48970,
+        "Recent-Historical": 8879,
+        "EWMA": 8879,
+        "Neural-Fast": 8879,
+        "Neural-Cross": 8879
+      },
+      "depth_summary": [
+        {
+          "model": "EWMA",
+          "crps_skill": 0.037348435129771526,
+          "crps_skill_vs_recent": 0.04311725017861891,
+          "coverage_90": 0.9029225365555683,
+          "interval_width_90_z": 0.5363386973545212,
+          "qlike": -1.8352329556421567,
+          "depth_drop_brier": 0.003188203407482801
+        },
+        {
+          "model": "Historical",
+          "crps_skill": 0.0,
+          "crps_skill_vs_recent": 0.006097565148310308,
+          "coverage_90": 0.9533940365746574,
+          "interval_width_90_z": 0.7293077082669501,
+          "qlike": 0.24410992852068417,
+          "depth_drop_brier": 0.0033733618720548403
+        },
+        {
+          "model": "Neural-Cross",
+          "crps_skill": -0.010000304850495828,
+          "crps_skill_vs_recent": -0.0035940321255008706,
+          "coverage_90": 0.9437970068338869,
+          "interval_width_90_z": 0.8764941468609355,
+          "qlike": -0.6452714574388837,
+          "depth_drop_brier": 0.003460110326829678
+        },
+        {
+          "model": "Neural-Fast",
+          "crps_skill": 0.04185168658595001,
+          "crps_skill_vs_recent": 0.047630309541561874,
+          "coverage_90": 0.9411913488336578,
+          "interval_width_90_z": 0.5698140173104768,
+          "qlike": -1.6467333124810188,
+          "depth_drop_brier": 0.0031918649931566476
+        },
+        {
+          "model": "Quantile-LightGBM",
+          "crps_skill": 0.08678992135441095,
+          "crps_skill_vs_recent": 0.0923653603639291,
+          "coverage_90": 0.9292511357996411,
+          "interval_width_90_z": 0.5758899520437037,
+          "qlike": null,
+          "depth_drop_brier": null
+        },
+        {
+          "model": "Recent-Historical",
+          "crps_skill": -0.006213264624279943,
+          "crps_skill_vs_recent": 0.0,
+          "coverage_90": 0.9540430649410148,
+          "interval_width_90_z": 0.7628596673303298,
+          "qlike": -0.11791660052084485,
+          "depth_drop_brier": 0.003348817296599426
+        }
+      ],
+      "joint_summary": [
+        {
+          "pool": "USDC_WETH_3000",
+          "model": "Historical",
+          "energy_score": 0.8037175713389,
+          "energy_skill": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "innovation_vectors": 48970
+        },
+        {
+          "pool": "USDC_WETH_3000",
+          "model": "Recent-Historical",
+          "energy_score": 0.8035194096363303,
+          "energy_skill": 0.0002465563895029943,
+          "ci_low": -0.004746349282570827,
+          "ci_high": 0.004152082132801029,
+          "innovation_vectors": 8879
+        },
+        {
+          "pool": "USDC_WETH_3000",
+          "model": "EWMA",
+          "energy_score": 0.7593849876929633,
+          "energy_skill": 0.05515940577494627,
+          "ci_low": 0.04051100228783017,
+          "ci_high": 0.07793404286950847,
+          "innovation_vectors": 8879
+        },
+        {
+          "pool": "USDC_WETH_3000",
+          "model": "Neural-Fast",
+          "energy_score": 0.7553662527018711,
+          "energy_skill": 0.060159588842236045,
+          "ci_low": 0.0460760702679722,
+          "ci_high": 0.08107271798778576,
+          "innovation_vectors": 8879
+        },
+        {
+          "pool": "USDC_WETH_3000",
+          "model": "Neural-Cross",
+          "energy_score": 0.7788353329411662,
+          "energy_skill": 0.03095893294491836,
+          "ci_low": -0.0038283227968917183,
+          "ci_high": 0.05446368730168384,
+          "innovation_vectors": 8879
+        }
+      ],
+      "expected_files": [
+        "validation_scales.parquet",
+        "validation_actual.parquet",
+        "lightgbm_quantiles.parquet",
+        "distribution_metadata.json",
+        "example_joint_scenarios.parquet",
+        "marginal_metrics.parquet",
+        "joint_metrics.parquet",
+        "bank_Historical.parquet",
+        "bank_Recent-Historical.parquet",
+        "bank_EWMA.parquet",
+        "bank_Neural-Fast.parquet",
+        "bank_Neural-Cross.parquet"
+      ],
+      "expected_models": [
+        "Neural-Fast.pt",
+        "Neural-Cross.pt",
+        "Quantile-LightGBM.joblib"
+      ],
+      "runtime_seconds": 347.7445686389997,
+      "reused_checkpoint": false
+    },
+    "USDC_USDT_100": {
+      "status": "PASS",
+      "signature": "1c49d237b3e1f9cecd3a3410c4710fd320b953dcb2b5ca5933d8ae2958090834",
+      "fit_samples": 41144,
+      "calibration_samples": 8916,
+      "full_training_samples": 50071,
+      "validation_samples": 26197,
+      "volatility_repair_audit": {
+        "negative_raw_variances": 0,
+        "fast": {
+          "realized_volatility_5m": {
+            "recovered_nonfinite_values": 124,
+            "max_absolute_difference": 4.1654801563595356e-07
+          },
+          "realized_volatility_15m": {
+            "recovered_nonfinite_values": 8,
+            "max_absolute_difference": 4.165479126072569e-07
+          },
+          "realized_volatility_60m": {
+            "recovered_nonfinite_values": 0,
+            "max_absolute_difference": 4.5943171045337294e-07
+          }
+        },
+        "slow": {
+          "slow_volatility_6h": {
+            "recovered_nonfinite_values": 0
+          },
+          "slow_volatility_24h": {
+            "recovered_nonfinite_values": 0
+          },
+          "slow_volatility_168h": {
+            "recovered_nonfinite_values": 0
+          }
+        }
+      },
+      "quantile_lightgbm": {
+        "trained_models": 84,
+        "raw_quantile_crossing_fraction": 0.1118289626038605
+      },
+      "neural_models": {
+        "Neural-Fast": {
+          "parameter_count": 64460,
+          "training_history": [
+            0.11148188698217606,
+            -0.05797747049452427,
+            -0.08710182664357542,
+            -0.11200926786507008,
+            -0.12870732919844863
+          ],
+          "mean_calibration_scale": [
+            0.2245275759580639,
+            0.2923531417069332,
+            0.32976643510828,
+            0.3784652389836664,
+            0.5506852632960887,
+            0.6211896744302272,
+            0.6194067637199188,
+            0.6549501323687249,
+            0.28151828409354346,
+            0.3171380082000767,
+            0.3572164362186993,
+            0.41362648897839
+          ],
+          "mean_validation_scale": [
+            0.43685019713031814,
+            0.5510850605045188,
+            0.6015145244757929,
+            0.6577133685492621,
+            0.4997103494375258,
+            0.5540753632212803,
+            0.5460602219559271,
+            0.5620501954975203,
+            0.6518611809173449,
+            0.7152387512306059,
+            0.7530089133592691,
+            0.8125027228289989
+          ]
+        },
+        "Neural-Cross": {
+          "parameter_count": 123212,
+          "training_history": [
+            0.09106223323778471,
+            -0.10766443535692782,
+            -0.1590223484054199,
+            -0.22346033926328146,
+            -0.2799065829007143
+          ],
+          "mean_calibration_scale": [
+            0.20870063375529552,
+            0.2600388342465331,
+            0.2851856090379114,
+            0.3221330665412934,
+            0.4448203629542087,
+            0.48643535126239634,
+            0.49181327489177545,
+            0.525996240015493,
+            0.26731434082733563,
+            0.2973075696238358,
+            0.32481805472971076,
+            0.3720057439401632
+          ],
+          "mean_validation_scale": [
+            0.4841090914240392,
+            0.6168076801232701,
+            0.6434758616183401,
+            0.6655870123741513,
+            0.5935658279893261,
+            0.6385766610115836,
+            0.6405087472388807,
+            0.6574813865380291,
+            0.6935210306487926,
+            0.7419513818571238,
+            0.739870554156823,
+            0.7794119907286315
+          ]
+        }
+      },
+      "innovation_bank_sizes": {
+        "Historical": 50071,
+        "Recent-Historical": 8916,
+        "EWMA": 8916,
+        "Neural-Fast": 8916,
+        "Neural-Cross": 8916
+      },
+      "depth_summary": [
+        {
+          "model": "EWMA",
+          "crps_skill": 0.04809056339111205,
+          "crps_skill_vs_recent": 0.04286228327818124,
+          "coverage_90": 0.8979797305034928,
+          "interval_width_90_z": 1.2465885744407692,
+          "qlike": 0.19007276586818342,
+          "depth_drop_brier": 0.01075166757422501
+        },
+        {
+          "model": "Historical",
+          "crps_skill": 0.0,
+          "crps_skill_vs_recent": -0.005447945971944368,
+          "coverage_90": 0.930779287704699,
+          "interval_width_90_z": 1.5434075917929844,
+          "qlike": 0.7144841216197612,
+          "depth_drop_brier": 0.011048599567751522
+        },
+        {
+          "model": "Neural-Cross",
+          "crps_skill": 0.030522075970777635,
+          "crps_skill_vs_recent": 0.02513192887451747,
+          "coverage_90": 0.9309224338664732,
+          "interval_width_90_z": 1.6430925960641063,
+          "qlike": -0.09704167179462263,
+          "depth_drop_brier": 0.010772392705578282
+        },
+        {
+          "model": "Neural-Fast",
+          "crps_skill": 0.0544296525315069,
+          "crps_skill_vs_recent": 0.04923249676393496,
+          "coverage_90": 0.9222811772340345,
+          "interval_width_90_z": 1.3522251196537134,
+          "qlike": -0.38329175962234047,
+          "depth_drop_brier": 0.010655712875882265
+        },
+        {
+          "model": "Quantile-LightGBM",
+          "crps_skill": 0.039303439555642125,
+          "crps_skill_vs_recent": 0.03401428373582732,
+          "coverage_90": 0.9400599305263961,
+          "interval_width_90_z": 1.6108298317690999,
+          "qlike": null,
+          "depth_drop_brier": null
+        },
+        {
+          "model": "Recent-Historical",
+          "crps_skill": 0.005346088473136029,
+          "crps_skill_vs_recent": 0.0,
+          "coverage_90": 0.884982059014391,
+          "interval_width_90_z": 0.9779835396830697,
+          "qlike": 1.8477019864216502,
+          "depth_drop_brier": 0.011143317857467801
+        }
+      ],
+      "joint_summary": [
+        {
+          "pool": "USDC_USDT_100",
+          "model": "Historical",
+          "energy_score": 1.089243240712898,
+          "energy_skill": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "innovation_vectors": 50071
+        },
+        {
+          "pool": "USDC_USDT_100",
+          "model": "Recent-Historical",
+          "energy_score": 1.0900676274664027,
+          "energy_skill": -0.0007568435797364881,
+          "ci_low": -0.01651649240875836,
+          "ci_high": 0.02647108707164573,
+          "innovation_vectors": 8916
+        },
+        {
+          "pool": "USDC_USDT_100",
+          "model": "EWMA",
+          "energy_score": 1.0474550866230652,
+          "energy_skill": 0.03836439146731141,
+          "ci_low": 0.01945860963292889,
+          "ci_high": 0.06496221860408988,
+          "innovation_vectors": 8916
+        },
+        {
+          "pool": "USDC_USDT_100",
+          "model": "Neural-Fast",
+          "energy_score": 1.0371311386975053,
+          "energy_skill": 0.047842483724099716,
+          "ci_low": 0.030615299122006213,
+          "ci_high": 0.07179691888992995,
+          "innovation_vectors": 8916
+        },
+        {
+          "pool": "USDC_USDT_100",
+          "model": "Neural-Cross",
+          "energy_score": 1.0652060697560606,
+          "energy_skill": 0.022067771511811496,
+          "ci_low": 0.006404275517523809,
+          "ci_high": 0.03408755201646596,
+          "innovation_vectors": 8916
+        }
+      ],
+      "expected_files": [
+        "validation_scales.parquet",
+        "validation_actual.parquet",
+        "lightgbm_quantiles.parquet",
+        "distribution_metadata.json",
+        "example_joint_scenarios.parquet",
+        "marginal_metrics.parquet",
+        "joint_metrics.parquet",
+        "bank_Historical.parquet",
+        "bank_Recent-Historical.parquet",
+        "bank_EWMA.parquet",
+        "bank_Neural-Fast.parquet",
+        "bank_Neural-Cross.parquet"
+      ],
+      "expected_models": [
+        "Neural-Fast.pt",
+        "Neural-Cross.pt",
+        "Quantile-LightGBM.joblib"
+      ],
+      "runtime_seconds": 361.4646730659997,
+      "reused_checkpoint": false
+    },
+    "USDC_USDT_500": {
+      "status": "PASS",
+      "signature": "78bc06007cd3b6315026d933ff7cc82d168f847051f85dbb4ecfb67a4b9144a2",
+      "fit_samples": 41164,
+      "calibration_samples": 8917,
+      "full_training_samples": 50092,
+      "validation_samples": 26197,
+      "volatility_repair_audit": {
+        "negative_raw_variances": 0,
+        "fast": {
+          "realized_volatility_5m": {
+            "recovered_nonfinite_values": 0,
+            "max_absolute_difference": 4.1050280952248386e-09
+          },
+          "realized_volatility_15m": {
+            "recovered_nonfinite_values": 0,
+            "max_absolute_difference": 4.103108741659867e-09
+          },
+          "realized_volatility_60m": {
+            "recovered_nonfinite_values": 41,
+            "max_absolute_difference": 7.243919297739154e-09
+          }
+        },
+        "slow": {
+          "slow_volatility_6h": {
+            "recovered_nonfinite_values": 0
+          },
+          "slow_volatility_24h": {
+            "recovered_nonfinite_values": 0
+          },
+          "slow_volatility_168h": {
+            "recovered_nonfinite_values": 0
+          }
+        }
+      },
+      "quantile_lightgbm": {
+        "trained_models": 84,
+        "raw_quantile_crossing_fraction": 0.14515975111654006
+      },
+      "neural_models": {
+        "Neural-Fast": {
+          "parameter_count": 64460,
+          "training_history": [
+            0.19286793327539473,
+            0.021368754059496224,
+            -0.027871655654471673,
+            -0.09882317820804458,
+            -0.1763292184382273
+          ],
+          "mean_calibration_scale": [
+            0.3424614954368408,
+            0.4463306424682472,
+            0.5295676146622956,
+            0.6038145055578498,
+            0.4087503529150109,
+            0.5739939384153235,
+            0.6179857659486293,
+            0.6251219070965738,
+            0.3521842120059258,
+            0.4145130802493626,
+            0.45248435679486854,
+            0.504723321755491
+          ],
+          "mean_validation_scale": [
+            0.4167459221029139,
+            0.5468423782404895,
+            0.6248091399782272,
+            0.7080867606119086,
+            0.4070777993572597,
+            0.5373436975185392,
+            0.5762306044477086,
+            0.5778982909009144,
+            0.44552890492194563,
+            0.5171984688989597,
+            0.5562756455603978,
+            0.5953166113734295
+          ]
+        },
+        "Neural-Cross": {
+          "parameter_count": 123212,
+          "training_history": [
+            0.12917260620817245,
+            -0.16522803677030767,
+            -0.37011329753673894,
+            -0.5210740539089559,
+            -0.647608138789543
+          ],
+          "mean_calibration_scale": [
+            0.8321539700754865,
+            0.9483674472258259,
+            0.9762523143378972,
+            1.0715744284014939,
+            0.7585007678268267,
+            0.9282873691388333,
+            0.9140759462249831,
+            0.9804376742808931,
+            0.8140547640644222,
+            0.9054216647530479,
+            0.9707457138221467,
+            1.0455596219120344
+          ],
+          "mean_validation_scale": [
+            0.6214855442429884,
+            0.739400369226341,
+            0.7884865922113682,
+            0.9126873767154792,
+            0.7270830422093788,
+            0.8993942677774479,
+            0.9179761075582623,
+            1.001613044672958,
+            0.6475438513491688,
+            0.7228949417196558,
+            0.7501314187340414,
+            0.8023945733619864
+          ]
+        }
+      },
+      "innovation_bank_sizes": {
+        "Historical": 50092,
+        "Recent-Historical": 8917,
+        "EWMA": 8917,
+        "Neural-Fast": 8917,
+        "Neural-Cross": 8917
+      },
+      "depth_summary": [
+        {
+          "model": "EWMA",
+          "crps_skill": 0.0017220195419758721,
+          "crps_skill_vs_recent": 0.0041889730660853025,
+          "coverage_90": 0.9016204145512845,
+          "interval_width_90_z": 0.7300446380613635,
+          "qlike": 0.8561235055442055,
+          "depth_drop_brier": 0.0013928523396234673
+        },
+        {
+          "model": "Historical",
+          "crps_skill": 0.0,
+          "crps_skill_vs_recent": 0.002472965319096604,
+          "coverage_90": 0.903624460816124,
+          "interval_width_90_z": 0.584539471649529,
+          "qlike": 0.5583257462862424,
+          "depth_drop_brier": 0.0013625948121830285
+        },
+        {
+          "model": "Neural-Cross",
+          "crps_skill": -0.006262580693697228,
+          "crps_skill_vs_recent": -0.003768265084139355,
+          "coverage_90": 0.9067784479138833,
+          "interval_width_90_z": 0.891638464795579,
+          "qlike": 0.8869091168526035,
+          "depth_drop_brier": 0.0014233777273339539
+        },
+        {
+          "model": "Neural-Fast",
+          "crps_skill": 0.005317853349074905,
+          "crps_skill_vs_recent": 0.0077733614641657955,
+          "coverage_90": 0.9128907890216437,
+          "interval_width_90_z": 0.7404463468429646,
+          "qlike": 0.4183300013732214,
+          "depth_drop_brier": 0.0013853390526634315
+        },
+        {
+          "model": "Quantile-LightGBM",
+          "crps_skill": -0.01226248716478788,
+          "crps_skill_vs_recent": -0.009745982550999135,
+          "coverage_90": 0.9374451273046532,
+          "interval_width_90_z": 1.2080032035390156,
+          "qlike": null,
+          "depth_drop_brier": null
+        },
+        {
+          "model": "Recent-Historical",
+          "crps_skill": -0.0024804897450073082,
+          "crps_skill_vs_recent": 0.0,
+          "coverage_90": 0.9067498186815284,
+          "interval_width_90_z": 0.6342719863075368,
+          "qlike": 0.4509921634402137,
+          "depth_drop_brier": 0.0013618295242023445
+        }
+      ],
+      "joint_summary": [
+        {
+          "pool": "USDC_USDT_500",
+          "model": "Historical",
+          "energy_score": 0.7272128252307629,
+          "energy_skill": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "innovation_vectors": 50092
+        },
+        {
+          "pool": "USDC_USDT_500",
+          "model": "Recent-Historical",
+          "energy_score": 0.7271325120176761,
+          "energy_skill": 0.00011043976439950587,
+          "ci_low": -0.003778245355308568,
+          "ci_high": 0.00590991056777709,
+          "innovation_vectors": 8917
+        },
+        {
+          "pool": "USDC_USDT_500",
+          "model": "EWMA",
+          "energy_score": 0.7241190659720306,
+          "energy_skill": 0.00425426938496376,
+          "ci_low": -0.0154672147204435,
+          "ci_high": 0.020657092724972518,
+          "innovation_vectors": 8917
+        },
+        {
+          "pool": "USDC_USDT_500",
+          "model": "Neural-Fast",
+          "energy_score": 0.7258035280873075,
+          "energy_skill": 0.0019379431915383938,
+          "ci_low": -0.008622364068438925,
+          "ci_high": 0.011657482156788766,
+          "innovation_vectors": 8917
+        },
+        {
+          "pool": "USDC_USDT_500",
+          "model": "Neural-Cross",
+          "energy_score": 0.7385134714241833,
+          "energy_skill": -0.015539668445526233,
+          "ci_low": -0.032337267920636556,
+          "ci_high": -0.0028915699319868584,
+          "innovation_vectors": 8917
+        }
+      ],
+      "expected_files": [
+        "validation_scales.parquet",
+        "validation_actual.parquet",
+        "lightgbm_quantiles.parquet",
+        "distribution_metadata.json",
+        "example_joint_scenarios.parquet",
+        "marginal_metrics.parquet",
+        "joint_metrics.parquet",
+        "bank_Historical.parquet",
+        "bank_Recent-Historical.parquet",
+        "bank_EWMA.parquet",
+        "bank_Neural-Fast.parquet",
+        "bank_Neural-Cross.parquet"
+      ],
+      "expected_models": [
+        "Neural-Fast.pt",
+        "Neural-Cross.pt",
+        "Quantile-LightGBM.joblib"
+      ],
+      "runtime_seconds": 274.3818331780003,
+      "reused_checkpoint": false
+    },
+    "WBTC_WETH_500": {
+      "status": "PASS",
+      "signature": "23476eaf62b6aaa7d418d2cc5a300ee5daa8b3531c5695e03ec2e9488f21a75d",
+      "fit_samples": 41130,
+      "calibration_samples": 8917,
+      "full_training_samples": 50058,
+      "validation_samples": 26197,
+      "volatility_repair_audit": {
+        "negative_raw_variances": 0,
+        "fast": {
+          "realized_volatility_5m": {
+            "recovered_nonfinite_values": 192,
+            "max_absolute_difference": 1.3654815445018897e-08
+          },
+          "realized_volatility_15m": {
+            "recovered_nonfinite_values": 1,
+            "max_absolute_difference": 1.4424146432823193e-08
+          },
+          "realized_volatility_60m": {
+            "recovered_nonfinite_values": 0,
+            "max_absolute_difference": 1.4675588744239576e-08
+          }
+        },
+        "slow": {
+          "slow_volatility_6h": {
+            "recovered_nonfinite_values": 0
+          },
+          "slow_volatility_24h": {
+            "recovered_nonfinite_values": 0
+          },
+          "slow_volatility_168h": {
+            "recovered_nonfinite_values": 0
+          }
+        }
+      },
+      "quantile_lightgbm": {
+        "trained_models": 84,
+        "raw_quantile_crossing_fraction": 0.16696250206766677
+      },
+      "neural_models": {
+        "Neural-Fast": {
+          "parameter_count": 64460,
+          "training_history": [
+            0.26777710846808456,
+            0.22125467659274708,
+            0.283828222417084,
+            0.29564179351171554,
+            0.16601430714898466
+          ],
+          "mean_calibration_scale": [
+            0.6548062805318239,
+            0.6798788840238377,
+            0.6862973093491866,
+            0.6959500199237506,
+            0.21912661949384638,
+            0.2569163368079672,
+            0.2973328369051415,
+            0.332709266440382,
+            0.24022961679285815,
+            0.28668677899934286,
+            0.324867944565772,
+            0.3587916318351837
+          ],
+          "mean_validation_scale": [
+            0.6222875690309584,
+            0.6504805807362541,
+            0.6584945834503924,
+            0.6749478908137028,
+            0.30711588588786654,
+            0.3602832677829342,
+            0.4078230575115557,
+            0.43235147225689324,
+            0.3788002456838463,
+            0.42756102850688626,
+            0.4749643681960879,
+            0.4929115165359315
+          ]
+        },
+        "Neural-Cross": {
+          "parameter_count": 123212,
+          "training_history": [
+            0.18758598565747348,
+            -0.03458437428055904,
+            -0.2164925507130543,
+            -0.25712580934163287,
+            -0.3893722750396877
+          ],
+          "mean_calibration_scale": [
+            0.6630980354665146,
+            0.7232411953684219,
+            0.7151854313869066,
+            0.762881157763726,
+            0.28198506644091104,
+            0.3403353352512,
+            0.40118265212471205,
+            0.4431259336602371,
+            0.3050303649764311,
+            0.3721938502092365,
+            0.4191679434717751,
+            0.4463878733122564
+          ],
+          "mean_validation_scale": [
+            0.6072534666790117,
+            0.6466769594411184,
+            0.6547240811392756,
+            0.7111536941487547,
+            0.4004095899072768,
+            0.496137450022311,
+            0.5792881514765167,
+            0.6515374920391129,
+            0.45899508427860547,
+            0.5551695440096924,
+            0.6434788712012648,
+            0.6576795225006895
+          ]
+        }
+      },
+      "innovation_bank_sizes": {
+        "Historical": 50058,
+        "Recent-Historical": 8917,
+        "EWMA": 8917,
+        "Neural-Fast": 8917,
+        "Neural-Cross": 8917
+      },
+      "depth_summary": [
+        {
+          "model": "EWMA",
+          "crps_skill": 0.04960771935128534,
+          "crps_skill_vs_recent": 0.04212027671184135,
+          "coverage_90": 0.8889949230827957,
+          "interval_width_90_z": 0.6236901415803582,
+          "qlike": -1.2133073602874758,
+          "depth_drop_brier": 0.004405985593271148
+        },
+        {
+          "model": "Historical",
+          "crps_skill": 0.0,
+          "crps_skill_vs_recent": -0.00786116361728878,
+          "coverage_90": 0.9431280299270909,
+          "interval_width_90_z": 1.1310964633758878,
+          "qlike": -0.008527446996047402,
+          "depth_drop_brier": 0.004536319660999098
+        },
+        {
+          "model": "Neural-Cross",
+          "crps_skill": 0.05247563943499088,
+          "crps_skill_vs_recent": 0.04502599796443339,
+          "coverage_90": 0.9172328892621292,
+          "interval_width_90_z": 0.7769428600614698,
+          "qlike": -1.4874994702765354,
+          "depth_drop_brier": 0.004485633838507092
+        },
+        {
+          "model": "Neural-Fast",
+          "crps_skill": 0.061623754090868024,
+          "crps_skill_vs_recent": 0.054248651175503204,
+          "coverage_90": 0.909522082681223,
+          "interval_width_90_z": 0.6760722507943436,
+          "qlike": -1.8181753255838555,
+          "depth_drop_brier": 0.0043965361597006185
+        },
+        {
+          "model": "Quantile-LightGBM",
+          "crps_skill": 0.10498430397696147,
+          "crps_skill_vs_recent": 0.09800169068820735,
+          "coverage_90": 0.9405275413215254,
+          "interval_width_90_z": 0.8902230188430382,
+          "qlike": null,
+          "depth_drop_brier": null
+        },
+        {
+          "model": "Recent-Historical",
+          "crps_skill": 0.007790583335363241,
+          "crps_skill_vs_recent": 0.0,
+          "coverage_90": 0.876789327022178,
+          "interval_width_90_z": 0.5548375640328047,
+          "qlike": -0.9450289072571119,
+          "depth_drop_brier": 0.004457952299408396
+        }
+      ],
+      "joint_summary": [
+        {
+          "pool": "WBTC_WETH_500",
+          "model": "Historical",
+          "energy_score": 0.9182159145709416,
+          "energy_skill": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "innovation_vectors": 50058
+        },
+        {
+          "pool": "WBTC_WETH_500",
+          "model": "Recent-Historical",
+          "energy_score": 0.8951386121589876,
+          "energy_skill": 0.025132762399067365,
+          "ci_low": 0.011906217344395054,
+          "ci_high": 0.03725394211872395,
+          "innovation_vectors": 8917
+        },
+        {
+          "pool": "WBTC_WETH_500",
+          "model": "EWMA",
+          "energy_score": 0.872614286147759,
+          "energy_skill": 0.04966329563618044,
+          "ci_low": 0.036736194713565005,
+          "ci_high": 0.06368809389751744,
+          "innovation_vectors": 8917
+        },
+        {
+          "pool": "WBTC_WETH_500",
+          "model": "Neural-Fast",
+          "energy_score": 0.8677410804516038,
+          "energy_skill": 0.05497055030125808,
+          "ci_low": 0.04299330939232009,
+          "ci_high": 0.0676105835529489,
+          "innovation_vectors": 8917
+        },
+        {
+          "pool": "WBTC_WETH_500",
+          "model": "Neural-Cross",
+          "energy_score": 0.8775687618725875,
+          "energy_skill": 0.04426753234542613,
+          "ci_low": 0.03229279531621098,
+          "ci_high": 0.0590752964863953,
+          "innovation_vectors": 8917
+        }
+      ],
+      "expected_files": [
+        "validation_scales.parquet",
+        "validation_actual.parquet",
+        "lightgbm_quantiles.parquet",
+        "distribution_metadata.json",
+        "example_joint_scenarios.parquet",
+        "marginal_metrics.parquet",
+        "joint_metrics.parquet",
+        "bank_Historical.parquet",
+        "bank_Recent-Historical.parquet",
+        "bank_EWMA.parquet",
+        "bank_Neural-Fast.parquet",
+        "bank_Neural-Cross.parquet"
+      ],
+      "expected_models": [
+        "Neural-Fast.pt",
+        "Neural-Cross.pt",
+        "Quantile-LightGBM.joblib"
+      ],
+      "runtime_seconds": 354.27569176099996,
+      "reused_checkpoint": false
+    },
+    "WBTC_WETH_3000": {
+      "status": "PASS",
+      "signature": "07b600ee3f39e519bd60512695c82a57c65c9c73602a3c072ba9b6b7c008d97a",
+      "fit_samples": 41122,
+      "calibration_samples": 8897,
+      "full_training_samples": 50030,
+      "validation_samples": 26184,
+      "volatility_repair_audit": {
+        "negative_raw_variances": 0,
+        "fast": {
+          "realized_volatility_5m": {
+            "recovered_nonfinite_values": 317,
+            "max_absolute_difference": 6.067295360567826e-09
+          },
+          "realized_volatility_15m": {
+            "recovered_nonfinite_values": 114,
+            "max_absolute_difference": 6.6361518780144735e-09
+          },
+          "realized_volatility_60m": {
+            "recovered_nonfinite_values": 45,
+            "max_absolute_difference": 7.224962739194041e-09
+          }
+        },
+        "slow": {
+          "slow_volatility_6h": {
+            "recovered_nonfinite_values": 0
+          },
+          "slow_volatility_24h": {
+            "recovered_nonfinite_values": 0
+          },
+          "slow_volatility_168h": {
+            "recovered_nonfinite_values": 0
+          }
+        }
+      },
+      "quantile_lightgbm": {
+        "trained_models": 84,
+        "raw_quantile_crossing_fraction": 0.15762806803136775
+      },
+      "neural_models": {
+        "Neural-Fast": {
+          "parameter_count": 64460,
+          "training_history": [
+            0.2008061873819901,
+            -0.04993196764864768,
+            -0.13243558036377154,
+            -0.19092004762106465,
+            -0.24948697410682244
+          ],
+          "mean_calibration_scale": [
+            0.4583156712205005,
+            0.5323857347275469,
+            0.5839050434688055,
+            0.6443110123851185,
+            0.20012356866872538,
+            0.21604971739483292,
+            0.23202697790692706,
+            0.2571976433820144,
+            0.1985152754603952,
+            0.21815053930547354,
+            0.23111456915161724,
+            0.2613263561696943
+          ],
+          "mean_validation_scale": [
+            0.6463574144085531,
+            0.7271520239629677,
+            0.7737646756020482,
+            0.9326985862801518,
+            0.4735179968710944,
+            0.5485146219491859,
+            0.561239470306612,
+            0.5813050678129608,
+            0.3962982190457613,
+            0.4163486348405899,
+            0.45070866159491496,
+            0.4731708926419317
+          ]
+        },
+        "Neural-Cross": {
+          "parameter_count": 123212,
+          "training_history": [
+            0.12014870107373946,
+            -0.12149252635305201,
+            -0.2474466693287699,
+            -0.38426031492533463,
+            -0.4533026617160423
+          ],
+          "mean_calibration_scale": [
+            0.44697056303395977,
+            0.4985591676331135,
+            0.5500155662142374,
+            0.5922194570554191,
+            0.12077099560260961,
+            0.1275709150900221,
+            0.13058630354946163,
+            0.13911092798703437,
+            0.1405253550733852,
+            0.14443115376097654,
+            0.1607619848714071,
+            0.17334377202235193
+          ],
+          "mean_validation_scale": [
+            0.463543410807634,
+            0.5168927519229658,
+            0.5990089539943841,
+            0.6444478262866896,
+            0.12475447634390387,
+            0.13609019134294958,
+            0.14638039858211055,
+            0.1579511080738504,
+            0.13740027417066564,
+            0.14206722275440187,
+            0.15728329081376266,
+            0.17169143913471385
+          ]
+        }
+      },
+      "innovation_bank_sizes": {
+        "Historical": 50030,
+        "Recent-Historical": 8897,
+        "EWMA": 8897,
+        "Neural-Fast": 8897,
+        "Neural-Cross": 8897
+      },
+      "depth_summary": [
+        {
+          "model": "EWMA",
+          "crps_skill": 0.04156593255861114,
+          "crps_skill_vs_recent": 0.007999079567245257,
+          "coverage_90": 0.9070090513290558,
+          "interval_width_90_z": 0.30176716397794845,
+          "qlike": -1.8385767537638407,
+          "depth_drop_brier": 0.0012116906229956636
+        },
+        {
+          "model": "Historical",
+          "crps_skill": 0.0,
+          "crps_skill_vs_recent": -0.035500818104374415,
+          "coverage_90": 0.9633698059883898,
+          "interval_width_90_z": 0.7018804668882492,
+          "qlike": -0.03420071040440797,
+          "depth_drop_brier": 0.0012977242571952038
+        },
+        {
+          "model": "Neural-Cross",
+          "crps_skill": 0.03985594381492272,
+          "crps_skill_vs_recent": 0.006211193718019051,
+          "coverage_90": 0.8999866330583562,
+          "interval_width_90_z": 0.18677083166549258,
+          "qlike": -1.5261229092682127,
+          "depth_drop_brier": 0.0012150767648091893
+        },
+        {
+          "model": "Neural-Fast",
+          "crps_skill": 0.029939984087314325,
+          "crps_skill_vs_recent": -0.004208736266666721,
+          "coverage_90": 0.9350748548732051,
+          "interval_width_90_z": 0.42573664332481553,
+          "qlike": -1.8254835231425008,
+          "depth_drop_brier": 0.0012079833007306675
+        },
+        {
+          "model": "Quantile-LightGBM",
+          "crps_skill": 0.0048714466372989235,
+          "crps_skill_vs_recent": -0.031132842212511558,
+          "coverage_90": 0.967833409715857,
+          "interval_width_90_z": 0.7402494558917383,
+          "qlike": null,
+          "depth_drop_brier": null
+        },
+        {
+          "model": "Recent-Historical",
+          "crps_skill": 0.03391045878426392,
+          "crps_skill_vs_recent": 0.0,
+          "coverage_90": 0.895795142071494,
+          "interval_width_90_z": 0.17042733420580394,
+          "qlike": -0.5557941765492852,
+          "depth_drop_brier": 0.0012251173355958909
+        }
+      ],
+      "joint_summary": [
+        {
+          "pool": "WBTC_WETH_3000",
+          "model": "Historical",
+          "energy_score": 0.5703186965301056,
+          "energy_skill": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "innovation_vectors": 50030
+        },
+        {
+          "pool": "WBTC_WETH_3000",
+          "model": "Recent-Historical",
+          "energy_score": 0.5397814942697644,
+          "energy_skill": 0.053544101650767506,
+          "ci_low": 0.018709022923313664,
+          "ci_high": 0.09174889764643544,
+          "innovation_vectors": 8897
+        },
+        {
+          "pool": "WBTC_WETH_3000",
+          "model": "EWMA",
+          "energy_score": 0.528995667572834,
+          "energy_skill": 0.07245603065213602,
+          "ci_low": 0.047301842138455355,
+          "ci_high": 0.10365932134338253,
+          "innovation_vectors": 8897
+        },
+        {
+          "pool": "WBTC_WETH_3000",
+          "model": "Neural-Fast",
+          "energy_score": 0.5406459036875235,
+          "energy_skill": 0.05202844133133844,
+          "ci_low": 0.0361662605718318,
+          "ci_high": 0.07367679754871326,
+          "innovation_vectors": 8897
+        },
+        {
+          "pool": "WBTC_WETH_3000",
+          "model": "Neural-Cross",
+          "energy_score": 0.5309844240292365,
+          "energy_skill": 0.06896893393147363,
+          "ci_low": 0.037610335046001635,
+          "ci_high": 0.10417259838502678,
+          "innovation_vectors": 8897
+        }
+      ],
+      "expected_files": [
+        "validation_scales.parquet",
+        "validation_actual.parquet",
+        "lightgbm_quantiles.parquet",
+        "distribution_metadata.json",
+        "example_joint_scenarios.parquet",
+        "marginal_metrics.parquet",
+        "joint_metrics.parquet",
+        "bank_Historical.parquet",
+        "bank_Recent-Historical.parquet",
+        "bank_EWMA.parquet",
+        "bank_Neural-Fast.parquet",
+        "bank_Neural-Cross.parquet"
+      ],
+      "expected_models": [
+        "Neural-Fast.pt",
+        "Neural-Cross.pt",
+        "Quantile-LightGBM.joblib"
+      ],
+      "runtime_seconds": 326.9096867450003,
+      "reused_checkpoint": false
+    }
+  },
+  "summary": {
+    "pools_completed": 6,
+    "reused_pools": 0,
+    "marginal_model_configurations": 6,
+    "joint_model_configurations": 5,
+    "marginal_evaluation_rows": 432,
+    "joint_evaluation_rows": 30,
+    "neural_models": 12,
+    "quantile_lightgbm_models": 504,
+    "depth_summary": [
+      {
+        "model": "EWMA",
+        "approx_crps": 0.11490285002490258,
+        "crps_skill": 0.03623245289549176,
+        "crps_skill_vs_recent": 0.02848363475607174,
+        "coverage_90": 0.8907860175326278,
+        "interval_width_90_z": 0.6438162310738406,
+        "qlike": -0.8701942625574187,
+        "depth_drop_brier": 0.005199888081156708
+      },
+      {
+        "model": "Historical",
+        "approx_crps": 0.1195072139898515,
+        "crps_skill": 0.0,
+        "crps_skill_vs_recent": -0.008178838428024013,
+        "coverage_90": 0.9400111805653583,
+        "interval_width_90_z": 0.9286840192067904,
+        "qlike": 0.25402596767275004,
+        "depth_drop_brier": 0.005403704698592558
+      },
+      {
+        "model": "Neural-Cross",
+        "approx_crps": 0.11703808946697802,
+        "crps_skill": 0.019547870927039374,
+        "crps_skill_vs_recent": 0.011815577332867701,
+        "coverage_90": 0.911808286026753,
+        "interval_width_90_z": 0.8349793121372562,
+        "qlike": -0.7371262443975609,
+        "depth_drop_brier": 0.005290477948455345
+      },
+      {
+        "model": "Neural-Fast",
+        "approx_crps": 0.1142417010090724,
+        "crps_skill": 0.040230719884122246,
+        "crps_skill_vs_recent": 0.03239835765483626,
+        "coverage_90": 0.9168220326660094,
+        "interval_width_90_z": 0.7211507391364477,
+        "qlike": -1.1813013118383164,
+        "depth_drop_brier": 0.0051230307232738095
+      },
+      {
+        "model": "Quantile-LightGBM",
+        "approx_crps": 0.11331826007557212,
+        "crps_skill": 0.058353272249220094,
+        "crps_skill_vs_recent": 0.05032589254556615,
+        "coverage_90": 0.9396260312177572,
+        "interval_width_90_z": 0.9768381084650476,
+        "qlike": null,
+        "depth_drop_brier": null
+      },
+      {
+        "model": "Recent-Historical",
+        "approx_crps": 0.11888891734572767,
+        "crps_skill": 0.00783865228515837,
+        "crps_skill_vs_recent": 0.0,
+        "coverage_90": 0.8948755996813037,
+        "interval_width_90_z": 0.5573681555360381,
+        "qlike": -0.010307584910620074,
+        "depth_drop_brier": 0.005369047890633517
+      }
+    ],
+    "price_summary": [
+      {
+        "model": "EWMA",
+        "approx_crps": 0.22216583041005075,
+        "crps_skill": 0.03353696257690026,
+        "crps_skill_vs_recent": 0.025871086522055494,
+        "coverage_90": 0.8944848339627657,
+        "interval_width_90_z": 1.3361271981688032,
+        "qlike": 0.15847486696689705,
+        "depth_drop_brier": null
+      },
+      {
+        "model": "Historical",
+        "approx_crps": 0.23070406560388304,
+        "crps_skill": 0.0,
+        "crps_skill_vs_recent": -0.008136256088020608,
+        "coverage_90": 0.9378075367385771,
+        "interval_width_90_z": 2.026110163417806,
+        "qlike": 0.36093464697061156,
+        "depth_drop_brier": null
+      },
+      {
+        "model": "Neural-Cross",
+        "approx_crps": 0.22446551390778716,
+        "crps_skill": 0.026832505322074512,
+        "crps_skill_vs_recent": 0.01913901490741925,
+        "coverage_90": 0.9242699736250631,
+        "interval_width_90_z": 1.713734274181639,
+        "qlike": 0.12886670050908203,
+        "depth_drop_brier": null
+      },
+      {
+        "model": "Neural-Fast",
+        "approx_crps": 0.22157694763621802,
+        "crps_skill": 0.03654317823564245,
+        "crps_skill_vs_recent": 0.028790093916248816,
+        "coverage_90": 0.926544072212007,
+        "interval_width_90_z": 1.6437226246386876,
+        "qlike": -0.014540175635314427,
+        "depth_drop_brier": null
+      },
+      {
+        "model": "Quantile-LightGBM",
+        "approx_crps": 0.21847048990268111,
+        "crps_skill": 0.053556429773644686,
+        "crps_skill_vs_recent": 0.04604891558196141,
+        "coverage_90": 0.9261720961391186,
+        "interval_width_90_z": 1.6311667632600184,
+        "qlike": null,
+        "depth_drop_brier": null
+      },
+      {
+        "model": "Recent-Historical",
+        "approx_crps": 0.22884069332459467,
+        "crps_skill": 0.007852418085648205,
+        "crps_skill_vs_recent": 0.0,
+        "coverage_90": 0.9123697434859142,
+        "interval_width_90_z": 1.626133132327869,
+        "qlike": 0.2183109137079768,
+        "depth_drop_brier": null
+      }
+    ],
+    "joint_summary": [
+      {
+        "model": "EWMA",
+        "energy_score": 0.8122621563378553,
+        "energy_skill": 0.04379697553441834
+      },
+      {
+        "model": "Historical",
+        "energy_score": 0.8486457755070136,
+        "energy_skill": 0.0
+      },
+      {
+        "model": "Neural-Cross",
+        "energy_score": 0.8273606569587434,
+        "energy_skill": 0.02683452262359119
+      },
+      {
+        "model": "Neural-Fast",
+        "energy_score": 0.809828660034519,
+        "energy_skill": 0.04478209228735186
+      },
+      {
+        "model": "Recent-Historical",
+        "energy_score": 0.8375644087968966,
+        "energy_skill": 0.015321065352319604
+      }
+    ],
+    "cross_incremental_mean_crps_gain": -0.02175128526126933,
+    "positive_depth_skill_cases": {
+      "EWMA": 45,
+      "Historical": 0,
+      "Neural-Cross": 36,
+      "Neural-Fast": 47,
+      "Quantile-LightGBM": 39,
+      "Recent-Historical": 31
+    },
+    "positive_depth_pointwise_ci_cases": {
+      "EWMA": 40,
+      "Historical": 0,
+      "Neural-Cross": 22,
+      "Neural-Fast": 41,
+      "Quantile-LightGBM": 30,
+      "Recent-Historical": 15
+    }
+  },
+  "limitations": [
+    "Final test period remains excluded.",
+    "Original Cell 04 forecast origins are preserved.",
+    "Realized volatility is recomputed from nonnegative minute variance using convolution.",
+    "Previously excluded forecast origins are not restored in this experiment.",
+    "Cell 04 feature transforms were fitted over the full training period, including March. The March innovation calibration is therefore not fully preprocessing-independent.",
+    "Neural feature normalization and target RMS are estimated from the fitting period only.",
+    "Neural scale models use five fixed training epochs.",
+    "Gaussian quasi-likelihood estimates scale; the final distributions use empirical innovations.",
+    "Empirical innovation means are not constrained to be exactly zero.",
+    "Quantile LightGBM uses the full training period. Neural scale estimation uses the earlier fitting period and March innovation calibration.",
+    "CRPS is approximated on seven quantile levels, not evaluated as exact continuous CRPS.",
+    "Quantile rearrangement removes marginal crossing but does not establish a joint distribution.",
+    "Coverage is sensitive to probability atoms created by inactive markets.",
+    "QLIKE evaluates conditional second moments of standardized changes around zero.",
+    "Energy scores use Monte Carlo approximation.",
+    "Empirical joint innovations retain historical dependence, but do not guarantee conditionally correct dependence or unseen extreme scenarios.",
+    "Scenarios are joint four-horizon vectors, not continuous-time or recursive market paths.",
+    "Cross-pool dependence is not evaluated yet.",
+    "Only the 12 core targets are modeled. Full liquidity surfaces are not generated.",
+    "Scenario figure shows relative transformed states; depth includes its epsilon offset.",
+    "Weekly bootstrap intervals are approximate and are not adjusted for multiple testing.",
+    "Checkpoint signatures use input file metadata and experiment configuration, not full byte hashes.",
+    "No executable tick-level future state or optimal execution strategy has been validated."
+  ],
+  "finished_at": "2026-12-04T07:04:42.955729+00:00",
+  "runtime_seconds": 2047.410151038
+}

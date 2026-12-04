@@ -1,0 +1,883 @@
+{
+  "step": "Multi-scale Liquidity Dynamics",
+  "version": "1.0.0",
+  "status": "PASS",
+  "started_at": "2026-12-04T05:09:59.844030+00:00",
+  "pools": {
+    "USDC_WETH_500": {
+      "status": "PASS",
+      "development_minutes": 393120,
+      "persistence": {
+        "physical_level": {
+          "observations": 393120,
+          "acf_lag_1": 0.9989863010256326,
+          "acf_lag_15": 0.9896917866153808,
+          "acf_lag_60": 0.9729296332646212,
+          "acf_lag_1440": 0.8636766359004548,
+          "first_acf_below_0_5": null,
+          "first_acf_below_1_over_e": null
+        },
+        "physical_increment": {
+          "observations": 393119,
+          "acf_lag_1": -0.027143082628822753,
+          "acf_lag_15": -0.012197093883498914,
+          "acf_lag_60": -0.00572343364018216,
+          "acf_lag_1440": -0.003916127972350898,
+          "first_acf_below_0_5": 1,
+          "first_acf_below_1_over_e": 1
+        },
+        "active_minute_level": {
+          "observations": 355835,
+          "acf_lag_1": 0.9988914821689474,
+          "acf_lag_15": 0.9888122225757383,
+          "acf_lag_60": 0.9707385844560024,
+          "acf_lag_1440": 0.8571857333775333,
+          "first_acf_below_0_5": null,
+          "first_acf_below_1_over_e": null
+        },
+        "active_minute_increment": {
+          "observations": 355834,
+          "acf_lag_1": -0.02728949348690517,
+          "acf_lag_15": -0.033430732106846835,
+          "acf_lag_60": 0.008824880571736715,
+          "acf_lag_1440": -0.004152672442848811,
+          "first_acf_below_0_5": 1,
+          "first_acf_below_1_over_e": 1
+        },
+        "empty_minute_fraction": 0.0948438135938136,
+        "unchanged_depth_fraction": 0.09899546956519527,
+        "zero_total_depth_fraction": 0.0,
+        "calibration_depth_scale": 525227.0315533986
+      },
+      "structure_function_slopes": {
+        "1_to_15_min": 0.849818221415257,
+        "15_to_60_min": 0.6963360197988172,
+        "60_to_1440_min": 0.5159339840077837,
+        "1440_to_10080_min": 0.4923272051738272
+      },
+      "spectral_power_fractions": {
+        "2_to_15_min": 0.011549949303612061,
+        "15_to_60_min": 0.02701131654519523,
+        "60_to_1440_min": 0.28835362380921564,
+        "1440_to_10080_min": 0.6730851103419773
+      },
+      "shock_analysis": {
+        "thresholds": {
+          "buy": {
+            "calibration_depth_scale": 260438.39627080393,
+            "background_low_depth": 191313.38151041046,
+            "background_high_depth": 356891.3231178417,
+            "background_regimes_distinct": true,
+            "flow_thresholds_token0": [
+              149596.73300590002,
+              274296.74636025,
+              695214.5553245164
+            ],
+            "zero_depth_fraction": 0.0
+          },
+          "sell": {
+            "calibration_depth_scale": 260573.73662766686,
+            "background_low_depth": 187238.130671473,
+            "background_high_depth": 352954.3982261211,
+            "background_regimes_distinct": true,
+            "flow_thresholds_token0": [
+              142964.51391020018,
+              266623.2621104995,
+              647752.1719831201
+            ],
+            "zero_depth_fraction": 0.0
+          }
+        },
+        "candidate_shocks": 8888,
+        "selected_regime_shocks": 1010
+      },
+      "conditional_response": {
+        "status": "INSUFFICIENT_COMMON_SUPPORT",
+        "supported_strata": 0
+      },
+      "runtime_seconds": 1.166
+    },
+    "USDC_WETH_3000": {
+      "status": "PASS",
+      "development_minutes": 393120,
+      "persistence": {
+        "physical_level": {
+          "observations": 393120,
+          "acf_lag_1": 0.9998551067103387,
+          "acf_lag_15": 0.9969881260784454,
+          "acf_lag_60": 0.9905725269962056,
+          "acf_lag_1440": 0.916703555282654,
+          "first_acf_below_0_5": null,
+          "first_acf_below_1_over_e": null
+        },
+        "physical_increment": {
+          "observations": 393119,
+          "acf_lag_1": 0.16156888527329952,
+          "acf_lag_15": -0.011193265020094042,
+          "acf_lag_60": -0.0011858172129473915,
+          "acf_lag_1440": -0.004165140787075601,
+          "first_acf_below_0_5": 1,
+          "first_acf_below_1_over_e": 1
+        },
+        "active_minute_level": {
+          "observations": 114258,
+          "acf_lag_1": 0.9995527208951024,
+          "acf_lag_15": 0.9911832570447392,
+          "acf_lag_60": 0.9760321789384919,
+          "acf_lag_1440": 0.842861149334964,
+          "first_acf_below_0_5": 8554,
+          "first_acf_below_1_over_e": null
+        },
+        "active_minute_increment": {
+          "observations": 114257,
+          "acf_lag_1": 0.1857276695168417,
+          "acf_lag_15": -0.009162525748617934,
+          "acf_lag_60": 0.008540771301873569,
+          "acf_lag_1440": -0.002027238427117798,
+          "first_acf_below_0_5": 1,
+          "first_acf_below_1_over_e": 1
+        },
+        "empty_minute_fraction": 0.7093559218559219,
+        "unchanged_depth_fraction": 0.7236027767673402,
+        "zero_total_depth_fraction": 0.0,
+        "calibration_depth_scale": 556615.0384649872
+      },
+      "structure_function_slopes": {
+        "1_to_15_min": 1.1208886595978829,
+        "15_to_60_min": 0.8209402690740673,
+        "60_to_1440_min": 0.6825538165176231,
+        "1440_to_10080_min": 0.4749691049443896
+      },
+      "spectral_power_fractions": {
+        "2_to_15_min": 0.0034418330484255353,
+        "15_to_60_min": 0.013687979899568627,
+        "60_to_1440_min": 0.2493959131518492,
+        "1440_to_10080_min": 0.7334742739001564
+      },
+      "shock_analysis": {
+        "thresholds": {
+          "buy": {
+            "calibration_depth_scale": 276259.24194119556,
+            "background_low_depth": 183309.63454155045,
+            "background_high_depth": 457666.8484179933,
+            "background_regimes_distinct": true,
+            "flow_thresholds_token0": [
+              71732.42120230023,
+              129688.4264014999,
+              338204.46385301027
+            ],
+            "zero_depth_fraction": 0.0
+          },
+          "sell": {
+            "calibration_depth_scale": 279255.2270555595,
+            "background_low_depth": 175651.91428573828,
+            "background_high_depth": 462876.7742933978,
+            "background_regimes_distinct": true,
+            "flow_thresholds_token0": [
+              117296.630562,
+              193114.34112449997,
+              430202.4174961976
+            ],
+            "zero_depth_fraction": 0.0
+          }
+        },
+        "candidate_shocks": 488,
+        "selected_regime_shocks": 176
+      },
+      "conditional_response": {
+        "status": "INSUFFICIENT_COMMON_SUPPORT",
+        "supported_strata": 0
+      },
+      "runtime_seconds": 0.974
+    },
+    "USDC_USDT_100": {
+      "status": "PASS",
+      "development_minutes": 393120,
+      "persistence": {
+        "physical_level": {
+          "observations": 393120,
+          "acf_lag_1": 0.9999569188741427,
+          "acf_lag_15": 0.9995270685404042,
+          "acf_lag_60": 0.9983674352789699,
+          "acf_lag_1440": 0.9575009064616683,
+          "first_acf_below_0_5": null,
+          "first_acf_below_1_over_e": null
+        },
+        "physical_increment": {
+          "observations": 393119,
+          "acf_lag_1": -0.04112114090216193,
+          "acf_lag_15": -0.004756522710095154,
+          "acf_lag_60": -0.0009116777455480625,
+          "acf_lag_1440": -0.003918881284132735,
+          "first_acf_below_0_5": 1,
+          "first_acf_below_1_over_e": 1
+        },
+        "active_minute_level": {
+          "observations": 203871,
+          "acf_lag_1": 0.9999200648072768,
+          "acf_lag_15": 0.9991715698021922,
+          "acf_lag_60": 0.9970749376416623,
+          "acf_lag_1440": 0.9091914047730453,
+          "first_acf_below_0_5": 7379,
+          "first_acf_below_1_over_e": 9752
+        },
+        "active_minute_increment": {
+          "observations": 203870,
+          "acf_lag_1": -0.06483357238966656,
+          "acf_lag_15": 0.0007911179013611194,
+          "acf_lag_60": 0.0009754832284890464,
+          "acf_lag_1440": -0.0030484431164510837,
+          "first_acf_below_0_5": 1,
+          "first_acf_below_1_over_e": 1
+        },
+        "empty_minute_fraction": 0.48140262515262516,
+        "unchanged_depth_fraction": 0.4822407464406452,
+        "zero_total_depth_fraction": 0.0,
+        "calibration_depth_scale": 21122829.74329882
+      },
+      "structure_function_slopes": {
+        "1_to_15_min": 0.8797463447858457,
+        "15_to_60_min": 0.8907241153615287,
+        "60_to_1440_min": 1.011958642909582,
+        "1440_to_10080_min": 1.1487634892193865
+      },
+      "spectral_power_fractions": {
+        "2_to_15_min": 0.0015953193846456847,
+        "15_to_60_min": 0.0035960268419656907,
+        "60_to_1440_min": 0.07668963947733379,
+        "1440_to_10080_min": 0.9181190142960548
+      },
+      "shock_analysis": {
+        "thresholds": {
+          "buy": {
+            "calibration_depth_scale": 11738883.542613752,
+            "background_low_depth": 8640887.609381627,
+            "background_high_depth": 14559004.050148187,
+            "background_regimes_distinct": true,
+            "flow_thresholds_token0": [
+              34884.106046600005,
+              84278.15658079999,
+              381113.55926799856
+            ],
+            "zero_depth_fraction": 0.0
+          },
+          "sell": {
+            "calibration_depth_scale": 10220947.554754727,
+            "background_low_depth": 7027194.959497631,
+            "background_high_depth": 12820564.186432969,
+            "background_regimes_distinct": true,
+            "flow_thresholds_token0": [
+              30374.7333846,
+              90673.57328834987,
+              484558.7922259585
+            ],
+            "zero_depth_fraction": 0.0
+          }
+        },
+        "candidate_shocks": 3748,
+        "selected_regime_shocks": 923
+      },
+      "conditional_response": {
+        "status": "OK",
+        "supported_strata": 6,
+        "support": [
+          {
+            "stratum": "buy_0",
+            "low": 94,
+            "high": 205,
+            "weight_raw": 94
+          },
+          {
+            "stratum": "buy_1",
+            "low": 51,
+            "high": 132,
+            "weight_raw": 51
+          },
+          {
+            "stratum": "buy_2",
+            "low": 19,
+            "high": 25,
+            "weight_raw": 19
+          },
+          {
+            "stratum": "sell_0",
+            "low": 125,
+            "high": 102,
+            "weight_raw": 102
+          },
+          {
+            "stratum": "sell_1",
+            "low": 67,
+            "high": 77,
+            "weight_raw": 67
+          },
+          {
+            "stratum": "sell_2",
+            "low": 6,
+            "high": 20,
+            "weight_raw": 6
+          }
+        ],
+        "matched_low_shocks": 362,
+        "matched_high_shocks": 561,
+        "weeks_with_events": 13,
+        "valid_bootstrap_draws": 497,
+        "response_at_selected_horizons": [
+          {
+            "pool": "USDC_USDT_100",
+            "horizon_minutes": 0,
+            "low_background_response": -0.07317167031488835,
+            "high_background_response": -0.00780266151796024,
+            "high_minus_low": 0.06536900879692811,
+            "difference_ci_low": 0.04906728915100598,
+            "difference_ci_high": 0.08047313701664405
+          },
+          {
+            "pool": "USDC_USDT_100",
+            "horizon_minutes": 5,
+            "low_background_response": -0.08352656620901999,
+            "high_background_response": -0.010167888310057934,
+            "high_minus_low": 0.07335867789896205,
+            "difference_ci_low": 0.05547127407695178,
+            "difference_ci_high": 0.08696161538695096
+          },
+          {
+            "pool": "USDC_USDT_100",
+            "horizon_minutes": 15,
+            "low_background_response": -0.0885291265710979,
+            "high_background_response": -0.012409904767681489,
+            "high_minus_low": 0.07611922180341642,
+            "difference_ci_low": 0.05506690245091659,
+            "difference_ci_high": 0.09448149636476662
+          },
+          {
+            "pool": "USDC_USDT_100",
+            "horizon_minutes": 30,
+            "low_background_response": -0.10056767144536344,
+            "high_background_response": -0.014272352035684624,
+            "high_minus_low": 0.08629531940967881,
+            "difference_ci_low": 0.05605223269498176,
+            "difference_ci_high": 0.10594011578746085
+          },
+          {
+            "pool": "USDC_USDT_100",
+            "horizon_minutes": 60,
+            "low_background_response": -0.10805676040051476,
+            "high_background_response": -0.019610846076304624,
+            "high_minus_low": 0.08844591432421015,
+            "difference_ci_low": 0.05144928210267661,
+            "difference_ci_high": 0.11426585347127904
+          }
+        ]
+      },
+      "runtime_seconds": 1.127
+    },
+    "USDC_USDT_500": {
+      "status": "PASS",
+      "development_minutes": 393120,
+      "persistence": {
+        "physical_level": {
+          "observations": 393120,
+          "acf_lag_1": 0.9998719132696225,
+          "acf_lag_15": 0.9996759308165651,
+          "acf_lag_60": 0.9990472846920369,
+          "acf_lag_1440": 0.9794771278822748,
+          "first_acf_below_0_5": null,
+          "first_acf_below_1_over_e": null
+        },
+        "physical_increment": {
+          "observations": 393119,
+          "acf_lag_1": -0.4686150868704679,
+          "acf_lag_15": -0.0007183004745500436,
+          "acf_lag_60": 6.652596171132863e-05,
+          "acf_lag_1440": -3.214457131041947e-07,
+          "first_acf_below_0_5": 1,
+          "first_acf_below_1_over_e": 1
+        },
+        "active_minute_level": {
+          "observations": 15274,
+          "acf_lag_1": 0.9964649149388364,
+          "acf_lag_15": 0.990982646427622,
+          "acf_lag_60": 0.9731041520432784,
+          "acf_lag_1440": 0.5100594915353571,
+          "first_acf_below_0_5": 1472,
+          "first_acf_below_1_over_e": 2529
+        },
+        "active_minute_increment": {
+          "observations": 15273,
+          "acf_lag_1": -0.46883130134618206,
+          "acf_lag_15": -0.0007597606168464226,
+          "acf_lag_60": 0.00024328313044962233,
+          "acf_lag_1440": -2.0003469621123346e-05,
+          "first_acf_below_0_5": 1,
+          "first_acf_below_1_over_e": 1
+        },
+        "empty_minute_fraction": 0.9611467236467236,
+        "unchanged_depth_fraction": 0.9612076750296984,
+        "zero_total_depth_fraction": 0.0,
+        "calibration_depth_scale": 614805.4063020366
+      },
+      "structure_function_slopes": {
+        "1_to_15_min": 0.22855352753228775,
+        "15_to_60_min": 0.6548159934290989,
+        "60_to_1440_min": 0.945406753284094,
+        "1440_to_10080_min": 1.0084241060909098
+      },
+      "spectral_power_fractions": {
+        "2_to_15_min": 0.008234657461322887,
+        "15_to_60_min": 0.0036481007547489895,
+        "60_to_1440_min": 0.07921359786698,
+        "1440_to_10080_min": 0.908903643916948
+      },
+      "shock_analysis": {
+        "thresholds": {
+          "buy": {
+            "calibration_depth_scale": 345496.5205095034,
+            "background_low_depth": 295485.7564290513,
+            "background_high_depth": 390890.8982998555,
+            "background_regimes_distinct": true,
+            "flow_thresholds_token0": [
+              6044.58764780001,
+              12900.757077399992,
+              41604.311058720115
+            ],
+            "zero_depth_fraction": 0.0
+          },
+          "sell": {
+            "calibration_depth_scale": 213860.0691062993,
+            "background_low_depth": 148378.35650283456,
+            "background_high_depth": 291522.49288922595,
+            "background_regimes_distinct": true,
+            "flow_thresholds_token0": [
+              2465.176659700001,
+              5728.684926349991,
+              20218.74447678008
+            ],
+            "zero_depth_fraction": 0.0
+          }
+        },
+        "candidate_shocks": 455,
+        "selected_regime_shocks": 175
+      },
+      "conditional_response": {
+        "status": "OK",
+        "supported_strata": 2,
+        "support": [
+          {
+            "stratum": "sell_0",
+            "low": 45,
+            "high": 30,
+            "weight_raw": 30
+          },
+          {
+            "stratum": "sell_1",
+            "low": 28,
+            "high": 10,
+            "weight_raw": 10
+          }
+        ],
+        "matched_low_shocks": 73,
+        "matched_high_shocks": 40,
+        "weeks_with_events": 10,
+        "valid_bootstrap_draws": 442,
+        "response_at_selected_horizons": [
+          {
+            "pool": "USDC_USDT_500",
+            "horizon_minutes": 0,
+            "low_background_response": -0.04483799890173354,
+            "high_background_response": -0.014641857233295556,
+            "high_minus_low": 0.03019614166843798,
+            "difference_ci_low": 0.022152857653479113,
+            "difference_ci_high": 0.0364837800858904
+          },
+          {
+            "pool": "USDC_USDT_500",
+            "horizon_minutes": 5,
+            "low_background_response": -0.04459713415952532,
+            "high_background_response": -0.018493802084628676,
+            "high_minus_low": 0.026103332074896644,
+            "difference_ci_low": 0.019834195884480328,
+            "difference_ci_high": 0.03737342626136705
+          },
+          {
+            "pool": "USDC_USDT_500",
+            "horizon_minutes": 15,
+            "low_background_response": -0.04446276791942286,
+            "high_background_response": -0.02421658172654261,
+            "high_minus_low": 0.020246186192880246,
+            "difference_ci_low": 0.00894664213551888,
+            "difference_ci_high": 0.03968655812102671
+          },
+          {
+            "pool": "USDC_USDT_500",
+            "horizon_minutes": 30,
+            "low_background_response": -0.05121363294123787,
+            "high_background_response": -0.024587316185828052,
+            "high_minus_low": 0.026626316755409815,
+            "difference_ci_low": 0.016891216836540157,
+            "difference_ci_high": 0.04459516863617987
+          },
+          {
+            "pool": "USDC_USDT_500",
+            "horizon_minutes": 60,
+            "low_background_response": -0.05078699163271097,
+            "high_background_response": -0.026500834810616544,
+            "high_minus_low": 0.024286156822094427,
+            "difference_ci_low": 0.015904090212656093,
+            "difference_ci_high": 0.035894184294459015
+          }
+        ]
+      },
+      "runtime_seconds": 0.917
+    },
+    "WBTC_WETH_500": {
+      "status": "PASS",
+      "development_minutes": 393120,
+      "persistence": {
+        "physical_level": {
+          "observations": 393120,
+          "acf_lag_1": 0.9997406555877023,
+          "acf_lag_15": 0.9972795802832112,
+          "acf_lag_60": 0.9925921447180466,
+          "acf_lag_1440": 0.9334051767869068,
+          "first_acf_below_0_5": null,
+          "first_acf_below_1_over_e": null
+        },
+        "physical_increment": {
+          "observations": 393119,
+          "acf_lag_1": -0.02160481710397763,
+          "acf_lag_15": 0.004167241541336896,
+          "acf_lag_60": 0.005676989073062099,
+          "acf_lag_1440": -0.0032295145191428756,
+          "first_acf_below_0_5": 1,
+          "first_acf_below_1_over_e": 1
+        },
+        "active_minute_level": {
+          "observations": 220965,
+          "acf_lag_1": 0.9995643347073778,
+          "acf_lag_15": 0.9955956061234935,
+          "acf_lag_60": 0.9882173697586774,
+          "acf_lag_1440": 0.8976861992250018,
+          "first_acf_below_0_5": null,
+          "first_acf_below_1_over_e": null
+        },
+        "active_minute_increment": {
+          "observations": 220964,
+          "acf_lag_1": -0.021477877311152676,
+          "acf_lag_15": -0.0030978419658473652,
+          "acf_lag_60": 0.0009730638989885573,
+          "acf_lag_1440": 0.0013863950612150486,
+          "first_acf_below_0_5": 1,
+          "first_acf_below_1_over_e": 1
+        },
+        "empty_minute_fraction": 0.43791971916971917,
+        "unchanged_depth_fraction": 0.44065537407248184,
+        "zero_total_depth_fraction": 0.0,
+        "calibration_depth_scale": 12.196949445879184
+      },
+      "structure_function_slopes": {
+        "1_to_15_min": 0.8548417259898198,
+        "15_to_60_min": 0.7061398299400883,
+        "60_to_1440_min": 0.6360899999610649,
+        "1440_to_10080_min": 0.7345416555164539
+      },
+      "spectral_power_fractions": {
+        "2_to_15_min": 0.006986661183762147,
+        "15_to_60_min": 0.017670791870706314,
+        "60_to_1440_min": 0.2179405929561094,
+        "1440_to_10080_min": 0.7574019539894222
+      },
+      "shock_analysis": {
+        "thresholds": {
+          "buy": {
+            "calibration_depth_scale": 6.0110901709767655,
+            "background_low_depth": 3.05828817827561,
+            "background_high_depth": 7.102794477767721,
+            "background_regimes_distinct": true,
+            "flow_thresholds_token0": [
+              0.7305277450000001,
+              1.1708205975,
+              2.681812871999994
+            ],
+            "zero_depth_fraction": 0.0
+          },
+          "sell": {
+            "calibration_depth_scale": 6.081488950555083,
+            "background_low_depth": 3.0087398066449103,
+            "background_high_depth": 7.170846493086595,
+            "background_regimes_distinct": true,
+            "flow_thresholds_token0": [
+              0.7128315210000011,
+              1.148436736499997,
+              2.5788628301999985
+            ],
+            "zero_depth_fraction": 0.0
+          }
+        },
+        "candidate_shocks": 10977,
+        "selected_regime_shocks": 1456
+      },
+      "conditional_response": {
+        "status": "INSUFFICIENT_COMMON_SUPPORT",
+        "supported_strata": 0
+      },
+      "runtime_seconds": 1.044
+    },
+    "WBTC_WETH_3000": {
+      "status": "PASS",
+      "development_minutes": 393120,
+      "persistence": {
+        "physical_level": {
+          "observations": 393120,
+          "acf_lag_1": 0.9999415908105754,
+          "acf_lag_15": 0.998674753829951,
+          "acf_lag_60": 0.9939338175206535,
+          "acf_lag_1440": 0.913168930516792,
+          "first_acf_below_0_5": null,
+          "first_acf_below_1_over_e": null
+        },
+        "physical_increment": {
+          "observations": 393119,
+          "acf_lag_1": 0.10634429858161369,
+          "acf_lag_15": 0.0028677559628816768,
+          "acf_lag_60": -0.0047887213634284715,
+          "acf_lag_1440": -0.003137020479886266,
+          "first_acf_below_0_5": 1,
+          "first_acf_below_1_over_e": 1
+        },
+        "active_minute_level": {
+          "observations": 45778,
+          "acf_lag_1": 0.9994534951163805,
+          "acf_lag_15": 0.9866403458080564,
+          "acf_lag_60": 0.950362356633706,
+          "acf_lag_1440": 0.49870632773818446,
+          "first_acf_below_0_5": 1436,
+          "first_acf_below_1_over_e": 3704
+        },
+        "active_minute_increment": {
+          "observations": 45777,
+          "acf_lag_1": 0.13422463337593965,
+          "acf_lag_15": 0.0007440834238026571,
+          "acf_lag_60": -0.0024962723115139656,
+          "acf_lag_1440": 0.0026755038760698934,
+          "first_acf_below_0_5": 1,
+          "first_acf_below_1_over_e": 1
+        },
+        "empty_minute_fraction": 0.8835520960520961,
+        "unchanged_depth_fraction": 0.8896084900500866,
+        "zero_total_depth_fraction": 0.0,
+        "calibration_depth_scale": 8.327497282216168
+      },
+      "structure_function_slopes": {
+        "1_to_15_min": 1.1638804103752536,
+        "15_to_60_min": 1.101377758904743,
+        "60_to_1440_min": 0.8116597636787292,
+        "1440_to_10080_min": 0.6262942506974306
+      },
+      "spectral_power_fractions": {
+        "2_to_15_min": 0.0011065806453829184,
+        "15_to_60_min": 0.004541436107607688,
+        "60_to_1440_min": 0.16547591845853846,
+        "1440_to_10080_min": 0.8288760647884712
+      },
+      "shock_analysis": {
+        "thresholds": {
+          "buy": {
+            "calibration_depth_scale": 4.236435626582308,
+            "background_low_depth": 3.285819594863984,
+            "background_high_depth": 4.7415310006739215,
+            "background_regimes_distinct": true,
+            "flow_thresholds_token0": [
+              0.5837333,
+              1.08085125,
+              2.942854594000009
+            ],
+            "zero_depth_fraction": 0.0
+          },
+          "sell": {
+            "calibration_depth_scale": 4.105514352583878,
+            "background_low_depth": 3.191837187760212,
+            "background_high_depth": 4.724769708872017,
+            "background_regimes_distinct": true,
+            "flow_thresholds_token0": [
+              0.918068272,
+              1.4956563299999988,
+              3.3099559976000092
+            ],
+            "zero_depth_fraction": 0.0
+          }
+        },
+        "candidate_shocks": 112,
+        "selected_regime_shocks": 67
+      },
+      "conditional_response": {
+        "status": "INSUFFICIENT_COMMON_SUPPORT",
+        "supported_strata": 0
+      },
+      "runtime_seconds": 0.957
+    }
+  },
+  "configuration": {
+    "depth_threshold_bps": 50,
+    "calibration_end": "2026-04-01",
+    "research_validation_end": "2026-07-01",
+    "background_window_minutes": 1440,
+    "shock_quantiles": [
+      0.9,
+      0.95,
+      0.99
+    ],
+    "minimum_events_per_stratum_per_regime": 5,
+    "bootstrap_repetitions": 500,
+    "maximum_response_horizon_minutes": 60,
+    "final_test_reserved": true
+  },
+  "summary": {
+    "pools_analyzed": 6,
+    "development_minutes": 2358720,
+    "selected_shocks": 3807,
+    "matched_low_shocks": 435,
+    "matched_high_shocks": 601,
+    "pools_with_common_support": 2,
+    "cross_pool_statistics": [
+      {
+        "pool": "USDC_WETH_500",
+        "development_minutes": 393120,
+        "empty_minute_fraction": 0.0948438135938136,
+        "level_acf_1m": 0.9989863010256326,
+        "level_acf_1h": 0.9729296332646212,
+        "level_acf_24h": 0.8636766359004548,
+        "increment_acf_1m": -0.027143082628822753,
+        "active_minute_acf_1": 0.9988914821689474,
+        "first_acf_below_0_5_minutes": null,
+        "scaling_slope_1_to_15min": 0.849818221415257,
+        "scaling_slope_60_to_1440min": 0.5159339840077837,
+        "matched_low_shocks": 0,
+        "matched_high_shocks": 0,
+        "supported_strata": 0,
+        "shock_response_status": "INSUFFICIENT_COMMON_SUPPORT"
+      },
+      {
+        "pool": "USDC_WETH_3000",
+        "development_minutes": 393120,
+        "empty_minute_fraction": 0.7093559218559219,
+        "level_acf_1m": 0.9998551067103387,
+        "level_acf_1h": 0.9905725269962056,
+        "level_acf_24h": 0.916703555282654,
+        "increment_acf_1m": 0.16156888527329952,
+        "active_minute_acf_1": 0.9995527208951024,
+        "first_acf_below_0_5_minutes": null,
+        "scaling_slope_1_to_15min": 1.1208886595978829,
+        "scaling_slope_60_to_1440min": 0.6825538165176231,
+        "matched_low_shocks": 0,
+        "matched_high_shocks": 0,
+        "supported_strata": 0,
+        "shock_response_status": "INSUFFICIENT_COMMON_SUPPORT"
+      },
+      {
+        "pool": "USDC_USDT_100",
+        "development_minutes": 393120,
+        "empty_minute_fraction": 0.48140262515262516,
+        "level_acf_1m": 0.9999569188741427,
+        "level_acf_1h": 0.9983674352789699,
+        "level_acf_24h": 0.9575009064616683,
+        "increment_acf_1m": -0.04112114090216193,
+        "active_minute_acf_1": 0.9999200648072768,
+        "first_acf_below_0_5_minutes": null,
+        "scaling_slope_1_to_15min": 0.8797463447858457,
+        "scaling_slope_60_to_1440min": 1.011958642909582,
+        "matched_low_shocks": 362,
+        "matched_high_shocks": 561,
+        "supported_strata": 6,
+        "shock_response_status": "OK"
+      },
+      {
+        "pool": "USDC_USDT_500",
+        "development_minutes": 393120,
+        "empty_minute_fraction": 0.9611467236467236,
+        "level_acf_1m": 0.9998719132696225,
+        "level_acf_1h": 0.9990472846920369,
+        "level_acf_24h": 0.9794771278822748,
+        "increment_acf_1m": -0.4686150868704679,
+        "active_minute_acf_1": 0.9964649149388364,
+        "first_acf_below_0_5_minutes": null,
+        "scaling_slope_1_to_15min": 0.22855352753228775,
+        "scaling_slope_60_to_1440min": 0.945406753284094,
+        "matched_low_shocks": 73,
+        "matched_high_shocks": 40,
+        "supported_strata": 2,
+        "shock_response_status": "OK"
+      },
+      {
+        "pool": "WBTC_WETH_500",
+        "development_minutes": 393120,
+        "empty_minute_fraction": 0.43791971916971917,
+        "level_acf_1m": 0.9997406555877023,
+        "level_acf_1h": 0.9925921447180466,
+        "level_acf_24h": 0.9334051767869068,
+        "increment_acf_1m": -0.02160481710397763,
+        "active_minute_acf_1": 0.9995643347073778,
+        "first_acf_below_0_5_minutes": null,
+        "scaling_slope_1_to_15min": 0.8548417259898198,
+        "scaling_slope_60_to_1440min": 0.6360899999610649,
+        "matched_low_shocks": 0,
+        "matched_high_shocks": 0,
+        "supported_strata": 0,
+        "shock_response_status": "INSUFFICIENT_COMMON_SUPPORT"
+      },
+      {
+        "pool": "WBTC_WETH_3000",
+        "development_minutes": 393120,
+        "empty_minute_fraction": 0.8835520960520961,
+        "level_acf_1m": 0.9999415908105754,
+        "level_acf_1h": 0.9939338175206535,
+        "level_acf_24h": 0.913168930516792,
+        "increment_acf_1m": 0.10634429858161369,
+        "active_minute_acf_1": 0.9994534951163805,
+        "first_acf_below_0_5_minutes": null,
+        "scaling_slope_1_to_15min": 1.1638804103752536,
+        "scaling_slope_60_to_1440min": 0.8116597636787292,
+        "matched_low_shocks": 0,
+        "matched_high_shocks": 0,
+        "supported_strata": 0,
+        "shock_response_status": "INSUFFICIENT_COMMON_SUPPORT"
+      }
+    ]
+  },
+  "methodology": {
+    "persistence": "FFT autocorrelation of total 50bps log depth and its first differences.",
+    "active_minute_clock": "Retains minutes containing at least one event; not an individual event-time series.",
+    "structure_function": "Mean squared log-depth increments across lags.",
+    "power_spectrum": "Welch PSD with weekly linearly detrended windows.",
+    "background": "Trailing 1440-minute directional log-depth median, shifted one minute.",
+    "shock": "Directional net order flow above calibration 90th percentile.",
+    "response": "Directional log-depth change relative to the minute preceding the shock.",
+    "matching": "Same pool, trade direction and calibration-based order-flow size bins; common-support weighting.",
+    "uncertainty": "Calendar-week block bootstrap, fixed stratum weights, pointwise intervals.",
+    "test_data": "Final three months excluded from analysis."
+  },
+  "limitations": [
+    "Autocorrelation of nonstationary levels is descriptive.",
+    "Inactive minutes mechanically increase persistence.",
+    "Active-minute sampling is not exact event-time analysis.",
+    "Structure-function slopes do not prove power-law scaling or identify separate latent physical processes.",
+    "The log-depth floor affects zero-depth observations.",
+    "Minute-level net order flow may combine multiple trades and does not isolate individual market orders.",
+    "Directional depth changes also reflect spot price moving across an existing liquidity surface.",
+    "Order flow and liquidity are endogenous. Conditional response differences are not causal treatment effects.",
+    "Size-bin matching does not eliminate all differences in flow sizes, price volatility, or market regimes.",
+    "Bootstrap intervals are approximate and pointwise, not simultaneous confidence bands.",
+    "Sparse pools may have insufficient common support.",
+    "This analysis tests slow-to-fast conditional dependence; reverse fast-to-slow LP feedback is not yet tested.",
+    "No intra-block JIT dynamics, forecasting, or execution optimization is performed in this cell."
+  ],
+  "figures": [
+    "/content/drive/MyDrive/DEX_Liquidity_Intelligence/outputs/phase2/figures/multiscale_dynamics/01_temporal_persistence.png",
+    "/content/drive/MyDrive/DEX_Liquidity_Intelligence/outputs/phase2/figures/multiscale_dynamics/02_structure_function.png",
+    "/content/drive/MyDrive/DEX_Liquidity_Intelligence/outputs/phase2/figures/multiscale_dynamics/03_power_spectrum.png",
+    "/content/drive/MyDrive/DEX_Liquidity_Intelligence/outputs/phase2/figures/multiscale_dynamics/04_conditional_shock_response.png",
+    "/content/drive/MyDrive/DEX_Liquidity_Intelligence/outputs/phase2/figures/multiscale_dynamics/05_cross_scale_response_difference.png"
+  ],
+  "finished_at": "2026-12-04T05:10:18.776984+00:00",
+  "runtime_seconds": 18.933
+}

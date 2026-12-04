@@ -8,3 +8,7 @@ plotly
 streamlit
 scipy
 statsmodels
+scikit-learn
+lightgbm
+torch
+joblib
